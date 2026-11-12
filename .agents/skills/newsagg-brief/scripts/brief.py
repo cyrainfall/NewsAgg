@@ -1135,6 +1135,56 @@ def section_actions(publish_recs, candidates, decision, cover_path: Path | None,
     return out
 
 
+def section_judgment_review(root: Path, date: str, slug: str | None) -> list[str]:
+    """⑥ 今日判断复盘（ADR-0097）：把今天那条判断摆到人面前。
+
+    它是「机器判 + 人事后反馈」里**人的那一端**：没有这一段，手感就没有入口，
+    反方句式会退化成机器自说自话。所以它只负责呈现与邀请，不评分、不判定。
+
+    刻意放在 ①–⑤ 之后：ADR-0019 的五段是心跳结构，看守按序号校验；
+    追加第六段不改那五段，心跳不受影响。
+    """
+    out = ["## ⑥ 今日判断复盘", ""]
+
+    claim_text = ""
+    plan = root / "growth" / "data" / f"plan-{date}.md"
+    if plan.exists():
+        text = plan.read_text(encoding="utf-8", errors="replace")
+        m = re.search(r"^#{1,6}[ \t]*判断（反方句式）[ \t]*$", text, re.MULTILINE)
+        if m:
+            rest = text[m.end():].lstrip("\r\n")
+            sm = re.search(r"^#", rest, re.MULTILINE)
+            claim_text = (rest[:sm.start()] if sm else rest).strip()
+
+    title = ""
+    md = None
+    if slug:
+        cand = root / "outputs" / f"{slug}.md"
+        md = cand if cand.exists() else None
+    if md is None:
+        outs = sorted((root / "outputs").glob(f"{date}-*.md"))
+        md = outs[-1] if outs else None
+    if md is not None:
+        for line in md.read_text(encoding="utf-8", errors="replace").splitlines():
+            if line.startswith("# "):
+                title = line[2:].strip()
+                break
+
+    if claim_text:
+        out += ["**写作前写下的判断**（成稿首段应就是它）：", "",
+                f"> {claim_text}", ""]
+    else:
+        out += ["**没有判断段**：今天的 plan 里缺 `## 判断（反方句式）`，"
+                "即 09:00 没过内涵门（ADR-0097）。", ""]
+
+    if title:
+        out += [f"**标题**：{title}", ""]
+
+    out += ["回一句「这篇薄在哪」，即落成 `growth/RULES.md` 的一条修改；"
+            "不回视为默认接受。", ""]
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="生成五段式简报（ADR-0019）")
     ap.add_argument("--date", default=None, help="日期 YYYY-MM-DD，默认今天")
@@ -1193,6 +1243,9 @@ def main() -> int:
                                  root, (cover_report or {}).get("photo_path") or ""),
                              date=date, root=root)
 
+    # ⑥ 是追加段（ADR-0097），不移动 ①–⑤：看守按序号校验心跳（ADR-0038）。
+    lines += section_judgment_review(root, date, slug)
+
     lines += ["---", f"*生成于 {now.isoformat()} ｜ 时区 Asia/Shanghai*"]
     md = "\n".join(lines)
 
@@ -1211,7 +1264,7 @@ def main() -> int:
         "publish_records": len(publish_recs),
         "performance_available": bool(perf.get("available")),
         "run_ok": run_status.get("ok") if run_status else None,
-        "sections": 5,
+        "sections": 6,
     }, ensure_ascii=False, indent=2))
     return 0
 

@@ -16,11 +16,12 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from datetime import datetime
 from pathlib import Path
 
-from .engine import (CONFIG, diagnose, score_title, score_topic, build_plan,
-                      review, structure_cooldown)
-from . import craft, from_candidates
+from .engine import (CONFIG, CST, diagnose, score_title, score_topic, build_plan,
+                     review, structure_cooldown)
+from . import claim, craft, from_candidates
 
 
 def _print(obj):
@@ -66,13 +67,32 @@ def main(argv=None):
                    help="冷却天数（默认 CONFIG.structure_cooldown_days=3）")
     p = sub.add_parser("daily-plan", help="09:00 用：真实候选池 → 打分 → 探针矩阵")
     p.add_argument("date", nargs="?", default=None)
+    p = sub.add_parser("check-claim",
+                       help="写作前：内涵（反方句式）+ 主语测试（ADR-0097）")
+    p.add_argument("--title", default=None,
+                   help="标题：只跑主语测试（探针也用它）")
+    p.add_argument("--text", default=None,
+                   help="直接给一段内涵，判「反方/分歧/理由」三段是否齐")
+    p.add_argument("--date", default=None,
+                   help="内容日：校验 growth/data/plan-<日期>.md 的「判断」段")
+    p.add_argument("--file", default=None, help="直接指定 plan 文件")
 
     a = ap.parse_args(argv)
 
     _REPO = Path(__file__).resolve().parents[1]
     _ORIG = _REPO / "outputs" / "2026-11-05-ai-takes-entry-level-jobs.md"
     _REWRITE = _REPO / "growth" / "data" / "craft-rewrite-2026-11-05.md"
-    if a.cmd == "cooldown":
+    if a.cmd == "check-claim":
+        if a.text is not None or a.title is not None:
+            _print(claim.check_all(a.title or "", a.text))
+        else:
+            date = a.date or datetime.now(CST).strftime("%Y-%m-%d")
+            path = Path(a.file) if a.file else (
+                _REPO / "growth" / "data" / f"plan-{date}.md")
+            r = claim.check_plan(path)
+            r["date"] = date
+            _print(r)
+    elif a.cmd == "cooldown":
         _print(structure_cooldown(date=a.date, days=a.days))
     elif a.cmd == "from-candidates":
         _print(from_candidates.brief(a.date))

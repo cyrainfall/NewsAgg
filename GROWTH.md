@@ -105,6 +105,10 @@
   展现量由 CTR 换来的加推决定，所以只看 CTR。
 - **数据必须改变明天的动作。** 每天 `review` 输出「加推 / 停投 / 明日改写」三件事，
   并写进打分器的负样本表；没有这个动作，回路就是断的。
+- **写作前必须先有一个判断（ADR-0097）。** 「主流说 X；我不同意，因为 Y」——
+  说不出反方就是在复述。它只对长文必填，记在 `growth/data/plan-<日期>.md` 的
+  `## 判断（反方句式）` 段；探针只过「标题主语必须是一个人」这一条。
+  两条判据都不解释 CTR：内涵治复述，点击归标题与探针。
 
 新的可执行主控在 [`growth/`](./growth/)：
 
@@ -115,6 +119,7 @@
 | `python -m growth score-topics <file>` | 需求侧选题打分，输出排序后的候选 |
 | `python -m growth plan` | 生成当日探针矩阵 + 长文任务书，落 `growth/data/plan-<date>.md` |
 | `python -m growth review` | 读回真实表现，产出加推/停投/明日改写；报 `data_stale` / `probes_sent_in_window`，负样本幂等写入 `growth/data/ctr-log.jsonl` |
+| `python -m growth check-claim --date <日期>` | 写作前：校验 plan 的「判断（反方句式）」段；`--title/--text` 可单查外壳或内涵（ADR-0097） |
 
 规则只有一份：[`growth/RULES.md`](./growth/RULES.md)。
 打分器 [`growth/engine.py`](./growth/engine.py) 是它的唯一实现，测试 [`tests/test_growth.py`](./tests/test_growth.py) 是它的唯一消费者。

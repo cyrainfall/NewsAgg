@@ -82,10 +82,37 @@ def load_rules(root: Path) -> dict:
     return out
 
 
-def check_title(title: str, rules: dict) -> list[dict]:
+def _load_growth_engine():
+    """按路径加载仓库根的 `growth/engine.py`（唯一实现，避免复制规则）。
+
+    用 importlib 而非 `import growth`：本模块常被 `importlib.util.spec_from_file_location`
+    按文件路径加载，那时仓库根并不在 sys.path 上（与 build_brief.py 的
+    `_load_cardfm` 同一处坑，ADR-0042）。
+    """
+    import importlib.util
+    root = Path(__file__).resolve().parents[4]
+    path = root / "growth" / "engine.py"
+    spec = importlib.util.spec_from_file_location("newsagg_growth_engine", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def check_title(title: str, rules: dict, growth_engine: bool = False) -> list[dict]:
     """判硬下限。返回问题列表（空 = 通过）。
 
     每条问题形如 `{"code": "H3", "message": "..."}`。
+
+    `growth_engine=True`（2026-11-06 重构后的发布路径）会额外调用
+    `growth/engine.py::score_title` 的两条**实测硬门**：
+      - G1 抽象指标收尾（4 篇 CTR 0.09% vs 0.31%，p=0.006）
+      - G2 裸百分号/裸统计数字收尾（真实 0 阅读反例）
+
+    **刻意不把「增长打分 <60」做成硬门**：那个分数是未经验证的先验，
+    把它升成硬门正是 ADR-0069 记下的错误（「一个把错规则做成硬门的系统，
+    会在你还没发现它错时就把文章全拦下来」）——不能换个方向重犯一次。
+    分数只在 `growth plan` 的**选择阶段**用于排序，不在发布 choke point 拦发。
+    旧的默认 False 保留给历史调用方；新链路必须传 True。
     """
     hard = (rules or {}).get("hard") or _FALLBACK
     problems: list[dict] = []
@@ -105,6 +132,21 @@ def check_title(title: str, rules: dict) -> list[dict]:
                 "code": "H3",
                 "message": f"标题含禁用词「{w}」：{title}",
             })
+
+    if growth_engine:
+        try:
+            eng = _load_growth_engine()
+            res = eng.score_title(title)
+        except Exception as exc:  # 引擎缺失不能静默放行，必须显式报错
+            problems.append({
+                "code": "G0",
+                "message": f"增长打分器不可用（{exc}）；拒绝在无判据下发布",
+            })
+            return problems
+        for msg in res["hard_fail"]:
+            code = "G2" if ("裸数字" in msg or "百分号" in msg) else "G1"
+            problems.append({"code": code, "message": "增长硬门：" + msg})
+        # 打分（score）只用于 plan 阶段的排序，不在这里拦发：见函数 docstring。
 
     return problems
 

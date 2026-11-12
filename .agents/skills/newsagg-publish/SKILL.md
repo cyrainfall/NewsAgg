@@ -16,7 +16,22 @@ description: |
 
 1. 位于 `outputs/<slug>.md`，且**第一行是一级标题**（`# 标题`）
 2. 标题长度 **2~30 字**（头条硬限制）
-3. 封面图存在（头条必填；由 `make_cover.py` 模板拼图生成，ADR-0013）
+3. 封面图存在（头条必填；文字层由 `make_cover.py` 排版，底图默认由本机生图模型生成，ADR-0095）
+
+## 三个入口（2026-11-08 起）
+
+| 入口 | 发什么 | 闸门 |
+|---|---|---|
+| `publish.py` | 一篇长文（`outputs/<slug>.md`） | 熔断 → 每日 1 篇 → 标题/封面 → 内存 → 登录 → 反查 |
+| `publish_probe.py` | `growth/data/probes-<日期>.json` 里的微头条探针（逐条） | 熔断 → 每日 ≤6 条 → 标题硬门/正文长度 → 去重 → 内存 → 登录 → 反查 |
+| `publish_daily.py` | 上面两个按「探针 → 长文」顺序跑完，落 `growth/data/publish-<日期>.json` | 继承两者；21:00 定时任务只调它 |
+
+**探针与长文共用一把锁**（`.newsagg/browser.lock`）：整条账号的浏览器命令必须
+串行（ADR-0030），两条脚本同时跑会各开一个 Playwright，内存与登录态都会打架。
+
+**微头条没有标题字段**——标题是正文第一行。所以探针的标题硬门在**发送前**校验，
+过不了的那条**跳过**（账本记原因），不拖垮整批：一条坏标题不该毁掉当晚的 A/B 实验。
+
 
 ## 封面：承载一个视觉论据，不复述标题（ADR-0044）
 
@@ -71,10 +86,74 @@ description: |
 信息 dict 新增 `style`（当天实际用的样式名）与 `style_pinned`（是否显式钉死），
 简报层可据此呈现「今日封面样式」。
 
-## 可选照片层：只有你能提出查询时才取图（ADR-0048）
+## 封面底图：MCP 生图优先（ADR-0095 / ADR-0096）
+
+封面分两层，**只有底图**交给生图模型：
+
+```
+MCP generate_image（ypicture）──▶ 1024×576 底图 ──▶ make_cover.py 裁成 1200×337
+                                                     └─ 下半幅 PIL 排字 + 全部自检
+```
+
+文字层必须由确定性排版负责——扩散模型画不了「156px 信息流卡片下仍可读的中文
+数字」，也画不出 3:2 安全区。所以生图只替换 `--photo` 的来源，ADR-0044/0049/0067/
+0070 的排版与自检一条没变。
+
+### 提示词必须写「画面」，不能写「标题」
+
+Z-Image 的中文文字渲染很强：把标题、论点或 `主题：…` 塞进正向词，它会**直接画成
+一张写着字的图**（实测「内存涨价与整机成本」→ 一张写着该标题的海报）。所以 spec
+里的 `image_prompt` 只写画面里有什么：
+
+```json
+{
+  "layout": "number", "kicker": "Gartner 预测·内存与硬盘",
+  "hero": "130", "hero_unit": "%", "payoff": "买整机的人只肯多付 17%",
+  "image_prompt": "电脑主板上的内存条与散热片特写，冷蓝色调，微距摄影，浅景深"
+}
+```
+
+- 写法：**物体 + 材质 + 光线 + 景别**（「机房里的服务器机柜，蓝色指示灯，广角」）。
+- 不要写标题/论点/「主题：…」；不要要求图上出现文字——那由 PIL 文字层负责。
+- 画面主体居中、上下留白：底图会被裁掉上下各 25%，只留中间一条。
+- 生成是确定性的：seed 由 `日期|slug|提示词` 决定，可写 `image_seed` 钉死；
+  同提示词重跑直接复用已有图（`--force` 强制重出）。
+- 实测：1024×576 / 8 步约 **47~60 秒**（MCP，模型已加载）。
+
+**没有 `image_prompt` 就不出底图**（`NEWSAGG_IMAGE_PROMPT_FALLBACK=off` 默认）：
+拿标题兜底只会得到文字海报，而「没有图」比「一张写着标题的图」更不伤害点击率。
+写作阶段没写这个字段时，编排器会回退到 CC0 照片 / 纯模板并在简报里说明。
+
+### 兜底链
+
+**MCP 生图 → 直连 ComfyUI → CC0 照片（仅当 spec 有 `photo_query`）→ 纯模板**。
+任何一层失败都不阻断发布；MCP 连不上时每个地址 3 秒内失败，不会拖住流水线。
+
+配置全部走环境变量（见 `.env.example`）：
+
+| 变量 | 默认 | 作用 |
+| --- | --- | --- |
+| `NEWSAGG_MCP_URL` | `http://100.64.0.8:8189/mcp` | MCP 端点（自动再试 localhost/MagicDNS） |
+| `NEWSAGG_IMAGE_TRANSPORT` | `mcp` | `mcp` 优先 / `comfy` 只直连 |
+| `NEWSAGG_IMAGE_FALLBACK` | `on` | MCP 失败后是否再试直连 |
+| `NEWSAGG_IMAGE_PROMPT_FALLBACK` | `off` | 无 `image_prompt` 时是否拿标题兜底 |
+| `NEWSAGG_COMFY_URL` | `http://127.0.0.1:8188` | 直连地址 |
+| `NEWSAGG_COVER_MODEL` | `zimage` | `zimage` / `sdxl`（MCP 侧工作流自动映射） |
+| `NEWSAGG_COVER_TIMEOUT` | `900` | 等待出图秒数 |
+
+MCP 服务由 ypicture 的计划任务 `ypicture-mcp` 常驻（`scripts/install-mcp-task.ps1`），
+接口是 Streamable HTTP；本服务无鉴权，只在 tailnet 内使用。
+
+每次生成（含失败/跳过）追加 `.newsagg/covers/images.jsonl`：提示词、seed、模型、
+传输方式（`transport`: `mcp`/`comfy`）、服务地址、耗时、sha256、错误原因。生图没有
+许可证可查，所以**不要**把它套进 `.newsagg/photos/ledger.jsonl` 那套 CC0 证据链——
+报告里用 `photo_source`（`ai` / `cc0`）区分，简报会分别渲染。
+
+## 兜底照片层：只有你能提出查询时才取图（ADR-0048）
 
 封面可以在上半幅放一张真实照片（下半幅仍是实心黑块承载文字，中间一条蓝分隔线）。
-**照片只在 spec 里写了 `photo_query` 时才取**：
+**这条路径现在是兜底**（ADR-0095 之后默认走本机生图）：只有生图失败、且 spec 里
+写了 `photo_query` 时才去 Commons 取图：
 
 ```json
 {
@@ -119,8 +198,10 @@ description: |
 任何元素实测低于 `READABLE_PX` 即进 `problems`，退出码 1，编排器不发布。
 另有一条 `hero_ratio`（主元素占画布高度）低于 25% 的 `warnings`——画面太空。
 
-**输出里要读三个字段**：`drawn`（每个元素在缩略图下的实际高度）、`restates_title`、
-`warnings`。`restates_title` 为真表示「封面说的和标题是同一句话」——它是
+**输出里要读四个字段**：`drawn`（每个元素在缩略图下的实际高度）、`restates_title`、
+`warnings`、底图信息（`photo_enabled` / `photo_source` / `image`）。`photo_source=ai`
+时 `image` 里有模型、seed、提示词、耗时；`photo_source=cc0` 时改成查照片账本。
+`restates_title` 为真表示「封面说的和标题是同一句话」——它是
 **警告不是错误**（`derive_parts()` 原理上只能切分标题、造不出论据，判 fatal 会让
 缺 spec 那天直接发不出去），但必须处理：去写 `.newsagg/covers/<日期>.json`。
 

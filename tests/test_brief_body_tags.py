@@ -116,35 +116,34 @@ class TestWiring(unittest.TestCase):
             encoding="utf-8")
         self.assertIn("fmt_body_tags(tagged[-1])", src)
 
-    def test_build_brief_reads_the_same_rule_file(self):
-        """写作侧与发布侧必须读**同一份**规则，不各抄一份（ADR-0042）。"""
-        src = (ROOT / ".agents/skills/newsagg-triage/scripts/build_brief.py").read_text(
-            encoding="utf-8")
-        # 走同一份规则文件，而不是把要求抄成第二份散文。
-        self.assertIn("prose-rules.md", src)
-        self.assertIn("_load_prose_rules", src)
-        self.assertIn("### 发布后会记下的正文标签", src)
-        # 标签是**从规则文件渲染**的（`for key, spec in …tags…`），
-        # 所以源文件里不该出现任何标签名——出现就说明抄了一份。
-        for key in ("ending_mode", "contrast_has_source",
-                    "has_precedent", "quotes_own_prior"):
-            self.assertNotIn(key, src, msg=f"标签名 {key} 被抄进了选题包，应改为从规则文件读")
+    def test_build_brief_uses_the_growth_engine(self):
+        """2026-11-06 重构：写作侧必须读**同一份**增长规则，不各抄一份（ADR-0042）。
 
-    def test_build_brief_does_not_leak_marker_words(self):
-        """选题包只说明「会被记什么」，**不印标记词表**（ADR-0082 Decision 五）。
-
-        印了就等于教人作弊：写作方只要在末段塞一个「先别」就满足了标签，
-        而标签本该检测结构而不是口令。判据是「渲染时只取 `desc`」——
-        规则文件里的 `action_markers` / `boundary_markers` / `precedent_markers`
-        一个都不许出现在选题包的源文件里（出现即意味着有人把它抄了一份）。
+        旧版这里钉的是 `prose-rules.md` + 四个只打标签的正文观察项。
+        它们观察了 20 篇仍不用于排序，属于「记录了但没有消费者」，已随
+        GROWTH.md 删除。现在唯一的规则来源是 `growth/engine.py`，且
+        选题包必须把「读回 CTR 改明天」这一动作写进去。
         """
         src = (ROOT / ".agents/skills/newsagg-triage/scripts/build_brief.py").read_text(
             encoding="utf-8")
-        for field in ("action_markers", "boundary_markers",
-                      "precedent_markers", "source_markers"):
-            self.assertNotIn(field, src, msg=f"{field} 被带进选题包了，应只渲染 desc")
-        # 渲染那一段必须只取 desc——这是上面那条反断言的正面表述。
-        self.assertIn('spec.get(\'desc\'', src)
+        self.assertIn("growth/engine.py", src)
+        self.assertIn("_load_growth_engine", src)
+        self.assertIn("growth review", src)
+        # 旧的流程关卡与「只打标签不拦发」的观察项不许回来。
+        self.assertNotIn("prose-rules.md", src)
+        self.assertNotIn("### 发布后会记下的正文标签", src)
+        self.assertNotIn("发布前评审", src)
+
+    def test_build_brief_growth_rules_are_not_copied_twice(self):
+        """机读阈值只在 growth/engine.py 的 CONFIG 里；选题包不复制一份。
+
+        与旧版「标签名不许被抄进选题包」同型：两份实现会静默漂移。
+        """
+        src = (ROOT / ".agents/skills/newsagg-triage/scripts/build_brief.py").read_text(
+            encoding="utf-8")
+        for field in ("title_weights", "ctr_breakout", "min_impressions_for_ctr"):
+            self.assertNotIn(field, src, msg=f"{field} 是机读阈值，不该抄进选题包")
+        self.assertIn("CONFIG[", src)  # 从引擎读，而不是自己定义
 
 
 if __name__ == "__main__":

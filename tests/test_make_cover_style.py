@@ -17,6 +17,7 @@
 from __future__ import annotations
 
 import importlib.util
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -108,14 +109,20 @@ class TestStylePinning(unittest.TestCase):
     def setUp(self):
         if not _PIL_OK:
             self.skipTest("无 Pillow（系统 python3）；用 wewrite 的 python 跑")
+        # 不用写死的 /tmp：Windows 上它解析成 C:\tmp，权限不足会 PermissionError，
+        # 于是这三个用例在唯一的运行环境（ADR-0079）里恒失败。
+        self._tmp = tempfile.TemporaryDirectory()
+
+    def tearDown(self):
+        self._tmp.cleanup()
 
     def test_unknown_style_raises(self):
         with self.assertRaises(ValueError):
-            mc.make_cover(self.TITLE, Path("/tmp/_never.png"), style="nope")
+            mc.make_cover(self.TITLE, Path(self._tmp.name) / "_never.png", style="nope")
 
     def test_pinned_style_used(self):
         info = mc.make_cover(
-            self.TITLE, Path("/tmp/_never1.png"),
+            self.TITLE, Path(self._tmp.name) / "_never1.png",
             layout="statement", statement="标准变了", style="paper",
         )
         self.assertEqual(info["style"], "paper")
@@ -123,7 +130,7 @@ class TestStylePinning(unittest.TestCase):
 
     def test_day_based_style_used(self):
         info = mc.make_cover(
-            self.TITLE, Path("/tmp/_never2.png"),
+            self.TITLE, Path(self._tmp.name) / "_never2.png",
             layout="statement", statement="标准变了", day="2026-10-26",
         )
         self.assertEqual(info["style"], mc.style_for_date("2026-10-26"))
@@ -199,18 +206,18 @@ class TestContrast(unittest.TestCase):
 
     def test_every_style_generates_without_contrast_problems(self):
         """8 种样式逐个生成，都不许有对比度问题。"""
-        import tempfile
-        tmp = Path(tempfile.mkdtemp())
-        for name in mc.STYLE_ORDER:
-            info = mc.make_cover(
-                "想靠 AI 做副业的人：年入 10 万美元的只有 2.4%",
-                tmp / f"{name}.png",
-                layout="number", kicker="10150 个真实收款产品",
-                hero="2.4", hero_unit="% 年入 10 万美元",
-                payoff="AI 与非 AI，几乎没区别",
-                style=name,
-            )
-            self.assertEqual(info["problems"], [], f"样式 {name} 有对比度问题")
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            for name in mc.STYLE_ORDER:
+                info = mc.make_cover(
+                    "想靠 AI 做副业的人：年入 10 万美元的只有 2.4%",
+                    tmp / f"{name}.png",
+                    layout="number", kicker="10150 个真实收款产品",
+                    hero="2.4", hero_unit="% 年入 10 万美元",
+                    payoff="AI 与非 AI，几乎没区别",
+                    style=name,
+                )
+                self.assertEqual(info["problems"], [], f"样式 {name} 有对比度问题")
 
 
 

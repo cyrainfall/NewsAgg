@@ -2,9 +2,10 @@
 """封面生成（模板拼图）：把一篇文章的**视觉论据**排成 16:9 封面图。
 
 设计依据：
-- ADR-0013：头条封面必填；兜底链是 AI 生图 → 模板拼图，**不用新闻原图**（版权）
-- Q43/B：当前选择"先只用模板拼图"（无图片 provider key）
-- ADR-0023：纯 PIL 绘制，不启动浏览器、不联网，内存开销极小
+- ADR-0013：头条封面必填；兜底链是 本地生图 → CC0 照片 → 模板拼图，**不用新闻原图**（版权）
+- ADR-0095：底图默认由本机 ComfyUI 生成；本脚本只负责把底图裁成上半幅 +
+  在下半幅排文字，文字层永远不由扩散模型画
+- ADR-0023：纯 PIL 绘制，不启动浏览器，内存开销极小
 - ADR-0044：封面不复述标题，改为承载一个视觉论据（数字 / 对比 / 断言）
 
 本脚本只做确定性绘制：不判断标题好坏（那是分拣与写作的事）。
@@ -935,6 +936,8 @@ def make_cover(
     photo: str = "",
     style: str = "",
     day: str = "",
+    photo_source: str = "",
+    image: dict | None = None,
 ) -> dict:
     # ── 样式解析：显式指定 > 日期哈希 ────────────────────────────────
     # 未知名字必须硬错：静默回退会让「我明明指定了样式」变成一句
@@ -1208,6 +1211,11 @@ def make_cover(
         "text_width": round(text_max_w, 1),
         "photo": photo_note if photo_band is not None else "",
         "photo_enabled": photo_band is not None,
+        # 底图来源：`ai`（ComfyUI 生成，ADR-0095）或 `cc0`（Commons，ADR-0048）。
+        # 简报据此决定要不要去 `.newsagg/photos/ledger.jsonl` 查许可证——
+        # AI 生成的图没有许可证可查，用同一句「账本里查不到」会变成假告警。
+        "photo_source": (photo_source or "") if photo_band is not None else "",
+        "image": image or None,
         # 路径要带出去：简报靠它去 `.newsagg/photos/ledger.jsonl` 里查许可证与出处
         # （ADR-0048）。只给「有没有照片」不够——「这张图当时依据什么被判为 CC0」
         # 才是需要留痕的那部分。
@@ -1220,6 +1228,13 @@ def make_cover(
 
 
 def main() -> int:
+    # 报告会被 run_all.sh 原样落成 .newsagg/covers/<date>.report.json 并由 brief.py
+    # 按 UTF-8 读回。Windows 重定向默认 cp936，中文会让这份报告读不出来。
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
     ap = argparse.ArgumentParser(description="模板拼图封面（ADR-0013 兜底链 / ADR-0044 视觉论据）")
     ap.add_argument("--slug", required=True, help="成稿 slug（取 outputs/<slug>.md 的标题）")
     ap.add_argument("--out", default=None, help="封面输出路径")
@@ -1240,7 +1255,18 @@ def main() -> int:
     ap.add_argument(
         "--photo",
         default="",
-        help="背景照片路径（CC0/公有领域，来自 fetch_photo.py）。留空则纯模板封面（ADR-0048）",
+        help="背景照片路径（AI 生成或 CC0，见 --photo-source）。留空则纯模板封面",
+    )
+    ap.add_argument(
+        "--photo-source",
+        default="",
+        choices=["", "ai", "cc0"],
+        help="底图来源：ai=本地生图（ADR-0095）/ cc0=Commons（ADR-0048）",
+    )
+    ap.add_argument(
+        "--image-report",
+        default="",
+        help="comfy_cover.py 的输出 JSON：把模型/seed/提示词一并写进封面报告",
     )
     ap.add_argument(
         "--style",
@@ -1264,8 +1290,8 @@ def main() -> int:
             return 1
         try:
             spec = json.loads(sp.read_text(encoding="utf-8"))
-        except json.JSONDecodeError as e:
-            print(json.dumps({"ok": False, "message": f"spec 不是合法 JSON：{e}"}, ensure_ascii=False))
+        except (json.JSONDecodeError, UnicodeDecodeError) as e:
+            print(json.dumps({"ok": False, "message": f"spec 不是合法的 UTF-8 JSON：{e}"}, ensure_ascii=False))
             return 1
         if not isinstance(spec, dict):
             print(json.dumps({"ok": False, "message": "spec 必须是 JSON 对象"}, ensure_ascii=False))
@@ -1285,6 +1311,26 @@ def main() -> int:
         title = m.group(1).strip()
 
     out = Path(args.out) if args.out else root / "outputs" / "covers" / f"{args.slug}.png"
+
+    # 生图元数据（ADR-0095）：只有真出了图才有，缺文件/坏 JSON 都退化为 None，
+    # 不阻断封面——报告少一行，总比封面发不出去好。
+    image: dict | None = None
+    if args.image_report:
+        try:
+            raw = Path(args.image_report).read_bytes()
+            # 调用方（run_all.sh）会钉 PYTHONIOENCODING=utf-8，但手工运行时
+            # Windows 上可能落成 cp936。两种都认，别让「编码」吃掉整块元数据。
+            if raw[:3] == b"\xef\xbb\xbf":
+                raw = raw[3:]
+            try:
+                _img = json.loads(raw.decode("utf-8"))
+            except UnicodeDecodeError:
+                _img = json.loads(raw.decode("gbk"))
+            if isinstance(_img, dict) and _img.get("ok"):
+                image = _img
+        except Exception:
+            image = None
+
     def pick(cli_val: str, key: str) -> str:
         """命令行 > spec > 空（空则由标题推导）。"""
         return cli_val or str(spec.get(key, "") or "")
@@ -1312,6 +1358,8 @@ def main() -> int:
         statement=pick(args.statement, "statement"),
         photo=pick(args.photo, "photo"),
         style=style,
+        photo_source=args.photo_source,
+        image=image,
     )
     # ok 由自检决定（是否溢出）。溢出时退出码非 0，让编排器挡住发布——
     # 一张溢出画布的封面比没有封面更糟：它会被发出去，而没人看见。

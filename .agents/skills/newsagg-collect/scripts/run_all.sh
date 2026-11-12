@@ -107,7 +107,7 @@ fi
 
 # 运行时目录先建好：第 2 段末尾 agent 要写 .newsagg/covers/<date>.json（封面论据，
 # ADR-0044），第 3 段才读它。目录不存在会让 agent 的写入静默失败或被迫自己建。
-mkdir -p .newsagg/covers .newsagg/briefs
+mkdir -p .newsagg/covers .newsagg/briefs .newsagg/tmp
 export WEWRITE_HOME="$REPO/.wewrite"
 export PATH="$REPO/.uv-bin:$PATH"
 
@@ -795,6 +795,13 @@ if [[ -n "$AFTER_TRIAGE" && -z "$AFTER_WRITE" ]]; then
 {"layout":"contrast","kicker":"…","line1":"…","line2":"…"}。
 不写这个文件也能发布（回退到标题推导），但推导只会切分标题、选不出论据——
 2026-10-20 那次就因此产出了一张顶部小字与正文重复的封面（ADR-0044 发现五）。
+
+底图：同一份 spec 里写 "image_prompt"（ADR-0095/0096），本地生图经 MCP
+出上半幅配图，下半幅仍由脚本排字。**写画面里有什么**：物体、材质、光线、景别
+（例：「主板上的内存条与散热片特写，冷蓝色调，微距，浅景深」）。不要写标题、
+论点，也不要写成「主题：…」——Z-Image 会把那行字直接画在图上。不写 image_prompt
+就不出底图（回退 CC0 / 纯模板），因为拿标题当提示词会得到一张文字海报。
+
 写完后执行：
   bash ${SELF} --after-write $([[ "$MODE" == "publish" ]] && echo --publish)
 ────────────────────────────────────────────────────────
@@ -817,23 +824,86 @@ else
   echo "注意：未找到封面论据 ${COVER_SPEC}，回退到标题推导（封面会复述标题的部分内容）" >&2
 fi
 
-# ── 照片层（ADR-0048）──────────────────────────────────────────────
+# ── 封面底图：本地生图优先（ADR-0095）──────────────────────────────
+#
+# 生成只负责**底图**，文字层仍由 make_cover.py 测量排版并跑全部自检——扩散模型
+# 画不了「缩略图下能读的中文数字」，也不该让它画。失败不是错误：本地服务没开、
+# 超时、模型缺失都会回退到 CC0 照片 → 纯模板（ADR-0013 的兜底链）。
+# 一次 Z-Image 出图约 47~60 秒（MCP，模型已加载）；MCP 与直连都不可用时
+# 几秒内返回，不会拖住流水线。
+COVER_IMAGE="${NEWSAGG_COVER_IMAGE:-on}"
+PHOTO_ARG=()
+IMAGE_REPORT=""
+if [[ "$COVER_IMAGE" != "off" ]]; then
+  IMAGE_JSON="$(mktemp .newsagg/tmp/newsagg-image.XXXXXX)"
+  IMAGE_LOG="${IMAGE_JSON}.err"
+  COVER_IMG=".newsagg/covers/${DATE}-bg.png"
+  set +e
+  "$COVER_PY" .agents/skills/newsagg-publish/scripts/comfy_cover.py \
+    --slug "$SLUG" --date "$DATE" --out "$COVER_IMG" \
+    ${COVER_SPEC_ARG[@]+"${COVER_SPEC_ARG[@]}"} > "$IMAGE_JSON" 2> "$IMAGE_LOG"
+  IMAGE_RC=$?
+  set -e
+  # 进度提示（"已提交" / "... 30s"）进 stderr，无人值守时也能从日志看出卡在哪。
+  if [[ -s "$IMAGE_LOG" ]]; then
+    sed 's/^/[生图] /' "$IMAGE_LOG" >&2
+  fi
+  IMAGE_PATH="$("$PY" - "$IMAGE_JSON" <<'PY' || true
+import json, sys
+try:
+    d = json.load(open(sys.argv[1], encoding="utf-8"))
+    print(d.get("out") or "" if d.get("ok") else "")
+except Exception:
+    print("")
+PY
+)"
+  if [[ -n "$IMAGE_PATH" ]]; then
+    PHOTO_ARG=(--photo "$IMAGE_PATH" --photo-source ai --image-report "$IMAGE_JSON")
+    IMAGE_REPORT="$IMAGE_JSON"
+    IMAGE_SUM="$("$PY" - "$IMAGE_JSON" <<'PY' || true
+import json, sys
+try:
+    d = json.load(open(sys.argv[1], encoding="utf-8"))
+    print("%s · seed %s · %.0fs%s" % (d.get("model") or "本地生图", d.get("seed"),
+          float(d.get("elapsed_sec") or 0), " · 复用已有图" if d.get("cached") else ""))
+except Exception:
+    print("本地生图")
+PY
+)"
+    echo "底图：${IMAGE_PATH}（${IMAGE_SUM}）"
+    rm -f "$IMAGE_LOG"
+  else
+    # 失败原因必须打出来：否则「今天封面为什么没有图」只能靠猜。
+    IMAGE_ERR="$("$PY" - "$IMAGE_JSON" <<'PY' || true
+import json, sys
+try:
+    print(json.load(open(sys.argv[1], encoding="utf-8")).get("error") or "")
+except Exception:
+    print("")
+PY
+)"
+    echo "注意：本地生图未成功（${IMAGE_ERR:-退出码 ${IMAGE_RC}}），回退到 CC0 照片 / 纯模板封面" >&2
+    rm -f "$IMAGE_JSON" "$IMAGE_LOG"
+  fi
+fi
+
+# ── 兜底的照片层（ADR-0048）：本地生图不可用时才走这里 ──────────────
 #
 # 只有 spec 里写了 `photo_query` 才取图。这不是省事，是**责任划分**：
 # 只有写作阶段知道这篇文章讲的是什么，也只有它能判断「机房照片配一篇
 # 讲 Codex 迁移的文章」算不算图文无关。没有 query 就说明没人做过这个判断，
 # 此时加一张来路不明的照片，只是把「图文无关」变成系统自动决定的。
-if [[ -f "$COVER_SPEC" ]]; then
+if [[ ${#PHOTO_ARG[@]} -eq 0 && -f "$COVER_SPEC" ]]; then
   PHOTO_QUERY="$("$PY" - "$COVER_SPEC" <<'PY' || true
 import json, sys
 try:
-    print(json.load(open(sys.argv[1])).get("photo_query") or "")
+    print(json.load(open(sys.argv[1], encoding="utf-8")).get("photo_query") or "")
 except Exception:
     print("")
 PY
 )"
   if [[ -n "$PHOTO_QUERY" ]]; then
-    PHOTO_JSON="$(mktemp -t newsagg-photo.XXXXXX)"
+    PHOTO_JSON="$(mktemp .newsagg/tmp/newsagg-photo.XXXXXX)"
     set +e
     "$COVER_PY" .agents/skills/newsagg-publish/scripts/fetch_photo.py \
       --query "$PHOTO_QUERY" > "$PHOTO_JSON" 2>/dev/null
@@ -841,14 +911,14 @@ PY
     PHOTO_PATH="$("$PY" - "$PHOTO_JSON" <<'PY' || true
 import json, sys
 try:
-    d = json.load(open(sys.argv[1]))
+    d = json.load(open(sys.argv[1], encoding="utf-8"))
     print(d.get("local") or "" if d.get("ok") else "")
 except Exception:
     print("")
 PY
 )"
     if [[ -n "$PHOTO_PATH" ]]; then
-      PHOTO_ARG=(--photo "$PHOTO_PATH")
+      PHOTO_ARG=(--photo "$PHOTO_PATH" --photo-source cc0)
       echo "照片：${PHOTO_PATH}（查询：${PHOTO_QUERY}）"
     else
       # 取不到照片不是错误：回退到纯模板封面。但必须说出来——
@@ -862,7 +932,7 @@ fi
 # ⚠️ 必须写 ${A[@]+"${A[@]}"}：bash 3.2（macOS 自带）在 set -u 下展开**空数组**
 # 会报 "A[@]: unbound variable" 并终止脚本。没有 spec 时（最常见的情形）
 # 这一步会直接失败——一个只在"没写封面 spec"时才触发的静默故障。
-COVER_JSON="$(mktemp -t newsagg-cover.XXXXXX)"
+COVER_JSON="$(mktemp .newsagg/tmp/newsagg-cover.XXXXXX)"
 set +e
 "$COVER_PY" .agents/skills/newsagg-publish/scripts/make_cover.py --slug "$SLUG" \
   ${COVER_SPEC_ARG[@]+"${COVER_SPEC_ARG[@]}"} \
@@ -875,7 +945,7 @@ set -e
 "$PY" - "$COVER_JSON" <<'PY' || true
 import json, sys
 try:
-    d = json.load(open(sys.argv[1]))
+    d = json.load(open(sys.argv[1], encoding="utf-8"))
 except Exception:
     sys.exit(0)
 for w in d.get("warnings") or []:
@@ -893,6 +963,9 @@ PY
 mkdir -p .newsagg/covers
 cp "$COVER_JSON" ".newsagg/covers/${DATE}.report.json" 2>/dev/null || true
 rm -f "$COVER_JSON"
+if [[ -n "$IMAGE_REPORT" ]]; then
+  rm -f "$IMAGE_REPORT" "${IMAGE_REPORT}.err"
+fi
 if [[ $COVER_RC -ne 0 ]]; then
   fail_soft "cover" "封面生成失败（解释器：${COVER_PY}；spec：${COVER_SPEC}）" "$SLUG" 1
 fi

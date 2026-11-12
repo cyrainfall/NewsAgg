@@ -1003,11 +1003,30 @@ def section_actions(publish_recs, candidates, decision, cover_path: Path | None,
     if cover_report:
         warns = cover_report.get("warnings") or []
         probs = cover_report.get("problems") or []
-        # 照片来源（ADR-0048）：只要这篇用了 Commons 照片，就把许可证与出处列出来。
-        # 「图文无关」没有自动检查（残余风险 37），这条来源行是给人抽查用的抓手；
-        # 同时也是唯一能证明「这张图当时被判为 CC0」的位置。
-        if cover_report.get("photo_enabled"):
+        # 底图来源（ADR-0095 / ADR-0048）：本地生图与 Commons 照片的证据链完全不同。
+        # 生图没有许可证可查，硬走「照片账本里查不到」会变成一条每天出现的假告警；
+        # 它该被核对的是「这张图画的是不是这篇文章」——那只能靠人看，这里给提示词。
+        img = cover_report.get("image") or {}
+        is_ai = (cover_report.get("photo_source") == "ai") or bool(img)
+        if cover_report.get("photo_enabled") and is_ai:
             any_item = True
+            detail = " · ".join(x for x in (
+                img.get("model") or "本地生图",
+                ("seed %s" % img["seed"]) if img.get("seed") is not None else "",
+                ("%.0fs" % float(img["elapsed_sec"])) if img.get("elapsed_sec") else
+                ("复用已有图" if img.get("cached") else ""),
+            ) if x)
+            out += [f"**封面配图（本地生图 / ADR-0095）**：{detail}"]
+            prompt = str(img.get("prompt") or "").strip()
+            if prompt:
+                if len(prompt) > 100:
+                    prompt = prompt[:100] + "…"
+                out += [f"  - 提示词：{prompt}"]
+            out += ["  - 抽查点：这张图画的是不是这篇文章（语义相关性无自动校验）。",
+                    ""]
+        elif cover_report.get("photo_enabled"):
+            any_item = True
+            # 兜底照片（ADR-0048）：Commons CC0，必须能回查到许可证与出处。
             out += [f"**封面照片**：{cover_report.get('photo') or ''}"]
             if photo_line:
                 out += [f"  - {photo_line}"]

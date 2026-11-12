@@ -78,18 +78,17 @@ class TestHardLimits(unittest.TestCase):
     def test_empty_title_rejected(self):
         self.assertTrue(tr.check_title("", self.rules))
 
-    def test_percentage_ending_is_not_rejected(self):
-        """曾经有一条硬规则「不得以百分号结尾」，它会拦掉我们真实发过的那篇。
+    def test_percentage_ending_is_now_rejected(self):
+        """2026-11-06 重构：这条测试被**故意反转**。
 
-        它是本仓库 ADR-0069 记下的真实错误：证据只是直觉。
-        这条测试钉住「它必须保持是观察项」——
-        哪天真要升为硬下限，得同时改掉这条测试并说明理由。
+        旧版钉住「裸百分号收尾必须保持观察项、不拦发」，理由是「会拦掉我们
+        真实发过的那篇」。但那篇正是 0 阅读的 20 篇之一；20 篇累计 63 阅读、
+        CTR 0.19% 已经证明：把「发过」当成「发对了」，系统就会稳定地重复失败。
+        现在 growth/RULES.md 把它升为硬门，由 check_title(growth_engine=True) 执行。
         """
         t = "想靠 AI 做副业的人：年入 10 万美元的只有 2.4%"
-        self.assertEqual([], tr.check_title(t, self.rules))
-        tags = tr.tag_title(t, self.rules)
-        self.assertIn("no_bare_percentage_ending", tags)
-        self.assertTrue(tags["no_bare_percentage_ending"]["hit"])
+        probs = tr.check_title(t, self.rules, growth_engine=True)
+        self.assertTrue(any(p["code"] == "G2" for p in probs), probs)
 
 
 class TestObservationTags(unittest.TestCase):

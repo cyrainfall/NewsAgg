@@ -1,5 +1,10 @@
 # 照片层：只从 CC0 / 公有领域取图，许可证必须入库，且只有写作阶段能提出查询
 
+> **2026-11-08 修订**：[ADR-0095](0095-cover-background-from-local-image-model.md) 把
+> 本机生图变成默认底图，本 ADR 的 CC0 取图降为「生图失败且 spec 有 `photo_query`」
+> 时的兜底路径；许可证、署名与账本规则不变。AI 底图不写进照片账本（没有许可证可查），
+> 由 `.newsagg/covers/images.jsonl` 记提示词与 seed。
+
 ## Context
 
 2026-10-20 发布后，用户提出一个假设：「阅读量没有上来还是因为 cover 不够吸引人」，

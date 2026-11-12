@@ -142,35 +142,38 @@ class AbstainReasonIsValidatedTest(unittest.TestCase):
 
 
 class MoneyPointReachesWriterBriefTest(unittest.TestCase):
-    """消费者一侧之一：钱落点必须出现在 wewrite 的选题包里。"""
+    """消费者一侧之一：钱落点出现在 wewrite 选题包里，但**只是参考**。
+
+    2026-11-06 重构（GROWTH.md）：旧版把分拣的供给侧判断写成「写作必须落到
+    这些角色上 / 必须与之一致」。20 篇实测 CTR 0.19% 之后，凡与「读者会点开
+    什么」冲突的供给侧命令一律降级为参考，以读者为准。
+    """
 
     def test_writer_brief_carries_money_point_verbatim(self):
         text = build_brief.build_brief(decision(), CARD, STYLE, "1200-1800")
-        self.assertIn("## 钱落点（分拣已判定，写作必须落到这些角色上）", text)
+        self.assertIn("## 钱落点（分拣参考，不是强制落点）", text)
         self.assertIn(MONEY, text)
 
-    def test_writer_brief_says_it_is_a_judgment_not_a_suggestion(self):
-        # 光传过去不够——写作模型得知道这是约束，不是可选素材。
+    def test_writer_brief_says_reader_wins_over_supply_side(self):
         text = build_brief.build_brief(decision(), CARD, STYLE, "1200-1800")
-        self.assertIn("不是建议", text)
-        self.assertIn("必须与之一致", text)
+        self.assertIn("以读者为准", text)
+        self.assertNotIn("必须与之一致", text)
+        # 两把尺子必须都在且分开（CRAFT.md 第二轮重构）：
+        # 标题归 CTR、正文归文学，不能混成一套规矩。
+        self.assertIn("## 写作要求（两把尺子，分开用）", text)
+        self.assertIn("标题 / 选题归 CTR", text)
+        self.assertIn("正文归文学", text)
+        self.assertIn("### 正文：以作家的方式写", text)
 
     def test_writer_brief_omits_section_when_money_point_absent(self):
-        # 老决策（2026-10-21 之前）没有这个字段，重放历史时不能崩，
-        # 也不该印一个空标题。
-        #
-        # 注意断言写的是完整标题而不是 `"## 钱落点"`：写作任务书里本来就有一个
-        # 静态的 `### 钱落点（2026-10-21 改赛道，ADR-0050）` 写作纪律段落，
-        # 而 `### 钱落点` 含子串 `## 钱落点`——用短串断言会永远为真。
-        # 这个坑正是当初审计「钱落点有没有进 brief」时踩过的：grep 到 2 次命中，
-        # 全是静态纪律段落，看起来「已经接上了」，实际分拣的判断一个字都没进去。
-        HEADING = "## 钱落点（分拣已判定，写作必须落到这些角色上）"
+        # 老决策没有这个字段，重放历史时不能崩，也不该印一个空标题。
         d = decision()
         d.pop("money_point")
         text = build_brief.build_brief(d, CARD, STYLE, "1200-1800")
-        self.assertNotIn(HEADING, text)
-        self.assertIn("### 钱落点（2026-10-21 改赛道，ADR-0050）", text)  # 静态纪律仍在
+        self.assertNotIn("## 钱落点", text)
         self.assertIn("## 真实素材锚点", text)
+        # 静态增长纪律仍在（不依赖 money_point）
+        self.assertIn("一个正在为工作/钱发愁的人", text)
 
 
 class MoneyPointReachesReportBriefTest(unittest.TestCase):

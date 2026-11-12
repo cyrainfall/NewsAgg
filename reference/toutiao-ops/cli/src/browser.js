@@ -13,6 +13,10 @@ const DEFAULT_VIEWPORT = { width: 1440, height: 900 };
 // NewsAgg patch (ADR-0024 / ADR-0023)：服务器 2GB 内存必需。
 // 上游原本没有这些参数，在容器/小内存环境下会因为 /dev/shm 不足而崩溃。
 const LAUNCH_ARGS = [
+  // 本机补丁（2026-11-12）：Clash 的系统代理会让 https://mp.toutiao.com 卡到 30s
+  // 超时（page.goto: Timeout 30000ms exceeded），而 direct:// 1.2s 就到位。
+  // 注意 `--no-proxy-server` 在这个组合下**不够**（仍会走自动探测），必须显式 direct://。
+  '--proxy-server=direct://',
   '--disable-blink-features=AutomationControlled',
   '--no-first-run',
   '--no-default-browser-check',

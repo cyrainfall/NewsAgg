@@ -338,6 +338,7 @@ def main() -> int:
         "ENVIRON": {
             **os.environ,
             "HOME": str(ws_home),
+            "USERPROFILE": str(ws_home),   # Windows 的 homedir() 看它（见 publish.py 同类注释）
             "PATH": f"{root / '.uv-bin'}:{os.environ.get('PATH', '')}",
         },
     }

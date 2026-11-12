@@ -487,6 +487,7 @@ def fetch_content_details(pub, root: Path, account: str, gids: list[str]) -> tup
         "ENVIRON": {
             **os.environ,
             "HOME": str(root / ".home"),  # ADR-0028
+            "USERPROFILE": str(root / ".home"),  # Windows homedir() 读它
             "PATH": f"{root / '.uv-bin'}:{os.environ.get('PATH', '')}",
         },
     }
@@ -958,6 +959,7 @@ def fetch_content_list(pub, root: Path, account: str, limit: int,
         "ENVIRON": {
             **os.environ,
             "HOME": str(root / ".home"),  # ADR-0028：$HOME 重定向是所有命令的前置条件
+            "USERPROFILE": str(root / ".home"),  # Windows homedir() 读它，不读 HOME
             "PATH": f"{root / '.uv-bin'}:{os.environ.get('PATH', '')}",
         },
     }

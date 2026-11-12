@@ -876,6 +876,11 @@ def main() -> int:
         "ENVIRON": {
             **os.environ,
             "HOME": str(ws_home),                 # 重定向状态 + Playwright 缓存
+            # Windows 上 os.homedir() 读 USERPROFILE、不读 HOME，所以两者都要设：
+            # 否则 toutiao-ops 的 profile 落回 C:\Users\cyx\.toutiao-ops，
+            # 而沙箱只允许写 workspace 与 %TEMP%，Chrome 建不出 ProcessSingleton，
+            # 报 "profile is already in use by another instance of Chromium"。
+            "USERPROFILE": str(ws_home),
             "PATH": f"{root / '.uv-bin'}:{os.environ.get('PATH', '')}",
         },
     }

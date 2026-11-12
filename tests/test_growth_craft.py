@@ -79,6 +79,72 @@ class TestEmbodiedFrames(unittest.TestCase):
         self.assertEqual(craft._embodied_frames(long), [])
 
 
+class TestInternalLeaks(unittest.TestCase):
+    """编辑部的工作台不能出现在读者的稿子里（2026-11-12 那篇开口就是「候选池」）。"""
+
+    def test_pipeline_words_are_reported(self):
+        o = craft.observe("# 标题\n\n今天候选池里有三条放在一起看很有意思。\n")
+        self.assertEqual(o["internal_leak_words"], ["候选池"])
+        self.assertTrue(
+            any("内部词汇" in r for r in o["reminders"]),
+            "漏了内部词却没提醒，等于观测镜对这种错失明",
+        )
+
+    def test_clean_prose_has_no_leak(self):
+        o = craft.observe("# 标题\n\n一沓凭证递到新人手里。\n")
+        self.assertEqual(o["internal_leak_words"], [])
+
+    def test_leak_is_not_a_gate(self):
+        """泄漏是观察值，不是 hard_fail：观测镜不拦发（CRAFT.md 第 2 节）。"""
+        o = craft.observe("# 标题\n\n今天候选池里有三条。\n")
+        for forbidden in ("score", "passed", "gate", "reject"):
+            self.assertNotIn(forbidden, o)
+
+
+class TestRemindersAreDeduplicated(unittest.TestCase):
+    def test_no_duplicate_reminders(self):
+        """同一句话不该出现两遍——旧版把「没有声音」追加了两次。"""
+        o = craft.observe("# 标题\n\n今天候选池里有三条放在一起看很有意思。\n")
+        self.assertEqual(len(o["reminders"]), len(set(o["reminders"])))
+
+
+class TestRewrite20261112(unittest.TestCase):
+    """11-12 那篇被用户判为「不像给读者读的文章」：这里钉住它的重写稿与那笔账。"""
+
+    REWRITE12 = ROOT / "growth" / "data" / "craft-rewrite-2026-11-12.md"
+    ORIG12 = ROOT / "outputs" / "2026-11-12-self-hosted-llm-ops-cost.md"
+
+    def test_original_leaked_pipeline_vocabulary(self):
+        o = craft.observe(craft.load(self.ORIG12))
+        self.assertIn("候选池", o["internal_leak_words"])
+        self.assertEqual(o["embodied_frames"], 0)
+
+    def test_rewrite_is_clean_and_has_a_body(self):
+        t = craft.load(self.REWRITE12)
+        o = craft.observe(t)
+        self.assertEqual(o["internal_leak_words"], [])
+        self.assertGreaterEqual(o["embodied_frames"], 1)
+        self.assertLessEqual(o["chars"], 1500, "RULES 第 4 节：全文 ≤1500 字")
+
+    def test_rewrite_keeps_real_anchors(self):
+        t = craft.load(self.REWRITE12)
+        for anchor in ("1792", "256GB/s", "224", "32", "763B", "381GB",
+                       "1.2 元", "三套适配器", "CVE"):
+            self.assertIn(anchor, t, f"真实锚点 {anchor} 丢了")
+
+    def test_arithmetic_in_the_article_holds(self):
+        """正文里那四个数是算出来的，不是写上去的：这条测试替读者复核一遍。"""
+        per_s = 224                  # 1792GB/s ÷ 8GB（原文换算）
+        day = per_s * 86400
+        month = day * 30             # 一个月满负荷 token
+        self.assertAlmostEqual(day / 1e4, 1935, delta=5)          # ≈1900 万/天
+        self.assertAlmostEqual(month / 1e8, 5.8, delta=0.05)      # ≈5.8 亿/月
+        yuan = month / 1e6 * 1.2     # 输出价 1.2 元/百万 token
+        self.assertAlmostEqual(yuan, 696, delta=5)                # ≈700 元
+        self.assertAlmostEqual(30000 / yuan, 43, delta=1)         # ≈43 倍
+        self.assertAlmostEqual(30000 / 1.2 * 1e6 / 1e8, 250, delta=1)  # 3 万元 = 250 亿 token
+
+
 class TestCompare(unittest.TestCase):
     def test_compare_reports_deltas_not_a_winner(self):
         c = craft.compare(craft.load(ORIG), craft.load(REWRITE))

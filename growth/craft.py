@@ -81,6 +81,13 @@ ACTION_END = ["先别", "记下来", "列一行", "问一次", "满五条", "做
 BOUNDARY_END = ["什么情况下我会改口", "改口", "边界声明", "我不确定", "前提", "不采信"]
 IMAGE_END = ["三年后", "明年", "那时候", "某天", "有一天", "到时候", "那一秒", "那一刻"]
 
+# 内部流水线词汇：出现即说明稿子把编辑部的工作台端给了读者。
+# 取词的判据是「读者不可能知道它指什么」，不是「我们的术语表里有没有」。
+INTERNAL_TERMS = [
+    "候选池", "探针", "打分", "分拣", "挂卡", "观点卡", "复读",
+    "冷却期", "长文漏斗", "CTR", "冷启动", "prior_evidence",
+]
+
 
 def _body_only(text: str) -> str:
     """只取正文：去掉 H1 之后的「改写说明 / 对照表 / 元信息」部分。
@@ -186,6 +193,10 @@ def observe(text: str) -> dict:
     if not ending:
         ending.append("陈述/结论")
 
+    # 内部流水线词汇：读者的稿子里不该出现编辑部的术语。
+    # 2026-11-12 那篇开口就是「今天候选池里有三条」，把工作台搬到了读者面前。
+    leak_words = [w for w in INTERNAL_TERMS if w in plain]
+
     # 提醒是**问题**，不是判定。用「是不是又…」而不是「不合格」。
     reminders = []
     if scene_n == 0:
@@ -198,8 +209,10 @@ def observe(text: str) -> dict:
         reminders.append("通篇没有一帧「人 + 动作 + 物件」：读者见不到一个人，只见判断。")
     elif present_n == 0:
         reminders.append("有在场帧，但没有第一/第二人称的近身视角：读者是被带着看，还是站在对面看？")
-    if sense_n == 0:
-        reminders.append("没有声音/温度/重量/光：这一篇是只有脑子、没有身体吗？")
+    if leak_words:
+        reminders.append(
+            "正文里出现了内部词汇（" + "、".join(leak_words) + "）："
+            "这是编辑部的说法，读者不知道它们指什么，换成他的说法。")
     if lens and statistics.pstdev(lens) / max(1, statistics.mean(lens)) < 0.30:
         reminders.append("段落长度太匀：该短的地方只有一句、该长的地方敢撑满吗？")
     if one_sentence == 0:
@@ -238,6 +251,7 @@ def observe(text: str) -> dict:
         "transition_hits": trans_n,
         "transition_words": trans_w,
         "ending_shape": ending,
+        "internal_leak_words": leak_words,
         "reminders": reminders,
     }
 

@@ -757,19 +757,48 @@ def fetch_content_list_api(account: str, limit: int) -> tuple[list[dict], dict]:
         meta["error"] = f"api 客户端不可用：{exc}"
         return [], meta
 
-    try:
-        raws = client.session.get_json(
-            f"{mod.ARTICLE_LIST_URL}?status=all&limit={int(limit)}&offset=0"
-        )
-    except Exception as exc:  # noqa: BLE001
-        meta["error"] = f"作品列表请求失败：{exc}"
-        return [], meta
-
-    data = (raws or {}).get("data") or {}
-    articles_raw = data.get("articles")
-    if not isinstance(articles_raw, list):
-        meta["error"] = ("作品列表结构变了：data.articles 期望 list，"
-                         f"实得 {type(articles_raw).__name__}")
+    # 分页取：列表接口按 limit 截断（浏览器侧实测只回 10 条）。这里按 offset
+    # 翻页、把每页的 data.articles 累加，解析逻辑保持原样只跑一遍——
+    # 分页不该在解析层再长一份实现。
+    page_size = 20
+    articles_raw: list = []
+    seen_gids: set[str] = set()
+    offset, pages = 0, 0
+    while len(articles_raw) < int(limit):
+        try:
+            raws = client.session.get_json(
+                f"{mod.ARTICLE_LIST_URL}?status=all&limit={page_size}&offset={offset}"
+            )
+        except Exception as exc:  # noqa: BLE001
+            meta["error"] = f"作品列表请求失败（offset={offset}）：{exc}"
+            break
+        data = (raws or {}).get("data") or {}
+        chunk = data.get("articles")
+        if not isinstance(chunk, list):
+            meta["error"] = ("作品列表结构变了：data.articles 期望 list，"
+                             f"实得 {type(chunk).__name__}")
+            break
+        pages += 1
+        fresh = []
+        for it in chunk:
+            if not isinstance(it, dict):
+                continue
+            gid = str(it.get("group_id") or it.get("pgc_id") or it.get("id") or "")
+            if gid and gid in seen_gids:
+                continue
+            if gid:
+                seen_gids.add(gid)
+            fresh.append(it)
+        if not fresh:
+            # 服务端不认 offset：每页同一批 → 停，不要空转到超时。
+            meta["offset_ignored"] = True
+            break
+        articles_raw.extend(fresh)
+        offset += len(chunk)
+        if len(chunk) < page_size:
+            break
+    meta["pages"] = pages
+    if meta.get("error") and not articles_raw:
         return [], meta
 
     out: list[dict] = []
@@ -892,15 +921,34 @@ def _fetch_via_browser(pub, root: Path, account: str, limit: int) -> tuple[list[
     深层嵌套信封（`items[].data[].assembleCell.itemCell`），把它收敛成与
     纯 HTTP 路径**同一组字段**，两条路才能共用后面的匹配、落库、评估。
     """
-    raw, meta = fetch_content_list(pub, root, account, limit)
-    if not raw:
-        return [], meta
-    articles, parse_meta = extract_articles(raw)
-    meta = {**meta, **parse_meta}
-    return articles, meta
+    # 平台作品列表只回最近 10 条（`--limit 50` 无效，2026-11-10 实测）：探针一批
+    # 6 条，两天就把窗口挤满，第三天起读数永久丢失。按页翻到 `limit` 条为止。
+    page_size = min(20, max(10, int(limit)))
+    articles: list = []
+    seen: set[str] = set()
+    meta: dict = {"pages": 0}
+    page = 1
+    while len(articles) < limit and page <= 20:
+        raw, page_meta = fetch_content_list(pub, root, account, page_size, page=page)
+        meta = {**page_meta, "pages": page}
+        if not raw:
+            meta["pages"] = page - 1
+            break
+        chunk, parse_meta = extract_articles(raw)
+        meta.update(parse_meta)
+        fresh = [a for a in chunk if str(a.get("gid") or "") not in seen]
+        for a in fresh:
+            seen.add(str(a.get("gid") or ""))
+        articles.extend(fresh)
+        if not fresh:
+            meta["page_ignored"] = True   # 服务端不认 page → 停，别空转 20 页
+            break
+        page += 1
+    return articles[:limit], meta
 
 
-def fetch_content_list(pub, root: Path, account: str, limit: int) -> tuple[dict, dict]:
+def fetch_content_list(pub, root: Path, account: str, limit: int,
+                       page: int = 1) -> tuple[dict, dict]:
     """在串行锁内跑 `content list`。返回 (原始信封, 观测元数据)。
 
     只读命令，按 ADR-0011 可重试 3 次；并发冲突（ADR-0030）不算失败。
@@ -922,7 +970,7 @@ def fetch_content_list(pub, root: Path, account: str, limit: int) -> tuple[dict,
             for attempt in range(1, 4):
                 code, out, err = pub.run_toutiao(
                     ["content", "list", "--type", "article", "--status", "published",
-                     "--limit", str(limit), "--account", account],
+                     "--limit", str(limit), "--page", str(page), "--account", account],
                     env, timeout=240,
                 )
                 kind = pub.classify_failure(out + err)
@@ -1051,6 +1099,11 @@ def main() -> int:
         # 它与文章是同一次发布动作的产物，算两篇会让冷启动豁免（5 篇）
         # 与基准都被提前消耗。微头条仍然记录（kind 字段留着），只是不进序列。
         a["ours"] = bool(slug) and a.get("kind") == "article"
+        # 微头条也属于我们：`content list` 返回的本就是**本账号**作品列表。
+        # `ours` 保持文章口径（ADR-0047：冷启动基准只数文章），探针单列一个字段；
+        # 读回侧 growth.engine.belongs_to_us() 两处都认。
+        # 2026-11-11 之前没有这个字段 → 探针在 review 里整批消失（n_probes 恒 0）。
+        a["ours_probe"] = a.get("kind") != "article"
         a["date"] = today
         a["collected_at"] = now.isoformat()
         a["source"] = parse_meta.get("source")

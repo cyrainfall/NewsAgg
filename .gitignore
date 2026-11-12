@@ -52,3 +52,9 @@ outputs/**/*.jpg
 # 即使有人把输出目录指到仓库内，也不该被误提交。
 *cookie*.json
 toutiao-cookies.json
+
+# 发布/采集的 tee 日志（调试用，不入库）
+growth/data/.publish-log-*.txt
+
+# 本地临时目录（TEMP 归一化产物）
+buildtmp/

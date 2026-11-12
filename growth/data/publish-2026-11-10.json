@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-10",
+  "mode": "publish",
+  "probes": {
+    "ok": true,
+    "date": "2026-11-10",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-11-10.json",
+    "sent": 6,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "你挤进芯片厂拿2年红利，抵别人一辈子：这波还进得去吗？",
+        "verdict": "title_found:reviewing",
+        "gid": "1881476439570508"
+      },
+      {
+        "ok": true,
+        "title": "ChatGPT一秒画出你的秘密：它记住了你哪1句话？",
+        "verdict": "title_found",
+        "gid": "1881476625242314"
+      },
+      {
+        "ok": true,
+        "title": "你让Claude改个页码，1年的讲义没了：你还敢整包上传吗？",
+        "verdict": "title_found",
+        "gid": "1881476721145865"
+      },
+      {
+        "ok": true,
+        "title": "AI岗简历过3关：初筛、复筛、追问，你卡在第几关？",
+        "verdict": "title_found",
+        "gid": "1881476821223498"
+      },
+      {
+        "ok": true,
+        "title": "你的能力被AI重新定价：哪1项涨了，哪1项没人要了？",
+        "verdict": "title_found",
+        "gid": "1881476915967179"
+      },
+      {
+        "ok": true,
+        "title": "58张表229个接口你一个人写完：AI写的，出事谁签字？",
+        "verdict": "title_found:reviewing",
+        "gid": "1881477005200522"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "skipped": "当天无成稿+封面（outputs/2026-11-10-*.md + cover）"
+  },
+  "ok": true
+}

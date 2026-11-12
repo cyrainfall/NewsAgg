@@ -1,0 +1,144 @@
+{
+  "date": "2026-11-09",
+  "mode": "publish",
+  "probes": {
+    "ok": true,
+    "date": "2026-11-09",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-11-09.json",
+    "sent": 6,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "内存涨130%，整机只贵17%：自己加条的你反而多花8倍",
+        "verdict": "title_found",
+        "gid": "1881392485269515"
+      },
+      {
+        "ok": true,
+        "title": "两家模型只差1分，价格差一截：你该按哪个算？",
+        "verdict": "title_found",
+        "gid": "1881392598913227"
+      },
+      {
+        "ok": true,
+        "title": "AI吐JSON十次坏三次：你补60行，反而省下三次重跑",
+        "verdict": "title_found",
+        "gid": "1881392696134795"
+      },
+      {
+        "ok": true,
+        "title": "字节不让员工自费买AI了：你那点效率优势还能撑多久？",
+        "verdict": "title_found",
+        "gid": "1881392792516617"
+      },
+      {
+        "ok": true,
+        "title": "你盯着「还有2站」，那5分钟背后是10万QPS",
+        "verdict": "title_found",
+        "gid": "1881392895724554"
+      },
+      {
+        "ok": true,
+        "title": "一句「忽略以上指令」，客服机器人就骂人：4类入口你中几类？",
+        "verdict": "title_found",
+        "gid": "1881392994871306"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-11-09T23:49:59.618067+08:00",
+    "slug": "2026-11-09-self-paid-ai-banned",
+    "title": "�Է����AI�����ˣ����湫˾ʡ�µ�ʱ�䣬��˭��",
+    "title_on_platform": "�Է����AI�����ˣ����湫˾ʡ�µ�ʱ�䣬��˭��",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"�Է����AI�����ˣ����湫˾ʡ�µ�ʱ�䣬��˭��\",\n  \"expected_title\": \"�Է����AI�����ˣ����湫˾ʡ�µ�ʱ�䣬��˭��\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/articles\"\n}\n",
+    "daily_override": null,
+    "card_file": null,
+    "snapshot": {
+      "content_sha256": "ebfec95b73e2ddad2c804be0728a94d29c8b8432d7d04f77b2517f2a7e38958e",
+      "published_at": "2026-11-09T23:51:39.853051+08:00",
+      "git_blob": "63229a58a1b37615118a688240c2ad0841e981e6"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [
+          "��"
+        ],
+        "role_markers": [],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": false
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "������һ��������������¾��ȿ��š��������Ĳ���һ�����ߣ���һ���Լ�ǩ�����𵥡�"
+      },
+      "contrast_has_source": {
+        "reversed_total": 3,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 3
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-11-09T23:49:59.618067+08:00|2026-11-09-self-paid-ai-banned|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7706199752769126921",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true,
+  "note": "同一天两次运行合并：probes 段取自 22:47 那轮（6/6 title_found），article 段取自 23:52 那轮（title_found, gid 7706199752769126921）。后一轮用了 --skip-probes，原脚本会整体覆盖报告，故在此合并。"
+}

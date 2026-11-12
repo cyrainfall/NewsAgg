@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-12",
+  "mode": "dry-run",
+  "env": {
+    "dotenv_keys": 14,
+    "notes": []
+  },
+  "card": {
+    "file": "open-source-llm-bottleneck-is-ops-not-capability.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": false,
+    "stage": "auth",
+    "message": "登录预检失败，已熔断",
+    "how_to_fix": "在本机浏览器登录 mp.toutiao.com 后重跑（HOME=<repo>/.home）",
+    "rc": 1,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": false,
+    "stage": "breaker",
+    "message": "熔断中，拒绝发布。修复后删除 .newsagg/breaker.json 解除。",
+    "reason": "login_lost",
+    "tripped_at": "2026-11-12T09:09:16.873237+08:00",
+    "rc": 1,
+    "slug": "2026-11-12-self-hosted-llm-ops-cost"
+  },
+  "ok": false
+}

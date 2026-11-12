@@ -1,0 +1,35 @@
+{
+  "tripped": true,
+  "reason": "login_lost",
+  "detail": {
+    "slug": "2026-11-09-self-paid-ai-banned",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "api",
+        "attempt": 1,
+        "ok": false,
+        "kind": "unknown",
+        "code": 1
+      },
+      {
+        "step": "auth_check",
+        "backend": "api",
+        "attempt": 2,
+        "ok": false,
+        "kind": "unknown",
+        "code": 1
+      },
+      {
+        "step": "auth_check",
+        "backend": "api",
+        "attempt": 3,
+        "ok": false,
+        "kind": "unknown",
+        "code": 1
+      }
+    ]
+  },
+  "tripped_at": "2026-11-09T21:02:56.881552+08:00",
+  "how_to_clear": "人工修复后删除本文件即可解除（ADR-0011）"
+}

@@ -1,8 +1,8 @@
 {
   "date": "2026-11-12",
-  "mode": "dry-run",
+  "mode": "publish",
   "env": {
-    "dotenv_keys": 14,
+    "dotenv_keys": 0,
     "notes": []
   },
   "card": {
@@ -11,21 +11,98 @@
     "warnings": []
   },
   "probes": {
-    "ok": false,
-    "stage": "auth",
-    "message": "登录预检失败，已熔断",
-    "how_to_fix": "在本机浏览器登录 mp.toutiao.com 后重跑（HOME=<repo>/.home）",
-    "rc": 1,
-    "queue_exists": true
+    "skipped": "--skip-probes"
   },
   "article": {
-    "ok": false,
-    "stage": "breaker",
-    "message": "熔断中，拒绝发布。修复后删除 .newsagg/breaker.json 解除。",
-    "reason": "login_lost",
-    "tripped_at": "2026-11-12T09:09:16.873237+08:00",
-    "rc": 1,
-    "slug": "2026-11-12-self-hosted-llm-ops-cost"
+    "ok": true,
+    "at": "2026-11-12T23:55:07.057125+08:00",
+    "slug": "2026-11-12-self-hosted-llm-ops-cost",
+    "title": "团队自建开源模型：省下的API钱，够付1个人吗？",
+    "title_on_platform": "团队自建开源模型：省下的API钱，够付1个人吗？",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"团队自建开源模型：省下的API钱，够付1个人吗？\",\n  \"expected_title\": \"团队自建开源模型：省下的API钱，够付1个人吗？\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/articles\"\n}\n",
+    "daily_override": {
+      "reason": "原稿被用户判定不可读、已在后台删除；重发修订版（人类指令 2026-11-12 23:40）"
+    },
+    "card_file": "open-source-llm-bottleneck-is-ops-not-capability.md",
+    "snapshot": {
+      "content_sha256": "b4c33bac364782866c756eebdfec24320c46de179bb4c3e3f5138915b0653262",
+      "published_at": "2026-11-12T23:56:43.296651+08:00",
+      "git_blob": "f69304cb9ce1be2de8bbffd37abd6b4a1dbc8765"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [
+          "团队"
+        ],
+        "role_markers": [],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": true
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "这时候你要找的不是模型。是那个人——正好是你打算省掉的那三万。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 2,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 2
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-11-12T23:55:07.057125+08:00|2026-11-12-self-hosted-llm-ops-cost|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7707314328378065471",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
   },
-  "ok": false
+  "ok": true
 }

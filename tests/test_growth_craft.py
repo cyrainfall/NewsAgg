@@ -112,7 +112,9 @@ class TestRewrite20261112(unittest.TestCase):
     """11-12 那篇被用户判为「不像给读者读的文章」：这里钉住它的重写稿与那笔账。"""
 
     REWRITE12 = ROOT / "growth" / "data" / "craft-rewrite-2026-11-12.md"
-    ORIG12 = ROOT / "outputs" / "2026-11-12-self-hosted-llm-ops-cost.md"
+    # 首发原稿已被用户删除、正文已替换成修订版；原稿留档在这里（见其文件头的说明）。
+    ORIG12 = ROOT / "growth" / "data" / "superseded-2026-11-12-self-hosted-llm-ops-cost.md"
+    LIVE12 = ROOT / "outputs" / "2026-11-12-self-hosted-llm-ops-cost.md"
 
     def test_original_leaked_pipeline_vocabulary(self):
         o = craft.observe(craft.load(self.ORIG12))
@@ -131,6 +133,13 @@ class TestRewrite20261112(unittest.TestCase):
         for anchor in ("1792", "256GB/s", "224", "32", "763B", "381GB",
                        "1.2 元", "三套适配器", "CVE"):
             self.assertIn(anchor, t, f"真实锚点 {anchor} 丢了")
+
+    def test_live_outputs_file_is_the_corrected_version(self):
+        """首发被删、正文已替换：线上这篇必须就是修订版，且同样干净。"""
+        o = craft.observe(self.LIVE12.read_text(encoding="utf-8"))
+        self.assertEqual(o["internal_leak_words"], [])
+        self.assertGreaterEqual(o["embodied_frames"], 1)
+        self.assertLessEqual(o["chars"], 1500)
 
     def test_arithmetic_in_the_article_holds(self):
         """正文里那四个数是算出来的，不是写上去的：这条测试替读者复核一遍。"""

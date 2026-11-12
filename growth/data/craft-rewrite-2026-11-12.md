@@ -1,6 +1,8 @@
 # 团队自建开源模型：省下的API钱，够付1个人吗？
 
-> 重写 [`outputs/2026-11-12-self-hosted-llm-ops-cost.md`](../../outputs/2026-11-12-self-hosted-llm-ops-cost.md)。
+> 重写 [`growth/data/superseded-2026-11-12-self-hosted-llm-ops-cost.md`](./superseded-2026-11-12-self-hosted-llm-ops-cost.md)
+> （首发原稿，用户判定「不像给用户读的文章」后已删除；现行正文已按本文件替换
+> [`outputs/2026-11-12-self-hosted-llm-ops-cost.md`](../../outputs/2026-11-12-self-hosted-llm-ops-cost.md)）。
 > 素材全部取自今日候选池里的两个原始出处：掘金 RockByte《你花大价钱买的那张 5090 可能跑不了
 > 本地 AI 模型》（5090 32GB / 1792GB·s⁻¹ / 3 万元；AMD Ryzen AI Max+ 395 迷你机 128GB /
 > 256GB·s⁻¹ / 2 万元；DeepSeek V4.1 Flash 1017 版 763B 总参、激活约 16B；224 与 32 是原文给的

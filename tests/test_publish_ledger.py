@@ -245,6 +245,32 @@ class DailyLimitGateTest(unittest.TestCase):
             self.assertEqual(pub.count_published_today(ledger, "2026-10-28"), [])
             self.assertEqual(len(pub.count_published_today(ledger, "2026-10-27")), 1)
 
+    def test_gate_ignores_weitoutiao_probes(self) -> None:
+        """微头条（探针）不吃长文的那 1 篇额度（2026-11-09 线上事故）。
+
+        症状：21:00「探针→长文」同一次运行里，先发出去的 6 条探针让长文被
+        「今天已发过长文」挡掉 —— 探针发得越多，长文越发不出去，与编排顺序相反。
+        探针有自己的 `count_probes_today`（≤6 条），两本账不能混。
+        """
+        pub = self._load_publish()
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            ledger = root / ".newsagg" / "publish-ledger.jsonl"
+            _write(ledger, [
+                {"at": "2026-11-09T21:00:00+08:00", "kind": "weitoutiao",
+                 "slug": "probe-2026-11-09-1", "mode": "publish",
+                 "verdict": "title_found"},
+                {"at": "2026-11-09T21:01:00+08:00",
+                 "slug": "probe-2026-11-09-2", "mode": "publish",
+                 "verdict": "title_found"},
+                {"at": "2026-11-09T21:05:00+08:00", "kind": "article",
+                 "slug": "2026-11-09-article", "mode": "publish",
+                 "verdict": "title_found"},
+            ])
+            done = pub.count_published_today(ledger, "2026-11-09")
+            self.assertEqual([r["slug"] for r in done], ["2026-11-09-article"],
+                             "只有长文占长文额度，探针两条都不算")
+
 
 class PublishBodyFileTest(unittest.TestCase):
     """交给平台的正文不能带标题行（2026-10-30 实测：手机上标题显示了两遍）。

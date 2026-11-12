@@ -495,12 +495,23 @@ def count_published_today(ledger: Path, date: str) -> list[dict]:
 
     但误发仍然**必须**留在账本里：删掉它会让「今天到底发了几篇」与平台实际状态
     不符，而账本的意义正是成为唯一可信的本地记录。
+
+    ## 微头条不占长文额度
+
+    探针（`kind: weitoutiao` / `slug: probe-*`）有自己的每日额度
+    （`count_probes_today`，≤6 条），与长文的「每日 1 篇」（ADR-0014）是两本账。
+    2026-11-09 实测：不排除它们时，21:00「探针→长文」的顺序会让先发出去的探针
+    立刻把长文挡成「今天已发过长文」——探针发得越多，长文越发不出去。
     """
     today = []
     for rec in ledger_mod.read_merged(repo_root_of(ledger)):
         if not str(rec.get("at", "")).startswith(date):
             continue
         if rec.get("accidental"):
+            continue
+        # 微头条（探针）不吃长文的额度，见上面「微头条不占长文额度」。
+        if (str(rec.get("kind") or "") == "weitoutiao"
+                or str(rec.get("slug") or "").startswith("probe-")):
             continue
         verdict = str(rec.get("verdict") or "")
         if verdict in PUBLISHED_VERDICTS:
@@ -816,11 +827,13 @@ def main() -> int:
                           "message": "标题规则文件读不上，本次只按平台硬长度限制放行"},
                          ensure_ascii=False, indent=2))
     else:
-        problems = tr.check_title(title, rules)
+        # 2026-11-06 重构：接入 growth 引擎的两条**实测硬门**（抽象收尾 /
+        # 裸百分号收尾）。打分只用于 plan 阶段排序，不在这里拦发。
+        problems = tr.check_title(title, rules, growth_engine=True)
         if problems:
             print(json.dumps({
                 "ok": False, "stage": "title_rules",
-                "message": "标题不满足 `platforms/title-rules.md` 的硬下限",
+                "message": "标题不满足硬下限（平台限制 + growth/RULES.md 实测硬门）",
                 "problems": problems,
                 "source": rules.get("source"),
             }, ensure_ascii=False, indent=2))
@@ -1018,6 +1031,11 @@ def main() -> int:
             "write_backend": write_backend,
             "verify_backend": verify_backend,
         }
+        if code != 0:
+            # 失败原因只在 stderr：index.js 的 catch 用 console.error 打 JSON。
+            # 只记 stdout_tail 的话，线上只剩一个空的 tail + "unknown"，
+            # 2026-11-09 的长文失败就是这样查不下去的。
+            record["stderr_tail"] = (err or "")[-1200:]
         # ADR-0074：给记录一个稳定的唯一键，跨环境合并时靠它去重。
         # 没有它时合并靠 `at|slug|mode` 派生——那在两台机器上一样，但
         # 同一篇被误发补录过就会是两条不同的记录。

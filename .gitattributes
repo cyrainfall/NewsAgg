@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+# 二进制：图片不参与行尾归一化
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gguf binary
+*.whl binary

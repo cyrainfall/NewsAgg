@@ -339,7 +339,35 @@ async function clickLabel(page, labelText) {
   } catch {}
 }
 
+/**
+ * 关闭可能残留的抽屉（byte-drawer）。
+ *
+ * 2026-11-09 实测：封面上传完成后 `setCoverMode` 的「确定」偶发点不中，
+ * 抽屉（`byte-drawer-wrapper` 里的 `image-area`）就一直盖在页面上，
+ * 后面的「作品声明」复选框点不到 —— Playwright 报
+ * "subtree intercepts pointer events"，而 `setDeclarations` 的读回校验
+ * 于是抛「声明未生效」。同一份输入 23:31 能过、23:40 不能过，是竞态不是坏数据。
+ * 这里在勾声明前显式把抽屉关掉，别指望上一步一定收干净。
+ */
+async function closeAnyDrawer(page) {
+  for (let i = 0; i < 2; i += 1) {
+    const drawer = page.locator('.byte-drawer-wrapper').first();
+    if (!(await drawer.isVisible().catch(() => false))) return;
+    await page.keyboard.press('Escape').catch(() => {});
+    await sleep(400, 700);
+    if (!(await drawer.isVisible().catch(() => false))) return;
+    await page
+      .locator('.byte-drawer-wrapper button:has-text("取消"), .byte-drawer-wrapper [class*="close"]')
+      .first()
+      .click({ timeout: 2000 })
+      .catch(() => {});
+    await sleep(400, 700);
+  }
+}
+
 async function setDeclarations(page, declarationStr) {
+  // 封面抽屉若没收干净，下面每一个复选框的点击都会被它挡住（见 closeAnyDrawer）。
+  await closeAnyDrawer(page);
   const declarations = declarationStr.split(',').map(d => d.trim()).filter(Boolean);
   const labelMap = {
     '取材网络': '取材网络',

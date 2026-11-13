@@ -22,7 +22,7 @@ from pathlib import Path
 
 from .engine import (CONFIG, CST, diagnose, score_title, score_topic, build_plan,
                      review, structure_cooldown)
-from . import claim, craft, from_candidates, hot
+from . import claim, craft, from_candidates, hot, hot_probe
 
 
 def _print(obj):
@@ -72,6 +72,13 @@ def main(argv=None):
     p.add_argument("--date", default=None, help="内容日（默认今天 Asia/Shanghai）")
     p.add_argument("--limit", type=int, default=8, help="最多输出几个簇")
     p.add_argument("--text", action="store_true", help="输出人读版本而不是 JSON")
+    p = sub.add_parser("hot-probe",
+                       help="热点补投：未覆盖的 A 类事件 → 探针队列（ADR-0099 Phase 3，默认只报不写）")
+    p.add_argument("--date", default=None, help="内容日（默认今天 Asia/Shanghai）")
+    p.add_argument("--append", default=None,
+                   help="把 JSON 文件里的探针追加进队列（[{title,body,pattern,topic}]）")
+    p.add_argument("--dry", action="store_true", help="只打印将要追加的内容，不写文件")
+    p.add_argument("--max-per-day", type=int, default=6, help="当天探针总额度")
     p = sub.add_parser("check-claim",
                        help="写作前：内涵（反方句式）+ 主语测试（ADR-0097）")
     p.add_argument("--title", default=None,
@@ -102,6 +109,14 @@ def main(argv=None):
     elif a.cmd == "hot":
         rep = hot.report(a.date, limit=a.limit)
         print(hot.render(rep) if a.text else json.dumps(rep, ensure_ascii=False, indent=2))
+    elif a.cmd == "hot-probe":
+        if a.append:
+            payload = json.loads(Path(a.append).read_text(encoding="utf-8"))
+            items = payload.get("probes") if isinstance(payload, dict) else payload
+            _print(hot_probe.append(items or [], date=a.date, dry=a.dry,
+                                    max_per_day=a.max_per_day))
+        else:
+            _print(hot_probe.pending(a.date, max_per_day=a.max_per_day))
     elif a.cmd == "from-candidates":
         _print(from_candidates.brief(a.date))
     elif a.cmd == "daily-plan":

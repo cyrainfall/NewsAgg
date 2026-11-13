@@ -1,6 +1,7 @@
 # ADR-0099：判据要认「事」，不能只认「字」——事件簇作为独立准入路径
 
-- 状态：已采纳（Phase 0/1/2 已落地；Phase 3 待观测满 5 天）
+- 状态：已采纳（Phase 0/1/2 已落地；Phase 3 的**工具**已就绪、**定时任务刻意未开**，
+  等 shadow 满 5 天再决定是否在 18:30 自动开闸）
 - 日期：2026-11-13
 - 相关：ADR-0097（选题判据：内涵 + 外壳）、ADR-0069（不把规则做成硬门）、
   ADR-0081 / ADR-0091 / ADR-0098（同族：门的输入比门想表达的东西弱）
@@ -59,9 +60,16 @@ A 之所以必须是独立通道：只要「重要性」还是 100 分制里的�
   同一份池子跑两次一字不差。三个数：去重标题数 / 覆盖源数 / 最高榜位。
 - `python -m growth hot [--date] [--text]`：观测报告（`must_cover` / `in_plan` / `missed`）。
 - `python -m growth daily-plan` 输出新增 `hot` 段（shadow：**只报告，不改 probes**）。
+- `growth/hot_probe.py` + `python -m growth hot-probe`：**Phase 3 的补投工具，已就绪但未接任务**。
+  `pending` 报「还缺哪一簇、还剩几条额度」；`--append <file.json>` 只追加、
+  额度与 09:00 那批共享、写完立刻调 `publish_probe.py --validate-only` 复核，
+  **不过就回滚到追加前的原文**。没有第二个判定实现（ADR-0030 复用而不是复制）。
 - 两处 bug 修复：hot 加分回到 0~10；`PAIN_MARKERS` 去掉单字「裁」。
 - `CONFIG.config_version = "2026-11-13.2"`：词表一改历史分数就不可比，
   版本号进 `daily-plan` 输出、进 plan，复盘时才分得清「25 分」是哪一版的 25 分。
+- 两次判断的 prompt 已接上消费方：09:00 必须跑 `hot` 并写进 plan（2b）；
+  22:00 必须把 shadow 结论写进 `review-<日期>.md`（0c）。
+  这个仓翻车过四次「记录了但没有消费者」，所以没有这一步等于没做。
 
 ### 测线（可复核，全部是数出来的）
 

@@ -128,8 +128,17 @@ python -m growth check-claim --title "<探针标题>"                  # 探针�
 |---|---|
 | 判据 | 去重标题 ≥8 且 ≥2 源，**或** ≥3 源；且必须命中赛道词 `niche_hits` |
 | 实现 | `growth/hot.py` → `python -m growth hot --date <今天> --text` |
+| 补投 | `python -m growth hot-probe [--append <file.json>]`：只追加、额度与 09:00 共享、写完回滚式复核 |
 | 性质 | **观测镜（shadow）**：只报告，不改 `probes`、不写 plan、不进发布链路 |
 | 消费者 | `daily-plan` 的 `hot` 段；09:00 必须贴进 plan 并说明「覆盖了没有」 |
+
+补投的四条纪律（`hot_probe.py` 已实现，定时任务尚未开闸）：
+
+- **只追加，不改写**：09:00 定的条目一个字不动，新条目带 `added_by: "hot"`；
+- **额度共享**：当天探针 ≤6，和 09:00 那批同一个池子；
+- **写完立刻复核**：调 `publish_probe.py --validate-only`，新增条目不在 `will_send`
+  里就**回滚到追加前的原文**——队列里不许留半条脏数据（ADR-0098 的教训）；
+- **主语测试不过不进队列**：探针标题也要过 `check-claim --title`。
 
 三条纪律：
 

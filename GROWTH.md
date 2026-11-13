@@ -127,6 +127,7 @@
 | `python -m growth review` | 读回真实表现，产出加推/停投/明日改写；报 `data_stale` / `probes_sent_in_window`，负样本幂等写入 `growth/data/ctr-log.jsonl` |
 | `python -m growth check-claim --date <日期>` | 写作前：校验 plan 的「判断（反方句式）」段；`--title/--text` 可单查外壳或内涵（ADR-0097） |
 | `python -m growth hot --date <日期>` | 事件簇观测（ADR-0099）：当天大家在讨论什么、有没有被计划覆盖；**只观测，不进任何门** |
+| `python -m growth hot-probe` | 热点补投（ADR-0099 Phase 3）：缺哪一簇、还剩几条额度；`--append` 只追加并回滚式复核。**定时任务尚未开闸** |
 
 规则只有一份：[`growth/RULES.md`](./growth/RULES.md)。
 打分器 [`growth/engine.py`](./growth/engine.py) 是它的唯一实现，测试 [`tests/test_growth.py`](./tests/test_growth.py) 是它的唯一消费者。

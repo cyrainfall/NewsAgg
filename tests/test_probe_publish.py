@@ -103,7 +103,45 @@ class TestProbeLedger(unittest.TestCase):
             self.assertIsNone(pp.already_sent(
                 root, {"title": "新标题", "body": "新正文" * 10}, titles, hashes))
 
-    def test_count_probes_today_ignores_articles(self):
+    def test_draft_saved_does_not_block_a_real_publish(self):
+        """草稿不是「已发过」：09:00 的 dry-run 会在平台留 draft_saved 行。
+
+        2026-11-12 / 11-13 连续两天探针 0 条真发，原因就是 09:00 自检产生的
+        dry-run 草稿进了同一个账本，21:00 的去重把它当成「同标题已发过」。
+        draft_saved 的 gid 是 null——平台上只有草稿，没有作品。
+        """
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / ".newsagg").mkdir()
+            rec = {"at": "2026-11-13T09:21:42+08:00", "kind": "weitoutiao",
+                   "title": "你上一场面试考的手写算法",
+                   "body_sha256": pp._sha("正文" * 10),
+                   "verdict": "draft_saved", "gid": None}
+            pub.ledger_mod.make_record_id(rec)
+            (root / ".newsagg" / "publish-ledger.jsonl").write_text(
+                json.dumps(rec, ensure_ascii=False) + "\n", encoding="utf-8")
+            titles, hashes = pp.ledger_fingerprints(root)
+            self.assertIsNone(
+                pp.already_sent(root, {"title": "你上一场面试考的手写算法",
+                                       "body": "正文" * 10}, titles, hashes),
+                "草稿行不该挡住真发")
+
+    def test_failed_publish_does_not_block_a_retry(self):
+        """发失败（publish_failed / login_lost）同样不该永久占坑。"""
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / ".newsagg").mkdir()
+            rec = {"at": "2026-11-12T21:00:00+08:00", "kind": "weitoutiao",
+                   "title": "发失败的那条", "body_sha256": "",
+                   "verdict": "publish_failed", "gid": None}
+            pub.ledger_mod.make_record_id(rec)
+            (root / ".newsagg" / "publish-ledger.jsonl").write_text(
+                json.dumps(rec, ensure_ascii=False) + "\n", encoding="utf-8")
+            titles, hashes = pp.ledger_fingerprints(root)
+            self.assertIsNone(pp.already_sent(
+                root, {"title": "发失败的那条"}, titles, hashes))
+
+
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             (root / ".newsagg").mkdir()

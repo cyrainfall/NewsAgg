@@ -68,6 +68,11 @@ MIN_BODY = 20
 MAX_BODY = 2000
 # 默认每日探针额度：GROWTH.md 第 2 节「每日 4~6 条」。
 DEFAULT_MAX_PER_DAY = 6
+# 只有这些 verdict 意味着「这段文字真的活着在平台上」，才准进重集合。
+# draft_saved / draft_failed / publish_failed / login_lost / *_needs_review 都不算：
+# 09:00 的 dry-run 自检会在平台上留草稿（ADR-0032），把它当「已发过」会让
+# 21:00 的真发被自己的草稿挡死（2026-11-12、11-13 连续两天探针 0 条真发，ADR-0098）。
+LIVE_VERDICTS = frozenset({"title_found", "title_found:reviewing"})
 
 _NORM_RE = re.compile(r"[\s，。、：:；;！!？?「」『』“”‘’（）()\[\]【】\-—_·…]+")
 
@@ -146,11 +151,29 @@ def already_sent(root: Path, probe: dict, sent_titles: set, sent_hashes: set) ->
     return None
 
 
+def _is_live(rec: dict) -> bool:
+    """这条账本记录是否代表「平台上真有一条作品」。
+
+    只有反查找到过（title_found / title_found:reviewing）才算。草稿、失败、
+    待人工复核都不算：草稿在平台上不是作品，失败根本没有作品。
+    没有 verdict 的旧行退化为「看有没有 gid」——gid 是平台分配的身份（ADR-0053）。
+    """
+    v = str(rec.get("verdict") or "").strip()
+    if v:
+        return v in LIVE_VERDICTS
+    return bool(rec.get("gid"))
+
+
 def ledger_fingerprints(root: Path) -> tuple[set, set]:
-    """账本里出现过的（归一化标题, 正文哈希）。
+    """账本里**真的发出去过**的（归一化标题, 正文哈希）。
 
     读的是**合并视图**（运行时 + 入库归档，ADR-0074）：只看运行时，换机/重建
     之后就会把已经发过的探针再发一遍——而重复发文是平台明令禁止的。
+
+    但「记账了」不等于「发出去了」：09:00 的 dry-run 自检会在平台上留下
+    `draft_saved` 行（ADR-0032 已知行为）。若把它当成已发过，21:00 的真发
+    会被**自己早上留下的草稿**挡死——2026-11-12 与 11-13 连续两天探针
+    0 条真发、`probes_sent_in_window` 恒为 0，就是这个门在空转。
     """
     titles: set[str] = set()
     hashes: set[str] = set()
@@ -160,6 +183,8 @@ def ledger_fingerprints(root: Path) -> tuple[set, set]:
         return titles, hashes
     for rec in records:
         if str(rec.get("kind") or "") not in ("weitoutiao", "probe"):
+            continue
+        if not _is_live(rec):
             continue
         for k in ("title", "title_on_platform"):
             t = _norm(str(rec.get(k) or ""))

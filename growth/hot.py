@@ -104,6 +104,23 @@ def _grams(text: str, lo: int, hi: int):
         yield tok
 
 
+def _demoted(cands: list, df) -> set:
+    """同频次下被更长词组包含的，是片段：「据中心」⊂「数据中心」。
+
+    不处理的话，短词会先认领标题（排序里短词优先），于是簇名变成半截词。
+    """
+    terms = {g for g, _ in cands}
+    out = set()
+    for g in terms:
+        if len(g) < 2 or g in TWO_CHAR_ENTITIES:
+            continue   # 白名单二字实体（华为/苹果）是实体本体，不是谁的片段
+        for h in terms:
+            if len(h) > len(g) and g in h and df[h] == df[g]:
+                out.add(g)
+                break
+    return out
+
+
 def _is_fragment(g: str) -> bool:
     """「黄仁勋辞」「英伟达去」这类尾巴是功能词的中文片段：不是实体本身。"""
     return bool(_CJK_RUN.fullmatch(g)) and len(g) >= 3 and g[-1] in FRAGMENT_TAIL
@@ -183,11 +200,17 @@ def _label_of(members: list[dict], lo: int, hi: int) -> tuple[str, int, list]:
         if _CJK_RUN.fullmatch(g) and len(g) == 2 and g not in TWO_CHAR_ENTITIES:
             continue
         ranked.append((c, 0 if g in TWO_CHAR_ENTITIES else 1, len(g), g))
-    ranked.sort(key=lambda x: (-x[0], x[1], x[2], x[3]))
-    alts = [{"term": g, "titles": c} for c, _, _, g in ranked[:5]]
+    keep = [(c, w, ln, g) for c, w, ln, g in ranked if c >= 2]
+    frag = _demoted([(g, c) for c, w, ln, g in keep],
+                    {g: c for c, w, ln, g in keep})
+    keep.sort(key=lambda x: (0 if x[3] not in frag else 1, -x[0], x[1], x[2], x[3]))
+    ranked = keep
     if not ranked:
-        return "", 0, alts
+        return "", 0, []
     c0, _, _, g0 = ranked[0]
+    # alt 只在「覆盖了本簇一半以上标题」的词里选：否则会混进「任英伟」这种半截词
+    alts = [{"term": g, "titles": c} for c, _, _, g in ranked
+            if c * 2 >= c0][:5]
     return g0, c0, alts
 
 
@@ -216,7 +239,9 @@ def cluster(items: list, config: dict | None = None) -> list[dict]:
     cands = [(g, c) for g, c in cands
              if not (_CJK_RUN.fullmatch(g) and len(g) == 2 and g not in TWO_CHAR_ENTITIES)
              and not _is_fragment(g)]
-    cands.sort(key=lambda x: (-x[1], 0 if x[0] in TWO_CHAR_ENTITIES else 1,
+    frag = _demoted(cands, df)
+    cands.sort(key=lambda x: (0 if x[0] not in frag else 1,
+                              -x[1], 0 if x[0] in TWO_CHAR_ENTITIES else 1,
                               len(x[0]), x[0]))
 
     assigned: set[str] = set()
@@ -271,8 +296,14 @@ def verdicts(c: dict, plan_text: str, config: dict | None = None) -> dict:
     rule_a = c["n_titles"] >= cfg["must_titles"] and c["n_sources"] >= cfg["must_sources"]
     rule_b = c["n_sources"] >= cfg["strong_sources"] and c["n_titles"] >= cfg["min_titles"]
     must = bool(niche_ok and (rule_a or rule_b))
-    key_norm = _norm_title(c["label"])
-    in_plan = bool(plan_text and key_norm and key_norm in plan_text)
+    # 覆盖判定看整簇的词，不只看簇名：簇名可能是「英伟达」而计划里写的是「黄仁勋」。
+    keys = {_norm_title(c["label"])}
+    for t in (c.get("alt_terms") or [])[:5]:
+        term = _norm_title(str(t.get("term") if isinstance(t, dict) else t))
+        if term:
+            keys.add(term)
+    keys.discard("")
+    in_plan = bool(plan_text) and any(k in plan_text for k in keys)
     return {
         "niche_ok": niche_ok,
         "rule_a": rule_a,
@@ -328,9 +359,59 @@ def report(date: str | None = None, limit: int = 8, config: dict | None = None) 
             "sources": sorted({(i.get("source") or "") for i in items if i.get("source")}),
         },
         "params": cfg,
+        "plan_exists": bool(plan_text),
         "clusters": rows[:limit],
         "must_cover_missed": missed,
         "note": "观测镜：不进任何门。must_cover 只是「按这三条测线应当被计划覆盖」的标记。",
+    }
+
+
+def shadow(days: int = 7, end: str | None = None, config: dict | None = None) -> dict:
+    """连续多日的 shadow 汇总：一周里有几次 A 类事件、漏了几次。
+
+    这是 ADR-0099 的验收工具——「要不要开自动补投」这个问题，只能用这几天的
+    真实数字回答，不能用一天的印象回答。
+    """
+    from datetime import timedelta
+
+    cfg = {**DEFAULTS, **(config or {})}
+    end_d = (datetime.fromisoformat(end).date() if end
+             else datetime.now(CST).date())
+    rows = []
+    for i in range(days - 1, -1, -1):
+        d = (end_d - timedelta(days=i)).isoformat()
+        if not fc.candidates_path(d).exists():
+            rows.append({"date": d, "ok": False, "reason": "当日无候选池"})
+            continue
+        rep = report(d, limit=50, config=cfg)
+        if not rep.get("ok"):
+            rows.append({"date": d, "ok": False, "reason": rep.get("reason")})
+            continue
+        mc = [c for c in rep["clusters"] if c.get("must_cover")]
+        rows.append({
+            "date": d, "ok": True,
+            "pool_items": rep["pool"]["items"],
+            "unique_titles": rep["pool"]["unique_titles"],
+            "plan_exists": rep.get("plan_exists"),
+            "must_cover": len(mc),
+            "covered": [c["label"] for c in mc if c.get("in_plan")],
+            "missed": [{"label": c["label"], "n_titles": c["n_titles"],
+                        "n_sources": c["n_sources"]} for c in mc if c.get("missed")],
+        })
+
+    with_pool = [r for r in rows if r["ok"]]
+    total_must = sum(len(r["covered"]) + len(r["missed"]) for r in with_pool)
+    total_missed = sum(len(r["missed"]) for r in with_pool)
+    return {
+        "ok": True,
+        "days": days,
+        "with_pool": len(with_pool),
+        "days_with_must_cover": sum(1 for r in with_pool if r["must_cover"]),
+        "total_must_cover": total_must,
+        "total_missed": total_missed,
+        "miss_rate": round(total_missed / total_must, 3) if total_must else None,
+        "rows": rows,
+        "note": "shadow：只统计，不驱动任何动作。miss_rate 用「簇」为单位，不是「条」。",
     }
 
 

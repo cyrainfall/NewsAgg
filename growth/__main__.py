@@ -79,6 +79,9 @@ def main(argv=None):
                    help="把 JSON 文件里的探针追加进队列（[{title,body,pattern,topic}]）")
     p.add_argument("--dry", action="store_true", help="只打印将要追加的内容，不写文件")
     p.add_argument("--max-per-day", type=int, default=6, help="当天探针总额度")
+    p = sub.add_parser("hot-shadow", help="连续多日事件簇 shadow 汇总（ADR-0099 验收用）")
+    p.add_argument("--days", type=int, default=7, help="看最近几天")
+    p.add_argument("--end", default=None, help="截止日（默认今天）")
     p = sub.add_parser("check-claim",
                        help="写作前：内涵（反方句式）+ 主语测试（ADR-0097）")
     p.add_argument("--title", default=None,
@@ -109,6 +112,8 @@ def main(argv=None):
     elif a.cmd == "hot":
         rep = hot.report(a.date, limit=a.limit)
         print(hot.render(rep) if a.text else json.dumps(rep, ensure_ascii=False, indent=2))
+    elif a.cmd == "hot-shadow":
+        _print(hot.shadow(days=a.days, end=a.end))
     elif a.cmd == "hot-probe":
         if a.append:
             payload = json.loads(Path(a.append).read_text(encoding="utf-8"))

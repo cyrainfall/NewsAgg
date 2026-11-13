@@ -135,10 +135,27 @@ class TestVerdicts(unittest.TestCase):
         self.assertFalse(hot.verdicts(self._cluster(n_titles=12, n_sources=1), "")["rule_a"])
         self.assertTrue(hot.verdicts(self._cluster(n_titles=8, n_sources=2), "")["rule_a"])
 
+    def test_alt_term_counts_as_coverage(self):
+        """簇名是「英伟达」而计划里写的是「黄仁勋」——也该算覆盖。"""
+        c = self._cluster(label="英伟达", alt_terms=[{"term": "英伟达"}, {"term": "黄仁勋"}])
+        v = hot.verdicts(c, hot._norm_title("今天的判断：黄仁勋辞职没人能给基准"))
+        self.assertTrue(v["in_plan"])
+        self.assertFalse(v["missed"])
+
     def test_rule_b_three_sources_is_enough(self):
         v = hot.verdicts(self._cluster(n_titles=4, n_sources=3), "别的")
         self.assertTrue(v["rule_b"])
         self.assertTrue(v["must_cover"])
+
+
+class TestShadow(unittest.TestCase):
+    def test_no_pool_days_are_empty_not_error(self):
+        rep = hot.shadow(days=3, end="1999-01-01")
+        self.assertTrue(rep["ok"])
+        self.assertEqual(rep["with_pool"], 0)
+        self.assertEqual(rep["total_must_cover"], 0)
+        self.assertIsNone(rep["miss_rate"])
+        self.assertEqual([r["ok"] for r in rep["rows"]], [False, False, False])
 
 
 class TestReport(unittest.TestCase):

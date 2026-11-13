@@ -1,0 +1,142 @@
+{
+  "date": "2026-11-13",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "ai-productivity-claims-lack-reproducible-benchmarks.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-11-13",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-11-13.json",
+    "sent": 4,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "你上一场面试考的手写算法，现在每天改AI代码：哪一关更真？",
+        "verdict": "title_found",
+        "gid": "1881748233224263"
+      },
+      {
+        "ok": true,
+        "title": "你重构一个官网烧掉52美元：85分钟，这算提效还是烧钱？",
+        "verdict": "title_found",
+        "gid": "1881748320421896"
+      },
+      {
+        "ok": true,
+        "title": "22个开源项目拒收AI代码：程序员交的活，维护者不想认",
+        "verdict": "title_found",
+        "gid": "1881748395595011"
+      },
+      {
+        "ok": true,
+        "title": "空窗1年的程序员，输给的不是AI：是HR筛简历那一栏",
+        "verdict": "title_found",
+        "gid": "1881748482319428"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-11-13T21:07:18.360072+08:00",
+    "slug": "2026-11-13-layoff-ai-benchmark",
+    "title": "被裁的人，输给的不是AI，是一份没人能复现的提效报告",
+    "title_on_platform": "被裁的人，输给的不是AI，是一份没人能复现的提效报告",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"被裁的人，输给的不是AI，是一份没人能复现的提效报告\",\n  \"expected_title\": \"被裁的人，输给的不是AI，是一份没人能复现的提效报告\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/publish\"\n}\n",
+    "daily_override": null,
+    "card_file": "ai-productivity-claims-lack-reproducible-benchmarks.md",
+    "snapshot": {
+      "content_sha256": "fbfe127f29dc9488a56945cb436ec6134b8c7c9920a66cdcc2fe2517602296d1",
+      "published_at": "2026-11-13T21:08:50.247229+08:00",
+      "git_blob": "4ea87c3b9b1a89a2064acedba2e5a91ddc1e35e6"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "被裁"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": false
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "交接那天，被裁的人把文档整理成一份清单，一条一条写清哪段代码谁维护、哪个客户不能催。写完之后他按下保存，工具在旁边自动生成了一段摘要，三行，读起来挺顺。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 0,
+        "with_source": 0,
+        "ratio": null,
+        "raw_matches": 0
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": true,
+        "markers": [
+          "上一篇"
+        ]
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-11-13T21:07:18.360072+08:00|2026-11-13-layoff-ai-benchmark|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7707642183200948779",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

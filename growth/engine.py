@@ -88,6 +88,10 @@ CONFIG = {
     "claim_reason_markers": [
         "因为", "原因", "在于", "由于", "之所以", "证据", "实测",
     ],
+    # 词表/权重一改，历史分数就不可比。所以每次动 CONFIG 都要抬版本号，
+    # 并让它出现在 daily-plan 的输出里（写进 plan-<日期>.md 可追溯）。
+    # 2026-11-13.2：PAIN_MARKERS 去掉单字「裁」；hot 加分修回 0~10。
+    "config_version": "2026-11-13.2",
     "claim_min_chars": 20,
     "claim_max_chars": 300,
 }
@@ -112,7 +116,12 @@ CURIOSITY_MARKERS = ["?", "？", "为什么", "凭什么", "凭啥", "谁", "怎
 PAYOFF_MARKERS = ["省钱", "省了", "多赚", "少花", "涨了", "多了", "少了", "该重算", "该改", "别再", "先别", "删了", "换成", "记下来", "算一笔", "问一次"]
 INDUSTRY_MARKERS = ["行业", "趋势", "格局", "新阶段", "标志着", "综述", "全景", "观察", "深度解析"]
 OVERVIEW_MARKERS = ["行业", "趋势", "格局", "标志着", "综述", "全景", "观察", "盘点", "一览"]
-PAIN_MARKERS = ["裁", "失业", "降薪", "工资", "饭碗", "岗位", "被替代", "替代", "加班", "返工", "焦虑", "亏", "赔", "花冤枉钱", "报价", "涨薪", "求职", "面试"]
+# 「裁」不能写成单字：它会把「总裁」「副总裁」「裁定」全当成裁员信号，
+# 于是所有高管人事新闻白拿 25 分痛点（2026-11-13 实测：黄仁勋辞职那批
+# 50 分里有 25 分来自「总裁」的「裁」）。
+PAIN_MARKERS = ["裁员", "被裁", "裁掉", "裁撤", "减员", "失业", "降薪", "工资",
+                "饭碗", "岗位", "被替代", "替代", "加班", "返工", "焦虑", "亏", "赔",
+                "花冤枉钱", "报价", "涨薪", "求职", "面试"]
 ACTION_MARKERS = ["怎么", "如何", "该", "别", "先", "算", "改", "换", "删", "记", "问", "查", "试", "用", "做"]
 BRANDS = ["AI", "GPT", "Claude", "Gemini", "DeepSeek", "Meta", "Google", "谷歌", "字节", "英伟达", "NVIDIA", "思科", "Cursor", "Codex", "H200", "Qwen", "Llama"]
 
@@ -232,8 +241,16 @@ def score_topic(topic: dict, config: dict | None = None) -> dict:
     score = sum(w[k] for k in parts if parts[k])
     if _has(text, OVERVIEW_MARKERS):
         score += w["overview_penalty"]
-    # hot 越高越加分（最多 +10），位次上行的额外 +5
-    score += min(10, int((topic.get("hot") or 0) // 10))
+    # hot 越高越加分（最多 +10），位次上行的额外 +5。
+    # 注意 hot 的口径：from_candidates 已按「同源内位次」映射成 0~10
+    # （ADR-0056），所以这里直接取整即可。旧实现写的是 int(hot // 10)，
+    # 在 0~10 的输入上恒为 0（只有 hot=10 才得 1）——注释承诺的 +10
+    # 实际只值 +1，等于「当天最热」和「榜尾」在选题分上没有区别。
+    try:
+        _hot = float(topic.get("hot") or 0)
+    except (TypeError, ValueError):
+        _hot = 0.0
+    score += max(0, min(10, round(_hot)))
     if topic.get("climbing"):
         score += 5
     score = max(0, min(100, score))

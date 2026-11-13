@@ -10,6 +10,7 @@
     python -m growth craft <file>  # 叙事观测镜（只观察，不判定、不拦发）
     python -m growth craft-compare # 原稿 vs 作家视角重写稿的前后对照
     python -m growth craft-demo    # 演示观测镜读一篇真实成稿
+    python -m growth hot           # 事件簇观测（ADR-0099）：只观测，不进任何门
 """
 from __future__ import annotations
 
@@ -21,7 +22,7 @@ from pathlib import Path
 
 from .engine import (CONFIG, CST, diagnose, score_title, score_topic, build_plan,
                      review, structure_cooldown)
-from . import claim, craft, from_candidates
+from . import claim, craft, from_candidates, hot
 
 
 def _print(obj):
@@ -67,6 +68,10 @@ def main(argv=None):
                    help="冷却天数（默认 CONFIG.structure_cooldown_days=3）")
     p = sub.add_parser("daily-plan", help="09:00 用：真实候选池 → 打分 → 探针矩阵")
     p.add_argument("date", nargs="?", default=None)
+    p = sub.add_parser("hot", help="观测：事件簇（当天大家在讨论什么，ADR-0099）")
+    p.add_argument("--date", default=None, help="内容日（默认今天 Asia/Shanghai）")
+    p.add_argument("--limit", type=int, default=8, help="最多输出几个簇")
+    p.add_argument("--text", action="store_true", help="输出人读版本而不是 JSON")
     p = sub.add_parser("check-claim",
                        help="写作前：内涵（反方句式）+ 主语测试（ADR-0097）")
     p.add_argument("--title", default=None,
@@ -94,6 +99,9 @@ def main(argv=None):
             _print(r)
     elif a.cmd == "cooldown":
         _print(structure_cooldown(date=a.date, days=a.days))
+    elif a.cmd == "hot":
+        rep = hot.report(a.date, limit=a.limit)
+        print(hot.render(rep) if a.text else json.dumps(rep, ensure_ascii=False, indent=2))
     elif a.cmd == "from-candidates":
         _print(from_candidates.brief(a.date))
     elif a.cmd == "daily-plan":
@@ -105,11 +113,27 @@ def main(argv=None):
         else:
             scored = sorted((score_topic(t) for t in topics), key=lambda x: -x["score"])
             plan = build_plan(topics, date=b["date"])
+            # 事件簇（ADR-0099）：shadow 阶段只报告，不参与 picked/probes 的生成。
+            # 它回答的是 score_topic 答不了的那个问题——「今天大家在讨论什么」。
+            hr = hot.report(b["date"], limit=6)
+            must = [{"label": c["label"], "alt_terms": [t["term"] for t in c["alt_terms"][:3]],
+                     "n_titles": c["n_titles"], "n_sources": c["n_sources"],
+                     "best_rank": c["best_rank"], "best_source": c["best_source"],
+                     "samples": c["samples"][:2], "top_score": c["top_score"]}
+                    for c in (hr.get("clusters") or []) if c.get("must_cover")]
             _print({
                 "ok": True, "date": b["date"],
+                "config_version": CONFIG.get("config_version"),
                 "candidates": b["n_items"], "climbing": b["n_climbing"],
                 "top_topics": scored[:6],
                 "probes": plan["probes"],
+                "hot": {
+                    "ok": hr.get("ok", False),
+                    "must_cover": must,
+                    "clusters": (hr.get("clusters") or [])[:5],
+                    "note": "观测：不进任何门。must_cover 是「按测线应当被计划覆盖」的标记，"
+                            "shadow 阶段不改 probes；09:00 必须把它写进 plan 并说明覆盖与否。",
+                },
                 "stop_rule": plan["stop_rule"],
             })
     elif a.cmd == "craft":

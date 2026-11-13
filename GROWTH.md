@@ -109,6 +109,12 @@
   说不出反方就是在复述。它只对长文必填，记在 `growth/data/plan-<日期>.md` 的
   `## 判断（反方句式）` 段；探针只过「标题主语必须是一个人」这一条。
   两条判据都不解释 CTR：内涵治复述，点击归标题与探针。
+- **「今天有什么大事」不能靠选题打分器发现（ADR-0099）。** `score_topic` 四维全是
+  「读者处境」语言，一条名人/公司事件在里面近乎为零。所以另立**事件簇观测**：
+  跨源同题条数 / 源覆盖 / 榜位——全是数出来的客观事实，不用词表、不用模型。
+  2026-11-13 实测：黄仁勋辞职 31 条去重 / 3 源 / 双榜一，选题分 25~51，
+  一条都没进计划；而当天选中的两条各只有 1 条、1 个源。
+  它是**观测镜**（shadow），先只报告；要覆盖就先用最便宜的探针去接。
 
 新的可执行主控在 [`growth/`](./growth/)：
 
@@ -120,6 +126,7 @@
 | `python -m growth plan` | 生成当日探针矩阵 + 长文任务书，落 `growth/data/plan-<date>.md` |
 | `python -m growth review` | 读回真实表现，产出加推/停投/明日改写；报 `data_stale` / `probes_sent_in_window`，负样本幂等写入 `growth/data/ctr-log.jsonl` |
 | `python -m growth check-claim --date <日期>` | 写作前：校验 plan 的「判断（反方句式）」段；`--title/--text` 可单查外壳或内涵（ADR-0097） |
+| `python -m growth hot --date <日期>` | 事件簇观测（ADR-0099）：当天大家在讨论什么、有没有被计划覆盖；**只观测，不进任何门** |
 
 规则只有一份：[`growth/RULES.md`](./growth/RULES.md)。
 打分器 [`growth/engine.py`](./growth/engine.py) 是它的唯一实现，测试 [`tests/test_growth.py`](./tests/test_growth.py) 是它的唯一消费者。

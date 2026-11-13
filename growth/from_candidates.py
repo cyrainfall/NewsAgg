@@ -14,6 +14,8 @@ import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from .engine import CONFIG
+
 CST = timezone(timedelta(hours=8))
 
 
@@ -102,6 +104,7 @@ def brief(date: str | None = None) -> dict:
     topics = load_topics(d)
     return {
         "date": d,
+        "config_version": CONFIG.get("config_version"),
         "path": str(path),
         "exists": path.exists(),
         "n_items": len(topics),

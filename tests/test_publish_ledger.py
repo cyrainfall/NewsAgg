@@ -330,5 +330,68 @@ class PublishBodyFileTest(unittest.TestCase):
                          "又改回传原文件了：正文会带上标题行，平台上标题显示两遍")
 
 
+class PublishMetaBlockTest(unittest.TestCase):
+    """文末「## 元信息」是工作台，不是正文（2026-11-30 事故）。
+
+    写作约定要求把挂卡 / 事件锚 / 演算口径写进成稿文末，好让循环 C 能归因。
+    发布侧此前只剥 H1，于是那一整段（576 字，含内部词「挂卡」）被原样发到了平台上。
+
+    这一类事故的形状值得记住：**功能全绿、报告全绿、只有读者看得见**。和 10-30 的
+    标题发两遍同型——缺的不是某条规则，是「正文到哪结束」这件事从来没被定义过。
+    """
+
+    def _load_publish(self):
+        import importlib.util
+
+        path = ROOT / ".agents" / "skills" / "newsagg-publish" / "scripts" / "publish.py"
+        spec = importlib.util.spec_from_file_location("_pub_meta_under_test", path)
+        mod = importlib.util.module_from_spec(spec)
+        assert spec.loader is not None
+        spec.loader.exec_module(mod)
+        return mod
+
+    def test_meta_block_is_cut_from_body(self) -> None:
+        pub = self._load_publish()
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "outputs"
+            out.mkdir(parents=True)
+            (out / "2026-11-30-x.md").write_text(
+                "# 一个标题\n\n第一段判断。\n\n第二段正文。\n\n"
+                "## 元信息\n\n- 挂卡：`some-card.md`\n- 事件锚：某媒体 — https://example.com\n",
+                encoding="utf-8")
+
+            title, body = pub.read_publish_snapshot(out, "2026-11-30-x")
+            self.assertEqual(title, "一个标题")
+            self.assertIn("第二段正文", body)
+            self.assertNotIn("元信息", body, "元信息标题被发到平台了")
+            self.assertNotIn("挂卡", body, "内部词「挂卡」被发到平台了")
+            self.assertNotIn("example.com", body, "出处链接不该进读者正文")
+
+    def test_other_meta_headings_are_cut_too(self) -> None:
+        pub = self._load_publish()
+        for heading in ("## 改写说明", "## 对照表", "## 附录", "## 注释"):
+            body = f"正文一句。\n\n{heading}\n\n不该发出去的内容。\n"
+            self.assertNotIn("不该发出去", pub.strip_meta_block(body),
+                             f"{heading} 没有被剥掉")
+
+    def test_body_without_meta_block_is_untouched(self) -> None:
+        pub = self._load_publish()
+        body = "第一段。\n\n## 小标题\n\n第二段。\n"
+        self.assertEqual(pub.strip_meta_block(body), body,
+                         "没有元信息块时不该改动正文")
+
+    def test_live_20261130_article_body_is_clean(self) -> None:
+        """拿事故当天的真实成稿回归：正文里不许留元信息块。"""
+        pub = self._load_publish()
+        md = ROOT / "outputs" / "2026-11-30-cheaper-model-bigger-bill.md"
+        if not md.exists():
+            self.skipTest("事故当天成稿不在仓库里")
+        _, body = pub.read_publish_snapshot(md.parent, md.stem)
+        self.assertNotIn("元信息", body)
+        self.assertNotIn("挂卡", body)
+        self.assertNotIn("标题问句已用数字还上", body)
+        self.assertIn("账单降不降", body, "正文本身不该被误删")
+
+
 if __name__ == "__main__":
     unittest.main()

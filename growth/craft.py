@@ -97,7 +97,7 @@ def _body_only(text: str) -> str:
     """
     title_m = re.search(r"^#\s+(.+)$", text, re.M)
     body = text[title_m.end():] if title_m else text
-    cut = re.search(r"^##\s+.*(?:改写说明|对照|说明|附录|注释)", body, re.M)
+    cut = re.search(r"^##\s+.*(?:改写说明|对照|说明|附录|注释|元信息)", body, re.M)
     if cut:
         body = body[:cut.start()]
     # 引用块（>）是元说明，不是正文

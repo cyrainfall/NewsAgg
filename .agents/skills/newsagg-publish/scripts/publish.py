@@ -352,8 +352,38 @@ def find_gid(payload: dict, title: str) -> str | None:
     return fallback
 
 
+# 成稿末尾的「工作台」区块：给作者和后续任务看的锚点/口径，**不是给读者读的正文**。
+# 09:00 的写作约定要求把出处链接、事件锚、演算口径写进文末「## 元信息」，
+# 于是它天然长在 outputs/<slug>.md 里；但发布只该发正文。
+META_HEADING = re.compile(
+    r"^##\s*(?:元信息|改写说明|对照表?|附录|注释)\s*$", re.M)
+
+
+def strip_meta_block(body: str) -> str:
+    """砍掉文末的工作台区块，只留读者该看的正文。
+
+    ## 为什么要有这一步（2026-11-30 事故）
+    `outputs/2026-11-30-cheaper-model-bigger-bill.md` 按写作约定在文末写了
+    「## 元信息」段（挂卡 / 事件锚 / 演算口径 / 标题问句怎么还的，共 576 字）。
+    写作侧照规矩写、发布侧只管剥 H1，中间**没有任何一处定义过「正文到哪结束」**，
+    于是整段连同内部词「挂卡」一起发到了平台上。
+
+    这类事故的特征是「功能测试全绿、报告全绿、只有读者看得见」——和 2026-10-30
+    标题发两遍同型：缺的不是某条规则，是**发布口对成稿格式的假设**。
+    判据放在这里而不是靠写作侧自觉：写作侧会继续按约定写元信息块（它有用，
+    循环 C 靠它归因），所以发布侧必须无条件剥。
+    """
+    cut = META_HEADING.search(body)
+    if cut:
+        body = body[:cut.start()]
+    return body.rstrip() + "\n"
+
+
 def read_publish_snapshot(out_dir: Path, slug: str) -> tuple[str, str] | None:
-    """读成稿（标题 + 正文）。成稿由写作阶段写入 outputs/。"""
+    """读成稿（标题 + 正文）。成稿由写作阶段写入 outputs/。
+
+    正文 = 文件去掉 H1、再去掉文末元信息块之后的部分。
+    """
     md = out_dir / f"{slug}.md"
     if not md.exists():
         return None
@@ -364,7 +394,7 @@ def read_publish_snapshot(out_dir: Path, slug: str) -> tuple[str, str] | None:
     if m:
         title = m.group(1).strip()
         body = text[m.end():].lstrip("\n")
-    return title, body
+    return title, strip_meta_block(body)
 
 
 def write_body_file(root: Path, slug: str, body: str) -> Path:

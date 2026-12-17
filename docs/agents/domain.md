@@ -1,63 +1,45 @@
-# Domain Docs
+# 领域文档
 
-How the engineering skills should consume this repo's domain documentation when
-exploring the codebase.
+工程类技能在探索代码库时应如何使用本仓的领域文档。
 
-> 2026-12 refactor: `GROWTH.md`, `CRAFT.md`, `docs/adr/` and `knowledge/cards/` are archived under
-> `archive/` — historical reference only. Current pipeline: `README-REFACTOR.md`; writing rules: `growth/WRITING.md`.
+> 2026-12 重构：`GROWTH.md`、`CRAFT.md`、`docs/adr/`、`knowledge/cards/` 已归档到 `archive/`——只作历史参考。
+> 当前流水线见 `README-REFACTOR.md`，写作规范见 `growth/WRITING.md`。
 
-## Before exploring, read these
+## 探索之前，先读这些
 
-- **`GLOSSARY.md`** at the repo root — the single source of domain vocabulary
-- **`docs/adr/`** — read the ADRs that touch the area you're about to work in
+- 根目录的 **`GLOSSARY.md`**——领域词汇的唯一来源
+- **`docs/adr/`**——读与你即将改动的领域相关的 ADR
 
-If any of these files don't exist, **proceed silently**. Don't flag their absence;
-don't suggest creating them upfront. The `/domain-modeling` skill creates them
-lazily when terms or decisions actually get resolved.
+如果这些文件不存在，**直接继续**。不要指出它们的缺失，也不要主动建议创建；`/domain-modeling` 技能会在术语或决策真正被敲定时按需创建。
 
-## Use the glossary's vocabulary
+## 使用词汇表的词汇
 
-When your output names a domain concept (in an issue title, a refactor proposal, a
-hypothesis, a test name), use the term as defined in `GLOSSARY.md`. Don't drift to
-synonyms the glossary explicitly avoids (`_Avoid_:` lines).
+当你的输出提到某个领域概念（议题标题、重构方案、假设、测试名）时，用 `GLOSSARY.md` 里定义的词。不要漂移到词汇表明确避开的同义词（`_Avoid_:` 行）。
+如果你需要的概念还不在词汇表里，这本身是一个信号：要么你在发明项目不使用的语言（重新考虑），要么确实存在缺口（记下来交给 `/domain-modeling`）。
 
-If the concept you need isn't in the glossary yet, that's a signal: either you're
-inventing language the project doesn't use (reconsider) or there's a real gap
-(note it for `/domain-modeling`).
+## 标出与 ADR 的冲突
 
-## Flag ADR conflicts
+如果你的输出与现有 ADR 矛盾，明确指出来，不要悄悄覆盖：
 
-If your output contradicts an existing ADR, surface it explicitly rather than
-silently overriding:
+> _与 ADR-0017（已发布内容不自动修改）冲突，但值得重开，因为……_
 
-> _Contradicts ADR-0017 (published content is not auto-edited), but worth reopening because…_
-
-## This repo's layout (single-context)
+## 本仓布局（单上下文）
 
 ```
 /
-├── GLOSSARY.md          ← terms, single source
-├── GROWTH.md            ← 运行总纲 (operating charter, current)
-├── growth/RULES.md      ← executable rules derived from GROWTH.md
-├── CONTEXT.md           ← historical archive (self-declared, see its header)
-├── DESIGN.md            ← historical archive
-├── WALKTHROUGH.md       ← historical archive
+├── README-REFACTOR.md   ← 当前运行骨架（单 21:00 任务）
+├── growth/WRITING.md    ← 写作规范（判断卡 + 检查清单）
+├── growth/              ← adapter / hot / research（研究 → 候选池/事件簇）
+├── .scratch/            ← 议题、规格、研究笔记
+├── archive/             ← 2026-12 归档的旧文档/旧判断层/旧技能（只读，历史）
 └── docs/
-    ├── adr/             ← ADR-0001 … ADR-0096 (96 files), append-only, next is 0097
-    ├── agents/          ← this file and its siblings
+    ├── agents/          ← 本文件及其同目录文件
     └── reviews/
 ```
 
-### ADRs are rationale, not current law
+（`GLOSSARY.md`、`docs/adr/` 属历史档案；仍在原路径，但不再约束运行动作。）
 
-`CONTEXT.md` declares that as of 2026-11-06 the operating charter is `GROWTH.md`,
-and that `DESIGN.md` / `WALKTHROUGH.md` / `docs/adr/0001..0094` are **historical
-archive**: readable, but no longer constraining runtime behaviour. (That header
-names 0094; the directory actually holds 96 ADRs, up to 0096. Treat the header's
-number as stale, not as a cutoff for what you may read.)
+### ADR 是理由，不是现行法律
 
-Read ADRs for *why* a shape exists — that reasoning is usually still valid. Do not
-cite an ADR as the reason a runtime action is required today; cite `GROWTH.md` or
-`growth/RULES.md` for that. If an ADR and `GROWTH.md` disagree, `GROWTH.md` wins,
-and the disagreement is worth writing up as a new ADR rather than silently
-resolving.
+`GROWTH.md` 已退役；2026-12 重构把判断层整体归档，当前运行骨架是 `README-REFACTOR.md`，写作规范是 `growth/WRITING.md`。
+读 ADR 是为了理解一种形态*为什么*存在——那套推理通常仍然成立。不要在解释今天的运行动作时引用 ADR 当依据；今天的行为依据是 `README-REFACTOR.md` 与 `growth/WRITING.md`。如果 ADR 与它们冲突，以现行文档为准，并把分歧记录下来而不是悄悄解决。

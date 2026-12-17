@@ -1,28 +1,26 @@
-# NewsAgg — agent notes
+# NewsAgg — agent 笔记
 
-## Current pipeline (2026-12 refactor)
+## 当前流水线（2026-12 重构）
 
-Read `README-REFACTOR.md` first: one 21:00 task — last30days research → writing → publish → readback → brief.
-Writing rules live in `growth/WRITING.md`; research/bridge code in `growth/research.py`, `growth/adapter.py`, `growth/hot.py`.
+先读 `README-REFACTOR.md`：只有一个 21:00 定时任务——last30days 研究 → 写作 → 发布 → 读回 → 简报。
+写作规范在 `growth/WRITING.md`；研究/桥接代码在 `growth/research.py`、`growth/adapter.py`、`growth/hot.py`。
 
-`GROWTH.md`, `CRAFT.md`, `docs/adr/`, `knowledge/cards/`, the old `growth/engine.py|craft.py|claim.py` and the
-`newsagg-collect` / `newsagg-triage` skills were archived under `archive/` in the 2026-12 refactor and are
-historical only — don't invoke them as operating rules.
+`GROWTH.md`、`CRAFT.md`、`docs/adr/`、`knowledge/cards/`、旧的 `growth/engine.py|craft.py|claim.py` 以及
+`newsagg-collect` / `newsagg-triage` 技能已在 2026-12 重构中归档到 `archive/`，只作历史参考——不要再把它们当作运行规则调用。
 
-## Agent skills
+## Agent 技能
 
-### Issue tracker
+### 议题跟踪
 
-Issues and specs live as markdown under `.scratch/<feature-slug>/` (no `gh`, no GitHub Issues dependency). See `docs/agents/issue-tracker.md`.
+议题与规格写成 `.scratch/<feature-slug>/` 下的 Markdown（不依赖 `gh`，也不依赖 GitHub Issues）。见 `docs/agents/issue-tracker.md`。
 
-### Triage labels
+### 分诊标签
 
-The five canonical triage roles, label string equal to role name, plus `bug`/`enhancement` categories. See `docs/agents/triage-labels.md`.
+五个规范分诊角色（标签字符串与角色名相同），外加 `bug`/`enhancement` 两类。见 `docs/agents/triage-labels.md`。
 
-### Domain docs
+### 领域文档
 
-Historical: root `GLOSSARY.md` + `docs/adr/`; see `docs/agents/domain.md` for the same caveat.
+历史档案：根目录 `GLOSSARY.md` + `docs/adr/`；同样的注意事项见 `docs/agents/domain.md`。
 
-`reference/` is not in git but carries required local patches — before debugging a source
-or the publish path, check `docs/reference-patches.md` (what was patched, what breaks if lost).
-The DailyHotApi entries are historical (collection layer retired); the toutiao-ops publish patches still apply.
+`reference/` 不在 git 里，但带有必需的本地补丁——调试某个源或发布链路之前，先看 `docs/reference-patches.md`（打了什么补丁、弄丢会坏什么）。
+DailyHotApi 的条目是历史（采集层已退役）；toutiao-ops 的发布补丁仍然适用。

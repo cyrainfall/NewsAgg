@@ -1,0 +1,146 @@
+{
+  "date": "2026-11-26",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "ai-replacing-developers-misreads-the-work.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-11-26",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-11-26.json",
+    "sent": 5,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "黄仁勋说英伟达不需要接班人：你的票跟这个判断走吗？",
+        "verdict": "title_found",
+        "gid": "1882925928031308"
+      },
+      {
+        "ok": true,
+        "title": "打工人问华为为何砍掉柔光膜：多数人不喜欢，是哪个多数",
+        "verdict": "title_found",
+        "gid": "1882926006365260"
+      },
+      {
+        "ok": true,
+        "title": "程序员让AI写了半年：为什么反而不会写代码了？",
+        "verdict": "title_found",
+        "gid": "1882926095984704"
+      },
+      {
+        "ok": true,
+        "title": "程序员发了数百条骂华为的评论被查：谁在给他素材？",
+        "verdict": "title_found",
+        "gid": "1882926186497024"
+      },
+      {
+        "ok": true,
+        "title": "AI帮我写了半年代码，我越来越不会写了：省下的力气去哪",
+        "verdict": "title_found",
+        "gid": "1882926270048412"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-11-26T21:07:44.536604+08:00",
+    "slug": "2026-11-26-skill-atrophy",
+    "title": "程序员让AI写了半年代码：写得越顺，读得越慢",
+    "title_on_platform": "程序员让AI写了半年代码：写得越顺，读得越慢",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"程序员让AI写了半年代码：写得越顺，读得越慢\",\n  \"expected_title\": \"程序员让AI写了半年代码：写得越顺，读得越慢\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/publish\"\n}\n",
+    "daily_override": null,
+    "card_file": "ai-replacing-developers-misreads-the-work.md",
+    "snapshot": {
+      "content_sha256": "ff4a7e3ac2ee40170f82d82c880bce5d4636b8b14d4eb820c7d3f44c60a55296",
+      "published_at": "2026-11-26T21:09:20.468812+08:00",
+      "git_blob": "6fdb3a589fc792659bf67e98188e8994e1762935"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "程序员"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": false
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "他答：第一周写到一半想不起来怎么写循环了。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 1,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 1
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-11-26T21:07:44.536604+08:00|2026-11-26-skill-atrophy|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7712466459628241423",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

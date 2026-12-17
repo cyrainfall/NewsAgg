@@ -24,9 +24,8 @@ on:
 
 jobs:
   # ── 单元测试：矩阵覆盖两个真实解释器 ──────────────────────────────
-  # run_all.sh 用**裸 python3** 调绝大多数脚本（服务器上是 3.9），而封面/取图步骤
-  # 钉的是 `COVER_PY=.uv-tools/wewrite/bin/python`（3.12，ADR-0039/0052）。
-  # 两个版本都在生产路径上，所以两个都要测——只测一个等于只保护一半链路。
+  # growth/ 与发布/表现脚本用裸 python3 跑（下限 3.9）；last30days 是 vendored 技能，
+  # 要求 3.12，不在本流水线的检查范围内。两个版本都在生产路径上，所以两个都要测。
   # 3.9 尤其重要：它是**下限**，用了 3.10+ 语法（如运行期求值的 `X | None`）会
   # 在服务器上直接崩，而本机开发用的 3.12 不会报错。
   unittest:
@@ -80,25 +79,33 @@ jobs:
           # 用下限版本做语法检查：能在 3.9 上编译，才可能在服务器上跑（ADR-0039）。
           python-version: "3.9"
 
-      - name: 编译全部 newsagg 脚本
+      - name: 编译 newsagg 脚本与 growth 代码
         run: |
           set -euo pipefail
-          # 只查 newsagg-* 的脚本：其余技能目录是 vendored 或本机工具，不属本流水线。
-          FILES=$(find .agents/skills -path '*/newsagg-*/scripts/*.py' | sort)
+          # 只查 newsagg-* 的脚本与 growth/ 的自有代码：其余技能目录是 vendored 或本机工具，不属本流水线。
+          FILES=$({ find .agents/skills -path '*/newsagg-*/scripts/*.py'; find growth -name '*.py' -not -path '*/__pycache__/*'; } | sort)
           echo "$FILES" | sed 's/^/  /'
           COUNT=$(echo "$FILES" | grep -c . || true)
           if [ "${COUNT:-0}" -lt 1 ]; then
-            echo "::error::没有找到任何 newsagg 脚本——find 的条件写错了，这不是通过"
+            echo "::error::没有找到任何 newsagg/growth 脚本——find 的条件写错了，这不是通过"
             exit 1
           fi
           python3 -m py_compile $FILES
           echo "✅ ${COUNT} 个脚本编译通过（Python $(python3 -V 2>&1)）"
 
-      - name: 检查编排器是合法 bash
+      - name: 检查 shell 脚本是合法 bash
         run: |
           set -euo pipefail
-          bash -n .agents/skills/newsagg-collect/scripts/run_all.sh
-          echo "✅ run_all.sh 语法通过"
+          # run_all.sh（采集编排器）已随 2026-12 重构归档；本步骤只检查仍在用的 scripts/*.sh。
+          FILES=$(find scripts -maxdepth 1 -name '*.sh' | sort)
+          if [ -z "$FILES" ]; then
+            echo "scripts/ 下没有 .sh 文件"
+            exit 0
+          fi
+          for f in $FILES; do
+            bash -n "$f"
+            echo "✅ $f 语法通过"
+          done
 
       - name: 检查测试目录里有测试
         run: |

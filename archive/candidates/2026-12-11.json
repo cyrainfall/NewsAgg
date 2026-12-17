@@ -1,0 +1,6370 @@
+{
+  "collected_at": "2026-12-11T21:13:19.737798+08:00",
+  "timezone": "Asia/Shanghai",
+  "base": "http://127.0.0.1:6688",
+  "sources": [
+    "36kr",
+    "csdn",
+    "github",
+    "ithome",
+    "juejin",
+    "sspai",
+    "toutiao"
+  ],
+  "counts": {
+    "fetched": 283,
+    "kept": 106,
+    "dropped": 177,
+    "sources_ok": 7,
+    "sources_failed": 0,
+    "kept_new": 3,
+    "runs_today": 3
+  },
+  "source_meta": [
+    {
+      "source": "toutiao",
+      "shape": "dailyhot",
+      "total": 50,
+      "from_cache": true,
+      "update_time": "2026-12-11T13:13:07.763Z",
+      "ok": true,
+      "age_minutes": 0.2,
+      "stale_threshold_minutes": 180.0,
+      "observations": 3
+    },
+    {
+      "source": "36kr",
+      "shape": "dailyhot",
+      "total": 50,
+      "from_cache": true,
+      "update_time": "2026-12-11T13:13:08.302Z",
+      "ok": true,
+      "age_minutes": 0.2,
+      "stale_threshold_minutes": 180.0,
+      "observations": 3
+    },
+    {
+      "source": "juejin",
+      "shape": "dailyhot",
+      "total": 50,
+      "from_cache": true,
+      "update_time": "2026-12-11T13:13:08.484Z",
+      "ok": true,
+      "age_minutes": 0.2,
+      "stale_threshold_minutes": 180.0,
+      "observations": 3
+    },
+    {
+      "source": "csdn",
+      "shape": "dailyhot",
+      "total": 30,
+      "from_cache": true,
+      "update_time": "2026-12-11T13:13:08.861Z",
+      "ok": true,
+      "age_minutes": 0.2,
+      "stale_threshold_minutes": 180.0,
+      "observations": 3
+    },
+    {
+      "source": "ithome",
+      "shape": "dailyhot",
+      "total": 48,
+      "from_cache": true,
+      "update_time": "2026-12-11T13:13:10.379Z",
+      "ok": true,
+      "age_minutes": 0.2,
+      "stale_threshold_minutes": 180.0,
+      "observations": 3
+    },
+    {
+      "source": "sspai",
+      "shape": "dailyhot",
+      "total": 40,
+      "from_cache": true,
+      "update_time": "2026-12-11T13:13:11.926Z",
+      "ok": true,
+      "age_minutes": 0.1,
+      "stale_threshold_minutes": 180.0,
+      "observations": 3
+    },
+    {
+      "source": "github",
+      "shape": "dailyhot",
+      "total": 15,
+      "from_cache": true,
+      "update_time": "2026-12-11T13:13:14.174Z",
+      "ok": true,
+      "age_minutes": 0.1,
+      "stale_threshold_minutes": 2160.0,
+      "observations": 3
+    }
+  ],
+  "stale_sources": [],
+  "failures": [],
+  "recoveries": [],
+  "niche_keyword_count": 138,
+  "items": [
+    {
+      "source": "toutiao",
+      "id": "7717870173937123850",
+      "title": "日本已在北海道部署远程导弹",
+      "desc": "",
+      "hot": 1844157,
+      "url": "https://www.toutiao.com/trending/7717870173937123850/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/987e9015acf445b084675a04c120be0a~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=yTEXW%2FJVzcDJn3G4pSXciCFqr48%3D",
+      "rank": 30,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "部署"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 1844157,
+          "rank": 30,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 1844157,
+          "rank": 30,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 1844157,
+          "rank": 30,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "36kr",
+      "id": "4107079231751936",
+      "title": "刚刚，Anthropic内部模型Model 7曝光，28年AI或干完人类10万年任务",
+      "desc": "",
+      "hot": 101,
+      "url": "https://www.36kr.com/p/4107079231751936",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_960df632743f460586d7285001e37d52@000000@ai_oswg421183oswg1248oswg1872_img_000~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 1,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 101,
+          "rank": 1,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 101,
+          "rank": 1,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 101,
+          "rank": 1,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "36kr",
+      "id": "4107078437308163",
+      "title": "8点1氪丨大众汽车员工主动离职奖36万元；李飞飞出任AMD副总裁",
+      "desc": "",
+      "hot": 15,
+      "url": "https://www.36kr.com/p/4107078437308163",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_0d0784a4b9f34196885dad27114907d4@5667365_oswg82810oswg1053oswg495_img_jpg?x-oss-process=image/resize,m_mfit,w_600,h_400,limit_0/crop,w_600,h_400,g_center",
+      "rank": 2,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AMD"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 15,
+          "rank": 2,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 15,
+          "rank": 2,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 15,
+          "rank": 2,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "36kr",
+      "id": "4107188777092608",
+      "title": "今天，Claude王牌新功能全面开放了，OpenAI反手狙击",
+      "desc": "",
+      "hot": 37,
+      "url": "https://www.36kr.com/p/4107188777092608",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_f0cb9758b9674ce28c1b18701fe76af4@1743780481@ai_oswg881810oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 4,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "Claude"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 37,
+          "rank": 4,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 37,
+          "rank": 4,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 37,
+          "rank": 4,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "36kr",
+      "id": "4106621054125826",
+      "title": "谷歌团队发布硬核论文：只要21秒，即可破解比特币和以太坊",
+      "desc": "",
+      "hot": 3,
+      "url": "https://www.36kr.com/p/4106621054125826",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_c89831c5c4404b8d9847b6059989efbe@000000@ai_oswg255342oswg1536oswg1536_img_000~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 5,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "发布"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 3,
+          "rank": 5,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 3,
+          "rank": 5,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 3,
+          "rank": 5,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "36kr",
+      "id": "4107046922061314",
+      "title": "《时代》26年年度人物，只给了Claude之父",
+      "desc": "",
+      "hot": 3,
+      "url": "https://www.36kr.com/p/4107046922061314",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_4562f235630240b88b251348838bec47@1743780481@ai_oswg819540oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 6,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "Claude"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 3,
+          "rank": 6,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 3,
+          "rank": 6,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 3,
+          "rank": 6,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "36kr",
+      "id": "4107270314477313",
+      "title": "别再骂谷歌Antigravity了，手把手带你避坑，这7个神仙指令让Gemini 4更香",
+      "desc": "",
+      "hot": 14,
+      "url": "https://www.36kr.com/p/4107270314477313",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_23fc4006c44748ffaab253033f779e00@1743780481@ai_oswg851278oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 9,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "Gemini"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 14,
+          "rank": 9,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 14,
+          "rank": 9,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 14,
+          "rank": 9,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "36kr",
+      "id": "4107087092123401",
+      "title": "开源社区骂开了，****“开源模型下载要实名登记”",
+      "desc": "",
+      "hot": 8,
+      "url": "https://www.36kr.com/p/4107087092123401",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_0da02ecdc944458e91ec4fe5e1da3d57@000000@ai_oswg320199oswg2048oswg1152_img_000~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 10,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "开源"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 8,
+          "rank": 10,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 8,
+          "rank": 10,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 8,
+          "rank": 10,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "36kr",
+      "id": "4107078776866566",
+      "title": "Claude 把 App Store 和 GitHub 缝合在一起，却不是为了让你下载",
+      "desc": "",
+      "hot": 3,
+      "url": "https://www.36kr.com/p/4107078776866566",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_0b2ebcb50b1d4715a5f131fafe90ac33@1743780481@ai_oswg885226oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 11,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "Claude",
+        "GitHub"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 3,
+          "rank": 11,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 3,
+          "rank": 11,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 3,
+          "rank": 11,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "36kr",
+      "id": "4107155053053696",
+      "title": "OpenAI震撼出手：AI攻破一半杨振宁世纪悬念，诺奖得主亲自盖章",
+      "desc": "",
+      "hot": 3,
+      "url": "https://www.36kr.com/p/4107155053053696",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_93378d198f824f84a01b549de18e65d7@1743780481@ai_oswg890056oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 12,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 3,
+          "rank": 12,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 3,
+          "rank": 12,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 3,
+          "rank": 12,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "36kr",
+      "id": "4067926345979013",
+      "title": "戳破“10x程序员”泡沫：为何只有2%的人靠AI实现了十倍提效？",
+      "desc": "",
+      "hot": 24,
+      "url": "https://www.36kr.com/p/4067926345979013",
+      "cover": "https://img.36krcdn.com/hsossms/20261113/v2_07121694c3f94cf09989cb1d2d254b21@1694@ai_oswg818666oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 15,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI",
+        "程序员"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 24,
+          "rank": 15,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 24,
+          "rank": 15,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 24,
+          "rank": 15,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "36kr",
+      "id": "4107274840851974",
+      "title": "第一杯AI酸奶，开始恶心顾客了",
+      "desc": "",
+      "hot": null,
+      "url": "https://www.36kr.com/p/4107274840851974",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_dd9614055c294c269c90bdf8d90812d0@000000@ai_oswg148525oswg1872oswg1248_img_000~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 17,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": null,
+          "rank": 17,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": null,
+          "rank": 17,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": null,
+          "rank": 17,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "36kr",
+      "id": "4107150671464201",
+      "title": "刚刚，Claude Duet全量上线，Opus 5.5原生，自带云电脑还能指挥Claude Code",
+      "desc": "",
+      "hot": 2,
+      "url": "https://www.36kr.com/p/4107150671464201",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_3d6e6777763f489abb9e56a7c44f097c@1743780481@ai_oswg929888oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 19,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "Claude",
+        "云"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 2,
+          "rank": 19,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 2,
+          "rank": 19,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 2,
+          "rank": 19,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "36kr",
+      "id": "4107112166934275",
+      "title": "到底有谁在“AI短剧”里真的赚到了？｜风向",
+      "desc": "",
+      "hot": 12,
+      "url": "https://www.36kr.com/p/4107112166934275",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_77745bc0ce754ad88a0f06e8d52ff26e@5509299_oswg511195oswg600oswg400_img_png",
+      "rank": 22,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 12,
+          "rank": 22,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 12,
+          "rank": 22,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 12,
+          "rank": 22,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "36kr",
+      "id": "4107566854227463",
+      "title": "大模型公司，开始重金雇人省钱",
+      "desc": "",
+      "hot": null,
+      "url": "https://www.36kr.com/p/4107566854227463",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_f149d84016dd49c89489414f1c41dcf0@000000_oswg42117oswg900oswg383_img_000?x-oss-process=image/resize,m_mfit,w_600,h_400,limit_0/crop,w_600,h_400,g_center",
+      "rank": 26,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "大模型"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": null,
+          "rank": 26,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": null,
+          "rank": 26,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": null,
+          "rank": 26,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "36kr",
+      "id": "4107141953590918",
+      "title": "AI玩具出海报告：从“会说话”到“懂陪伴”的千亿级跨越",
+      "desc": "",
+      "hot": 9,
+      "url": "https://www.36kr.com/p/4107141953590918",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_2864bcb95539426797df110ff24fbfa8@1743780481@ai_oswg910994oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 28,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI",
+        "出海"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 9,
+          "rank": 28,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 9,
+          "rank": 28,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 9,
+          "rank": 28,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "36kr",
+      "id": "4106209409664515",
+      "title": "买软件不如造Agent，企业重塑生产力",
+      "desc": "",
+      "hot": 9,
+      "url": "https://www.36kr.com/p/4106209409664515",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_097d59b7f59c44f6858718ef8aecd1ad@1215450627_oswg382170oswg600oswg400_img_png",
+      "rank": 33,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "Agent"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 9,
+          "rank": 33,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 9,
+          "rank": 33,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 9,
+          "rank": 33,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "36kr",
+      "id": "4107161380701699",
+      "title": "36氪首发丨复旦团队做二维存储芯片完成近亿元天使轮融资，顶级财投及多家产业方下注",
+      "desc": "",
+      "hot": 5,
+      "url": "https://www.36kr.com/p/4107161380701699",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_181ef6bcac344604b9a60333534a2ce5@000000_oswg83419oswg1280oswg544_img_000?x-oss-process=image/resize,m_mfit,w_600,h_400,limit_0/crop,w_600,h_400,g_center",
+      "rank": 36,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "芯片",
+        "融资"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 5,
+          "rank": 36,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 5,
+          "rank": 36,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 5,
+          "rank": 36,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "36kr",
+      "id": "4107211908155137",
+      "title": "芯片巨头，疯抢光互连资产",
+      "desc": "",
+      "hot": 3,
+      "url": "https://www.36kr.com/p/4107211908155137",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_5c6ef119a3af44eebe1d8866885600fa@000000@ai_oswg340219oswg2048oswg1152_img_000~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 38,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "芯片"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 3,
+          "rank": 38,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 3,
+          "rank": 38,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 3,
+          "rank": 38,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "36kr",
+      "id": "4107421481228164",
+      "title": "家电龙头，也开始屯芯片了",
+      "desc": "",
+      "hot": null,
+      "url": "https://www.36kr.com/p/4107421481228164",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_f1f3f0527f6c4c35af67db117b16b754@5888275@ai_oswg963249oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 43,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "芯片"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": null,
+          "rank": 43,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": null,
+          "rank": 43,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": null,
+          "rank": 43,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "36kr",
+      "id": "4106410681698048",
+      "title": "Anthropic未发布模型自创秘密语言",
+      "desc": "",
+      "hot": 5,
+      "url": "https://www.36kr.com/p/4106410681698048",
+      "cover": "https://img.36krcdn.com/hsossms/20261210/v2_cfe2d4833fea4d778d18de7f85e94358@000000@ai_oswg299920oswg1536oswg1536_img_000~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 46,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "语言",
+        "发布"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 5,
+          "rank": 46,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 5,
+          "rank": 46,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 5,
+          "rank": 46,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7716747988887453747",
+      "title": "前端html转pdf分页问题终极解决方案，已开源",
+      "desc": "",
+      "hot": 1836,
+      "url": "https://juejin.cn/post/7716747988887453747",
+      "cover": "",
+      "rank": 1,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "开源",
+        "前端"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 1836,
+          "rank": 1,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 1836,
+          "rank": 1,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 1836,
+          "rank": 1,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7716808229380997147",
+      "title": "用 agent swarm 调度 20 个 codex 同时运行 rust 重写 sqlite 和 redis",
+      "desc": "",
+      "hot": 504,
+      "url": "https://juejin.cn/post/7716808229380997147",
+      "cover": "",
+      "rank": 4,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "Agent",
+        "Rust"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 504,
+          "rank": 4,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 504,
+          "rank": 4,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 504,
+          "rank": 4,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717217322612555810",
+      "title": "Android Studio 更新后 Gradle Sync 突然全挂：一次 NoSuchElementException 的完整排查",
+      "desc": "",
+      "hot": 261,
+      "url": "https://juejin.cn/post/7717217322612555810",
+      "cover": "",
+      "rank": 7,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "更新"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 261,
+          "rank": 7,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 261,
+          "rank": 7,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 261,
+          "rank": 7,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717202523476606976",
+      "title": "用好Antigravity，事半功倍🎉！Gemini 4 跑分对比、命令大全、黄金命令推荐、沙箱/Hooks 定制与避坑实战手册",
+      "desc": "",
+      "hot": 216,
+      "url": "https://juejin.cn/post/7717202523476606976",
+      "cover": "",
+      "rank": 9,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "Gemini"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 216,
+          "rank": 9,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 216,
+          "rank": 9,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 216,
+          "rank": 9,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717120272349265946",
+      "title": "我笔记本的 RTX 4070 解锁后，性能翻倍了！",
+      "desc": "",
+      "hot": 189,
+      "url": "https://juejin.cn/post/7717120272349265946",
+      "cover": "",
+      "rank": 10,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "性能"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 189,
+          "rank": 10,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 189,
+          "rank": 10,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 189,
+          "rank": 10,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717519268204691494",
+      "title": "刚刚，Gemini 上线 Nano Banana 3，太带劲了。",
+      "desc": "",
+      "hot": 180,
+      "url": "https://juejin.cn/post/7717519268204691494",
+      "cover": "",
+      "rank": 12,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "Gemini"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 180,
+          "rank": 12,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 180,
+          "rank": 12,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 180,
+          "rank": 12,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717128076677496874",
+      "title": "用 Java 探索微信防撤回思路",
+      "desc": "",
+      "hot": 171,
+      "url": "https://juejin.cn/post/7717128076677496874",
+      "cover": "",
+      "rank": 13,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "Java"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 171,
+          "rank": 13,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 171,
+          "rank": 13,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 171,
+          "rank": 13,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7716829206076489747",
+      "title": "30个字段的联动表单，AI写了2000行Bug，我删到300行才跑通",
+      "desc": "",
+      "hot": 162,
+      "url": "https://juejin.cn/post/7716829206076489747",
+      "cover": "",
+      "rank": 15,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 162,
+          "rank": 15,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 162,
+          "rank": 15,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 162,
+          "rank": 15,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717474183215136809",
+      "title": "用 Java 探索 12306 抢票功能",
+      "desc": "",
+      "hot": 153,
+      "url": "https://juejin.cn/post/7717474183215136809",
+      "cover": "",
+      "rank": 16,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "Java"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 153,
+          "rank": 16,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 153,
+          "rank": 16,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 153,
+          "rank": 16,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717190033090379786",
+      "title": "微软开源神器 Skill Recorder：一款能将屏幕操作录制成AI Skill的桌面应用",
+      "desc": "",
+      "hot": 153,
+      "url": "https://juejin.cn/post/7717190033090379786",
+      "cover": "",
+      "rank": 17,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI",
+        "开源"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 153,
+          "rank": 17,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 153,
+          "rank": 17,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 153,
+          "rank": 17,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7716851878013255714",
+      "title": "我把 Skill 砍到 12 个，Agent 反而准了",
+      "desc": "",
+      "hot": 153,
+      "url": "https://juejin.cn/post/7716851878013255714",
+      "cover": "",
+      "rank": 18,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "Agent"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 153,
+          "rank": 18,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 153,
+          "rank": 18,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 153,
+          "rank": 18,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7716817522004459561",
+      "title": "为什么用 AI 写出来的游戏一上手就怪？3 个被 LLM 漏掉的核心手感规则（附 60fps 实验台 + 开源 SKILL）",
+      "desc": "",
+      "hot": 153,
+      "url": "https://juejin.cn/post/7716817522004459561",
+      "cover": "",
+      "rank": 19,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI",
+        "LLM",
+        "开源"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 153,
+          "rank": 19,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 153,
+          "rank": 19,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 153,
+          "rank": 19,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717177930342662185",
+      "title": "本地死活复现不了的线上 Bug，让我扒开了前端监控的底裤",
+      "desc": "",
+      "hot": 153,
+      "url": "https://juejin.cn/post/7717177930342662185",
+      "cover": "",
+      "rank": 20,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "前端",
+        "监控"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 153,
+          "rank": 20,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 153,
+          "rank": 20,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 153,
+          "rank": 20,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7716851878013796386",
+      "title": "用 AI 在小程序里面做了个积分抽奖，奖池里有 666 元大红包",
+      "desc": "",
+      "hot": 135,
+      "url": "https://juejin.cn/post/7716851878013796386",
+      "cover": "",
+      "rank": 21,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI",
+        "小程序"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 135,
+          "rank": 21,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 135,
+          "rank": 21,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 135,
+          "rank": 21,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717213995717754922",
+      "title": "Anthropic 公开企业 Agent 落地 13 步，原型做完后还要过哪些关？",
+      "desc": "",
+      "hot": 117,
+      "url": "https://juejin.cn/post/7717213995717754922",
+      "cover": "",
+      "rank": 23,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "Agent"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 117,
+          "rank": 23,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 117,
+          "rank": 23,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 117,
+          "rank": 23,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717105756041052202",
+      "title": "从数据仓库到 AI 湖仓：数仓、数据湖、湖仓一体、流批一体的演进、技术栈与实战指南",
+      "desc": "",
+      "hot": 117,
+      "url": "https://juejin.cn/post/7717105756041052202",
+      "cover": "",
+      "rank": 24,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 117,
+          "rank": 24,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 117,
+          "rank": 24,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 117,
+          "rank": 24,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7716778077448519714",
+      "title": "一个人 + AI 开发的小程序，API 接口慢到用户吐槽？用 AxisNow 优化 Cloudflare 国内访问，2.78s → 0.6s",
+      "desc": "",
+      "hot": 117,
+      "url": "https://juejin.cn/post/7716778077448519714",
+      "cover": "",
+      "rank": 25,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI",
+        "API",
+        "小程序"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 117,
+          "rank": 25,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 117,
+          "rank": 25,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 117,
+          "rank": 25,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7716778077448503330",
+      "title": "如果 AI 已经开始写下一代 AI，人类还剩多少准备时间？",
+      "desc": "",
+      "hot": 117,
+      "url": "https://juejin.cn/post/7716778077448503330",
+      "cover": "",
+      "rank": 26,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 117,
+          "rank": 26,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 117,
+          "rank": 26,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 117,
+          "rank": 26,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717195211491590182",
+      "title": "选错语言重写半年：Rust 还是 Go ？",
+      "desc": "",
+      "hot": 108,
+      "url": "https://juejin.cn/post/7717195211491590182",
+      "cover": "",
+      "rank": 28,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "语言",
+        "Rust"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 108,
+          "rank": 28,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 108,
+          "rank": 28,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 108,
+          "rank": 28,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7716778077447831586",
+      "title": "用 Claude Code 花 10 天做了一套 ERP：为什么我不让 AI 写页面",
+      "desc": "",
+      "hot": 108,
+      "url": "https://juejin.cn/post/7716778077447831586",
+      "cover": "",
+      "rank": 29,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI",
+        "Claude"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 108,
+          "rank": 29,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 108,
+          "rank": 29,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 108,
+          "rank": 29,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717667079604600882",
+      "title": "TypeScript 创始人使用 MoonBit 实现黎曼猜想证明器",
+      "desc": "",
+      "hot": 99,
+      "url": "https://juejin.cn/post/7717667079604600882",
+      "cover": "",
+      "rank": 30,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "TypeScript"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 99,
+          "rank": 30,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 99,
+          "rank": 30,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 99,
+          "rank": 30,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717235391788761126",
+      "title": "从 RAW 到 Agent：我如何做一个“会修图，也会教”的桌面应用",
+      "desc": "",
+      "hot": 99,
+      "url": "https://juejin.cn/post/7717235391788761126",
+      "cover": "",
+      "rank": 31,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "Agent"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 99,
+          "rank": 31,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 99,
+          "rank": 31,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 99,
+          "rank": 31,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717591358976229419",
+      "title": "做了二十年 ERP， 我给高三孩子写了个 AI 错题工具",
+      "desc": "",
+      "hot": 90,
+      "url": "https://juejin.cn/post/7717591358976229419",
+      "cover": "",
+      "rank": 32,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 90,
+          "rank": 32,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 90,
+          "rank": 32,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 90,
+          "rank": 32,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717217322613030946",
+      "title": "开源了一个MIDI可视化工具 ChordVis，用前端技术让音乐看得见",
+      "desc": "",
+      "hot": 90,
+      "url": "https://juejin.cn/post/7717217322613030946",
+      "cover": "",
+      "rank": 33,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "开源",
+        "前端"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 90,
+          "rank": 33,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 90,
+          "rank": 33,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 90,
+          "rank": 33,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717215278501314596",
+      "title": "GitHub 上有人把苹果 123 篇设计指南做成了开源 UI 审查 Skill",
+      "desc": "",
+      "hot": 90,
+      "url": "https://juejin.cn/post/7717215278501314596",
+      "cover": "",
+      "rank": 34,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "开源",
+        "GitHub"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 90,
+          "rank": 34,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 90,
+          "rank": 34,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 90,
+          "rank": 34,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7716868037878218778",
+      "title": "Agent 过度设计怎么防：能一句话讲清的，别写三层校验",
+      "desc": "",
+      "hot": 90,
+      "url": "https://juejin.cn/post/7716868037878218778",
+      "cover": "",
+      "rank": 36,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "Agent"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 90,
+          "rank": 36,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 90,
+          "rank": 36,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 90,
+          "rank": 36,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7716753843430801451",
+      "title": "MySQL 深分页实战：订单表翻到第 100 万条，别让数据库先白干 100 万次",
+      "desc": "",
+      "hot": 90,
+      "url": "https://juejin.cn/post/7716753843430801451",
+      "cover": "",
+      "rank": 37,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "数据库"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 90,
+          "rank": 37,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 90,
+          "rank": 37,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 90,
+          "rank": 37,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717589133097435190",
+      "title": "AI 做出来的页面，为什么一眼就能看出来",
+      "desc": "",
+      "hot": 90,
+      "url": "https://juejin.cn/post/7717589133097435190",
+      "cover": "",
+      "rank": 38,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 90,
+          "rank": 38,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 90,
+          "rank": 38,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 90,
+          "rank": 38,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717597612393103403",
+      "title": "【AI炼丹】我是炼丹师萧炎，掘金掉下来一个钢镚，都要姓萧的",
+      "desc": "",
+      "hot": 81,
+      "url": "https://juejin.cn/post/7717597612393103403",
+      "cover": "",
+      "rank": 40,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 81,
+          "rank": 40,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 81,
+          "rank": 40,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 81,
+          "rank": 40,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717213995717165098",
+      "title": "DSH+LLM Wiki 个人知识库应用开发实战（三）——DeepSeek Harness 开发 LLM Wiki 应用插件（应用篇）",
+      "desc": "",
+      "hot": 81,
+      "url": "https://juejin.cn/post/7717213995717165098",
+      "cover": "",
+      "rank": 41,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "LLM",
+        "DeepSeek",
+        "插件",
+        "Harness"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 81,
+          "rank": 41,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 81,
+          "rank": 41,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 81,
+          "rank": 41,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717202523476426752",
+      "title": "从 0 到 1 做一个咖啡点单小程序：计价、优惠券、测试与真机预览",
+      "desc": "",
+      "hot": 81,
+      "url": "https://juejin.cn/post/7717202523476426752",
+      "cover": "",
+      "rank": 42,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "测试",
+        "小程序"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 81,
+          "rank": 42,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 81,
+          "rank": 42,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 81,
+          "rank": 42,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717202523475853312",
+      "title": "视频明明是画面，为什么能用代码写出来？",
+      "desc": "",
+      "hot": 81,
+      "url": "https://juejin.cn/post/7717202523475853312",
+      "cover": "",
+      "rank": 43,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "代码"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 81,
+          "rank": 43,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 81,
+          "rank": 43,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 81,
+          "rank": 43,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717189911607148580",
+      "title": "从死循环到重复退款：多 Agent 上生产，Java 工程师如何兜底？",
+      "desc": "",
+      "hot": 81,
+      "url": "https://juejin.cn/post/7717189911607148580",
+      "cover": "",
+      "rank": 44,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "Agent",
+        "工程师",
+        "Java"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 81,
+          "rank": 44,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 81,
+          "rank": 44,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 81,
+          "rank": 44,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717174690699673610",
+      "title": "慢工出细活，还是大干快上？一文吃透 GPT-6.0 时代 Codex 模型矩阵与执行模式选型",
+      "desc": "",
+      "hot": 81,
+      "url": "https://juejin.cn/post/7717174690699673610",
+      "cover": "",
+      "rank": 45,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "GPT"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 81,
+          "rank": 45,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 81,
+          "rank": 45,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 81,
+          "rank": 45,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717108055955013668",
+      "title": "AI Native 实践：每天 150+ 个 Commit，HiFox 团队的 Agent 发版流水线",
+      "desc": "",
+      "hot": 81,
+      "url": "https://juejin.cn/post/7717108055955013668",
+      "cover": "",
+      "rank": 47,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI",
+        "Agent"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 81,
+          "rank": 47,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 81,
+          "rank": 47,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 81,
+          "rank": 47,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7717105756041216042",
+      "title": "MiniMax M4 接进代码库之前，先跑这组成本与质量对照",
+      "desc": "",
+      "hot": 81,
+      "url": "https://juejin.cn/post/7717105756041216042",
+      "cover": "",
+      "rank": 48,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "代码"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 81,
+          "rank": 48,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 81,
+          "rank": 48,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 81,
+          "rank": 48,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "juejin",
+      "id": "7716917277488414758",
+      "title": "CC / Codex / AGY 官方指南盘点：已经过时的 prompt 写法与 8 个高频误区",
+      "desc": "",
+      "hot": 81,
+      "url": "https://juejin.cn/post/7716917277488414758",
+      "cover": "",
+      "rank": 49,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "Prompt"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 81,
+          "rank": 49,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 81,
+          "rank": 49,
+          "rank_total": 50
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 81,
+          "rank": 49,
+          "rank_total": 50
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "csdn",
+      "id": "172163178",
+      "title": "「让 AI 落地，用实战说话」—— 2026 CSDN 硬核技术实战征文",
+      "desc": "",
+      "hot": 32834,
+      "url": "https://blog.csdn.net/blogdevteam/article/details/172163178",
+      "cover": "",
+      "rank": 1,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 32834,
+          "rank": 1,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 32834,
+          "rank": 1,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 32834,
+          "rank": 1,
+          "rank_total": 30
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "csdn",
+      "id": "172123956",
+      "title": "NSA要给用AI研究密码发许可证，谷歌和OpenAI先停了",
+      "desc": "",
+      "hot": 14614,
+      "url": "https://blog.csdn.net/wodekouwei/article/details/172123956",
+      "cover": "https://i-blog.csdnimg.cn/direct/a103ca94351548a9bc2d651d249fb7a3.png",
+      "rank": 2,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 14614,
+          "rank": 2,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 14614,
+          "rank": 2,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 14614,
+          "rank": 2,
+          "rank_total": 30
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "csdn",
+      "id": "172117748",
+      "title": "极空间NAS部署R3PLAY：Docker网页音乐播放器、搜索与歌词展示",
+      "desc": "",
+      "hot": 10534,
+      "url": "https://blog.csdn.net/Dovis5884/article/details/172117748",
+      "cover": "https://i-blog.csdnimg.cn/direct/13cf7705230349168e9f83d2804f21bd.png",
+      "rank": 4,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "部署",
+        "Docker"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 10534,
+          "rank": 4,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 10534,
+          "rank": 4,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 10534,
+          "rank": 4,
+          "rank_total": 30
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "csdn",
+      "id": "172125000",
+      "title": "【开源一页纸评测｜L3 静态取证】databrickslabs/ontobricks｜Unity Catalog 表→动态知识图谱 + Agent 工具入口源码核验、边界与验收清单",
+      "desc": "",
+      "hot": 10024,
+      "url": "https://blog.csdn.net/TunerT_TQ/article/details/172125000",
+      "cover": "https://i-blog.csdnimg.cn/direct/0f990981c70f4b4489e5409316017bcb.png",
+      "rank": 5,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "Agent",
+        "开源"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 10024,
+          "rank": 5,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 10024,
+          "rank": 5,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 10024,
+          "rank": 5,
+          "rank_total": 30
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "csdn",
+      "id": "172119701",
+      "title": "IoT平台分层架构设计：展示层、协议接入、平台业务与消息数据如何分层",
+      "desc": "",
+      "hot": 9715,
+      "url": "https://blog.csdn.net/zhouzhongyan/article/details/172119701",
+      "cover": "https://i-blog.csdnimg.cn/direct/ce7f85e99b97425f9239c7f9ac8af375.png",
+      "rank": 6,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "架构"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 9715,
+          "rank": 6,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 9715,
+          "rank": 6,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 9715,
+          "rank": 6,
+          "rank_total": 30
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "csdn",
+      "id": "172181272",
+      "title": "AI只会告诉你怎么建文件？Cherry Studio接入MCP后能直接创建本地文档",
+      "desc": "",
+      "hot": 7494,
+      "url": "https://blog.csdn.net/u010726809/article/details/172181272",
+      "cover": "https://i-blog.csdnimg.cn/direct/14ba60d8a4d64297b7634e62c7e89bb2.png",
+      "rank": 8,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI",
+        "MCP"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 7494,
+          "rank": 8,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 7494,
+          "rank": 8,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 7494,
+          "rank": 8,
+          "rank_total": 30
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "csdn",
+      "id": "172059641",
+      "title": "两条告警只缺一张图，检查全过也能放行错图？华为云码道 × 果办 OfficeAce 交稿排雷实测",
+      "desc": "",
+      "hot": 7119,
+      "url": "https://blog.csdn.net/2401_87629362/article/details/172059641",
+      "cover": "https://i-blog.csdnimg.cn/direct/314d734c483445a8b9cef92022af1932.png",
+      "rank": 10,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "云"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 7119,
+          "rank": 10,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 7119,
+          "rank": 10,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 7119,
+          "rank": 10,
+          "rank_total": 30
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "csdn",
+      "id": "172182264",
+      "title": "开源doocs/md公众号编辑器：Markdown排版、通义千问与访问授权",
+      "desc": "",
+      "hot": 6689,
+      "url": "https://blog.csdn.net/weixin_44976692/article/details/172182264",
+      "cover": "https://i-blog.csdnimg.cn/direct/d3d36abe5d224d9baeb4c236fcde0b23.png",
+      "rank": 11,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "通义",
+        "开源",
+        "编辑器"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 6689,
+          "rank": 11,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 6689,
+          "rank": 11,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 6689,
+          "rank": 11,
+          "rank_total": 30
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "csdn",
+      "id": "172177879",
+      "title": "智能体写完就吃灰？我把 Spatial Joy 2026 AI 赛道的机制拆了一遍",
+      "desc": "",
+      "hot": 6474,
+      "url": "https://blog.csdn.net/qq_42055933/article/details/172177879",
+      "cover": "https://i-blog.csdnimg.cn/direct/83e2e870178045bd990847acb7763a7c.png",
+      "rank": 12,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI",
+        "智能体"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 6474,
+          "rank": 12,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 6474,
+          "rank": 12,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 6474,
+          "rank": 12,
+          "rank_total": 30
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "csdn",
+      "id": "171906961",
+      "title": "AI代码验证：库存刚好够用时该不该扣减",
+      "desc": "",
+      "hot": 4743,
+      "url": "https://blog.csdn.net/weixin_74809706/article/details/171906961",
+      "cover": "https://i-blog.csdnimg.cn/direct/ce7f582dadea42f688163ae8575ddabe.png",
+      "rank": 18,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI",
+        "代码"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 4743,
+          "rank": 18,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 4743,
+          "rank": 18,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 4743,
+          "rank": 18,
+          "rank_total": 30
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "csdn",
+      "id": "172184012",
+      "title": "时序数据库选型：四条技术路线对比，DolphinDB 拆解",
+      "desc": "",
+      "hot": 3672,
+      "url": "https://blog.csdn.net/2401_85686768/article/details/172184012",
+      "cover": "https://i-blog.csdnimg.cn/direct/d869a6e59fe644a8af36a76e89256b47.png",
+      "rank": 21,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "数据库"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 3672,
+          "rank": 21,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 3672,
+          "rank": 21,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 3672,
+          "rank": 21,
+          "rank_total": 30
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "csdn",
+      "id": "172218140",
+      "title": "一条 ES|QL 命令，无需重新索引：对 Elasticsearch 从未生成过嵌入向量的数据执行向量搜索",
+      "desc": "",
+      "hot": 2966,
+      "url": "https://blog.csdn.net/UbuntuTouch/article/details/172218140",
+      "cover": "https://i-blog.csdnimg.cn/direct/cc8040c06cec450ea17298d234660eca.png",
+      "rank": 23,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "向量",
+        "嵌入"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 2966,
+          "rank": 23,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 2966,
+          "rank": 23,
+          "rank_total": 30
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 2966,
+          "rank": 23,
+          "rank_total": 30
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "ithome",
+      "id": "1040143",
+      "title": "华为发布 Pura X Max 阔折叠手机全球版，EMUI 16 系统",
+      "desc": "",
+      "hot": 188,
+      "url": "https://www.ithome.com/0/104/0143.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1040143_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 2,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "发布"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 188,
+          "rank": 2,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 188,
+          "rank": 2,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 188,
+          "rank": 2,
+          "rank_total": 48
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "ithome",
+      "id": "1040185",
+      "title": "在安卓手机 App 里运行苹果 iOS 27 系统：不用刷机、最高 120 帧，开源项目 iDroid 狂揽近 4k Star",
+      "desc": "",
+      "hot": 215,
+      "url": "https://www.ithome.com/0/104/0185.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1040185_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 3,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "开源"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 215,
+          "rank": 3,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 215,
+          "rank": 3,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 215,
+          "rank": 3,
+          "rank_total": 48
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "ithome",
+      "id": "1040197",
+      "title": "海内外同芯：曝华为 Pura X Max 阔折叠手机全球版搭载麒麟 9030 Pro 芯片",
+      "desc": "",
+      "hot": 133,
+      "url": "https://www.ithome.com/0/104/0197.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1040197_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 7,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "芯片"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 133,
+          "rank": 7,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 133,
+          "rank": 7,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 133,
+          "rank": 7,
+          "rank_total": 48
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "ithome",
+      "id": "1040204",
+      "title": "消息称苹果正开发两种版本 iPhone 20 Pro 机型：标准版沿用现有屏幕设计、高端版采用四曲面技术",
+      "desc": "",
+      "hot": 104,
+      "url": "https://www.ithome.com/0/104/0204.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1040204_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 9,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "版本"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 104,
+          "rank": 9,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 104,
+          "rank": 9,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 104,
+          "rank": 9,
+          "rank_total": 48
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "ithome",
+      "id": "1040111",
+      "title": "小米 2026 年度收官之作：Xiaomi 18 发布，搭载骁龙 8E6 芯片 + 徕卡“双 2 亿”影像，5499 元起",
+      "desc": "",
+      "hot": 811,
+      "url": "https://www.ithome.com/0/104/0111.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1040111_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 13,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "芯片",
+        "发布"
+      ],
+      "first_seen": "2026-12-11T21:13:19.144646+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 811,
+          "rank": 44,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 811,
+          "rank": 13,
+          "rank_total": 48
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "ithome",
+      "id": "1038634",
+      "title": "卢伟冰谈小米 18 定价：网友猜的 4999 元起，我们确实做不到",
+      "desc": "",
+      "hot": 434,
+      "url": "https://www.ithome.com/0/103/8634.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1038634_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 17,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "定价"
+      ],
+      "first_seen": "2026-12-11T21:13:19.144646+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 443,
+          "rank": 28,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 434,
+          "rank": 17,
+          "rank_total": 48
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "ithome",
+      "id": "1038388",
+      "title": "段永平：Claude 已经写了 99% 的代码，码农的工作大概是没了",
+      "desc": "",
+      "hot": 178,
+      "url": "https://www.ithome.com/0/103/8388.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1038388_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 19,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "Claude",
+        "代码"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 178,
+          "rank": 19,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 178,
+          "rank": 19,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 178,
+          "rank": 19,
+          "rank_total": 48
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "ithome",
+      "id": "1039049",
+      "title": "国产科幻大片《流浪地球 3》首支片段发布：“感官投影”“丘脑”等设定首曝，大年初一全国上映",
+      "desc": "",
+      "hot": 249,
+      "url": "https://www.ithome.com/0/103/9049.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1039049_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 20,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "发布"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 249,
+          "rank": 20,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 249,
+          "rank": 20,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 249,
+          "rank": 20,
+          "rank_total": 48
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "ithome",
+      "id": "1039578",
+      "title": "英伟达将 CEO 黄仁勋的年薪降至 1 美元，2028 财年结束前无任何奖金",
+      "desc": "",
+      "hot": 138,
+      "url": "https://www.ithome.com/0/103/9578.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1039578_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 21,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "英伟达"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 138,
+          "rank": 21,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 138,
+          "rank": 21,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 138,
+          "rank": 21,
+          "rank_total": 48
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "ithome",
+      "id": "1038894",
+      "title": "魅族魅蓝 30 新机发布：6.56 英寸高刷屏、Helio G99 处理器，首发 899 元",
+      "desc": "",
+      "hot": 270,
+      "url": "https://www.ithome.com/0/103/8894.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1038894_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 22,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "发布"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 270,
+          "rank": 22,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 270,
+          "rank": 22,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 270,
+          "rank": 22,
+          "rank_total": 48
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "ithome",
+      "id": "1037792",
+      "title": "古尔曼：苹果 2027 年初将优先更新平价产品线，iPhone 18、MacBook Air、MacBook Neo 等在列",
+      "desc": "",
+      "hot": 106,
+      "url": "https://www.ithome.com/0/103/7792.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1037792_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 23,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "更新"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 106,
+          "rank": 23,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 106,
+          "rank": 23,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 106,
+          "rank": 23,
+          "rank_total": 48
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "ithome",
+      "id": "1040111",
+      "title": "小米 2026 年度收官之作：Xiaomi 18 发布，搭载骁龙 8E6 芯片 + 徕卡“双 2 亿”影像，5499 元起",
+      "desc": "",
+      "hot": 856,
+      "url": "https://www.ithome.com/0/104/0111.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1040111_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 25,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "芯片",
+        "发布"
+      ],
+      "first_seen": "2026-12-11T21:13:19.737798+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 856,
+          "rank": 25,
+          "rank_total": 48
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "ithome",
+      "id": "1039076",
+      "title": "消息称余承东已不再直接负责华为 AI 大模型业务，盘古大模型重回 2012 实验室",
+      "desc": "",
+      "hot": 484,
+      "url": "https://www.ithome.com/0/103/9076.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1039076_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 27,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI",
+        "大模型"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 484,
+          "rank": 27,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 484,
+          "rank": 27,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 484,
+          "rank": 27,
+          "rank_total": 48
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "ithome",
+      "id": "1038634",
+      "title": "卢伟冰谈小米 18 定价：网友猜的 4999 元起，我们确实做不到",
+      "desc": "",
+      "hot": 443,
+      "url": "https://www.ithome.com/0/103/8634.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1038634_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 28,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "定价"
+      ],
+      "first_seen": "2026-12-11T21:13:19.737798+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 443,
+          "rank": 28,
+          "rank_total": 48
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "ithome",
+      "id": "1026394",
+      "title": "即刻生效！黄仁勋辞去英伟达总裁、首席执行官和董事会成员职务",
+      "desc": "",
+      "hot": 922,
+      "url": "https://www.ithome.com/0/102/6394.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/11/1026394_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 37,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "英伟达"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 922,
+          "rank": 37,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 922,
+          "rank": 37,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 922,
+          "rank": 37,
+          "rank_total": 48
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "ithome",
+      "id": "1031207",
+      "title": "英伟达董事会恢复黄仁勋总裁兼首席执行官职务，英伟达美股盘前涨幅最高达 30%",
+      "desc": "",
+      "hot": 687,
+      "url": "https://www.ithome.com/0/103/1207.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/11/1031207_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 38,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "英伟达"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 687,
+          "rank": 38,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 687,
+          "rank": 38,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 687,
+          "rank": 38,
+          "rank_total": 48
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "ithome",
+      "id": "1026529",
+      "title": "“我算个什么东西”：黄仁勋离任英伟达 CEO 最后时刻心力交瘁，把“随便”和“我不在乎”挂在嘴边",
+      "desc": "",
+      "hot": 629,
+      "url": "https://www.ithome.com/0/102/6529.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/11/1026529_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 39,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "英伟达"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 629,
+          "rank": 39,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 629,
+          "rank": 39,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 629,
+          "rank": 39,
+          "rank_total": 48
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "ithome",
+      "id": "1040111",
+      "title": "小米 2026 年度收官之作：Xiaomi 18 发布，搭载骁龙 8E6 芯片 + 徕卡“双 2 亿”影像，5499 元起",
+      "desc": "",
+      "hot": 811,
+      "url": "https://www.ithome.com/0/104/0111.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1040111_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 44,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "芯片",
+        "发布"
+      ],
+      "first_seen": "2026-12-11T21:13:19.737798+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 811,
+          "rank": 44,
+          "rank_total": 48
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "ithome",
+      "id": "1025829",
+      "title": "不仅一段婚外情？消息称英伟达正准备罢免 CEO 黄仁勋，公司股价盘后大跌",
+      "desc": "",
+      "hot": 337,
+      "url": "https://www.ithome.com/0/102/5829.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/11/1025829_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 47,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "英伟达"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 337,
+          "rank": 47,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 337,
+          "rank": 47,
+          "rank_total": 48
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 337,
+          "rank": 47,
+          "rank_total": 48
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "sspai",
+      "id": "119984",
+      "title": "又一年 App Store Awards 年度应用揭晓，我们和获奖开发者聊了聊",
+      "desc": "又到年末，一年一度的2026年AppStoreAwards年度应用大奖如期而至。今年，中国大陆地区的AppStore编辑从19款入围作品中选出了五款，四个app奖项分属iPhone、iPad、Mac和 ...",
+      "hot": 17,
+      "url": "https://sspai.com/post/119984",
+      "cover": "2026/12/3/article/efcad8a5-8200-1947-058a-ae3ab16a7057.gif",
+      "rank": 7,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "开发者"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 17,
+          "rank": 7,
+          "rank_total": 40
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 17,
+          "rank": 7,
+          "rank_total": 40
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 17,
+          "rank": 7,
+          "rank_total": 40
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "sspai",
+      "id": "119669",
+      "title": "从「存起来」到「跑起来」：如何用 AI 卡片工作台盘活你的旧笔记？",
+      "desc": "Matrix首页推荐Matrix是少数派的写作社区，我们主张分享真实的产品体验，有实用价值的经验与思考。我们会不定期挑选Matrix最优质的文章，展示来自用户的最真实的体验和观点。文章代表作者个人观点 ...",
+      "hot": 37,
+      "url": "https://sspai.com/post/119669",
+      "cover": "2026/11/27/9453a12eca6d44b187efbe71305cc665.png",
+      "rank": 18,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 37,
+          "rank": 18,
+          "rank_total": 40
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 37,
+          "rank": 18,
+          "rank_total": 40
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 37,
+          "rank": 18,
+          "rank_total": 40
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "sspai",
+      "id": "116773",
+      "title": "App+1｜Agora：开源、易用、好用，给 Android 用户的 LLM 聊天工具",
+      "desc": "如果你在通过 API 调用你喜欢的大模型，希望它们能像 Kimi 等商业 AI 客户端那样用着顺手，那 Agora 就是为你而来的。相信我，Agora 不会让你失望。",
+      "hot": 24,
+      "url": "https://sspai.com/post/116773",
+      "cover": "2026/11/18/a8d2242a84eddf050e8ec568cb0a5475.jpeg",
+      "rank": 22,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "LLM",
+        "开源"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 24,
+          "rank": 22,
+          "rank_total": 40
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 24,
+          "rank": 22,
+          "rank_total": 40
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 24,
+          "rank": 22,
+          "rank_total": 40
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "sspai",
+      "id": "119310",
+      "title": "App+1｜Yab：开源、AI 友好的双内核浏览器，给舍不得 Arc 的你",
+      "desc": "Arc 花了很大力气重新设计「人该如何使用浏览器」，YAB 在继承这份交互遗产的同时，又顺手为 AI 打开了另一扇门。",
+      "hot": 32,
+      "url": "https://sspai.com/post/119310",
+      "cover": "2026/11/25/article/4be42e9b-cbc6-9779-a31a-ab1f94d5ea94.jpeg",
+      "rank": 25,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI",
+        "开源"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 32,
+          "rank": 25,
+          "rank_total": 40
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 32,
+          "rank": 25,
+          "rank_total": 40
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 32,
+          "rank": 25,
+          "rank_total": 40
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "sspai",
+      "id": "119330",
+      "title": "OhMyShot：开源 CleanShot X 替代，一站式搞定常见需求",
+      "desc": "Matrix首页推荐Matrix是少数派的写作社区，我们主张分享真实的产品体验，有实用价值的经验与思考。我们会不定期挑选Matrix最优质的文章，展示来自用户的最真实的体验和观点。文章代表作者个人观点 ...",
+      "hot": 26,
+      "url": "https://sspai.com/post/119330",
+      "cover": "2026/11/23/bd31961c98e3906a40ff099bb35570b6.png",
+      "rank": 32,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "开源"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 26,
+          "rank": 32,
+          "rank_total": 40
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 26,
+          "rank": 32,
+          "rank_total": 40
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 26,
+          "rank": 32,
+          "rank_total": 40
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "github",
+      "id": "",
+      "title": "context-mode",
+      "desc": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+      "hot": 36189,
+      "url": "https://github.com/mksglu/context-mode",
+      "cover": "",
+      "rank": 1,
+      "rank_total": 15,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "Claude",
+        "Gemini",
+        "Agent",
+        "Copilot"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 36189,
+          "rank": 1,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 36189,
+          "rank": 1,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 36189,
+          "rank": 1,
+          "rank_total": 15
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "github",
+      "id": "1",
+      "title": "security-audit-skill",
+      "desc": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
+      "hot": 84508,
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "cover": "",
+      "rank": 2,
+      "rank_total": 15,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "Agent"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 84508,
+          "rank": 2,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 84508,
+          "rank": 2,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 84508,
+          "rank": 2,
+          "rank_total": 15
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "github",
+      "id": "2",
+      "title": "LangBot",
+      "desc": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+      "hot": 22633,
+      "url": "https://github.com/langbot-app/LangBot",
+      "cover": "",
+      "rank": 3,
+      "rank_total": 15,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI",
+        "GPT",
+        "Claude",
+        "Gemini",
+        "DeepSeek"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 22633,
+          "rank": 3,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 22633,
+          "rank": 3,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 22633,
+          "rank": 3,
+          "rank_total": 15
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "github",
+      "id": "3",
+      "title": "worldmonitor",
+      "desc": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+      "hot": 92668,
+      "url": "https://github.com/koala73/worldmonitor",
+      "cover": "",
+      "rank": 4,
+      "rank_total": 15,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "API",
+        "MCP"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 92668,
+          "rank": 4,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 92668,
+          "rank": 4,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 92668,
+          "rank": 4,
+          "rank_total": 15
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "github",
+      "id": "4",
+      "title": "khazix-skills",
+      "desc": "数字生命卡兹克开源的 AI Skills 合集 | agent-cast（多模型协作）、leader、storage-analyzer、aihot、neat-freak、hv-analysis、khazix-writer — Claude Code, Codex & 40+ agents",
+      "hot": 23342,
+      "url": "https://github.com/KKKKhazix/khazix-skills",
+      "cover": "",
+      "rank": 5,
+      "rank_total": 15,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI",
+        "Claude",
+        "Agent",
+        "开源"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 23342,
+          "rank": 5,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 23342,
+          "rank": 5,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 23342,
+          "rank": 5,
+          "rank_total": 15
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "github",
+      "id": "5",
+      "title": "hindsight",
+      "desc": "Hindsight: Agent Memory That Learns",
+      "hot": 70304,
+      "url": "https://github.com/hindsightai/hindsight",
+      "cover": "",
+      "rank": 6,
+      "rank_total": 15,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "Agent"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 70304,
+          "rank": 6,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 70304,
+          "rank": 6,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 70304,
+          "rank": 6,
+          "rank_total": 15
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "github",
+      "id": "6",
+      "title": "sf-skills",
+      "desc": "Salesforce's curated collection of agent skills for building applications. Optimized for Agentforce Vibes, compatible with all AI tools.",
+      "hot": 1442,
+      "url": "https://github.com/forcedotcom/sf-skills",
+      "cover": "",
+      "rank": 7,
+      "rank_total": 15,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI",
+        "Agent"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 1442,
+          "rank": 7,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 1442,
+          "rank": 7,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 1442,
+          "rank": 7,
+          "rank_total": 15
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "github",
+      "id": "8",
+      "title": "PraisonAI",
+      "desc": "Private AI agents for highly regulated teams, and for anyone who wants AI on their own computer. Open-source Python agent framework that runs fully offline.",
+      "hot": 9940,
+      "url": "https://github.com/MervinPraison/PraisonAI",
+      "cover": "",
+      "rank": 9,
+      "rank_total": 15,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI",
+        "Agent",
+        "Python"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 9940,
+          "rank": 9,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 9940,
+          "rank": 9,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 9940,
+          "rank": 9,
+          "rank_total": 15
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "github",
+      "id": "9",
+      "title": "ponytail",
+      "desc": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+      "hot": 208900,
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "cover": "",
+      "rank": 10,
+      "rank_total": 15,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI",
+        "Agent"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 208900,
+          "rank": 10,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 208900,
+          "rank": 10,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 208900,
+          "rank": 10,
+          "rank_total": 15
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "github",
+      "id": "10",
+      "title": "router",
+      "desc": "Model router for agentic systems. Routes every prompt to the right model in <50ms. Cut costs 40-70% with just an endpoint change.",
+      "hot": 5869,
+      "url": "https://github.com/weave-os/router",
+      "cover": "",
+      "rank": 11,
+      "rank_total": 15,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "Prompt"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 5869,
+          "rank": 11,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 5869,
+          "rank": 11,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 5869,
+          "rank": 11,
+          "rank_total": 15
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "github",
+      "id": "12",
+      "title": "ai-money-maker-handbook",
+      "desc": "ai副业赚钱大集合，教你如何利用ai做一些副业项目，赚取更多额外收益。The Ultimate Guide to Making Money with AI Side Hustles: Learn how to leverage AI for some cool side gigs and rake in some extra cash. Check out the English version for more insights.",
+      "hot": 11833,
+      "url": "https://github.com/XiaomingX/ai-money-maker-handbook",
+      "cover": "",
+      "rank": 13,
+      "rank_total": 15,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "AI",
+        "副业",
+        "赚钱"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 11833,
+          "rank": 13,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 11833,
+          "rank": 13,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 11833,
+          "rank": 13,
+          "rank_total": 15
+        }
+      ],
+      "seen_in_last_run": true
+    },
+    {
+      "source": "github",
+      "id": "13",
+      "title": "gpui",
+      "desc": "A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes. 🚀",
+      "hot": 5102,
+      "url": "https://github.com/zed-industries/gpui",
+      "cover": "",
+      "rank": 14,
+      "rank_total": 15,
+      "shape": "dailyhot",
+      "niche_hits": [
+        "GPU",
+        "Rust"
+      ],
+      "first_seen": "2026-12-11T21:13:04.318442+08:00",
+      "hot_history": [
+        {
+          "at": "2026-12-11T21:13:04.318442+08:00",
+          "hot": 5102,
+          "rank": 14,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.144646+08:00",
+          "hot": 5102,
+          "rank": 14,
+          "rank_total": 15
+        },
+        {
+          "at": "2026-12-11T21:13:19.737798+08:00",
+          "hot": 5102,
+          "rank": 14,
+          "rank_total": 15
+        }
+      ],
+      "seen_in_last_run": true
+    }
+  ],
+  "dropped": [
+    {
+      "source": "toutiao",
+      "id": "7717835703329964582",
+      "title": "屠宰场给猪打抢救病人用的药",
+      "desc": "",
+      "hot": 33515982,
+      "url": "https://www.toutiao.com/trending/7717835703329964582/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/fca0389dbf3a47b3a7c15c39c738294e~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=8cDqeUfzxc6fN3pPQTh%2FCw7GKSk%3D",
+      "rank": 1,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717991644909764644",
+      "title": "湖北原省长王晓东被双开",
+      "desc": "",
+      "hot": 30326514,
+      "url": "https://www.toutiao.com/trending/7717991644909764644/",
+      "cover": "https://p3-sign.toutiaoimg.com/top-static-files-outer/breaknews/b95e323f-2584-4292-adce-60f76897a9cc~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=mZaozJQVwetFIkFp80H3lodQW2M%3D",
+      "rank": 2,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7718023982955597362",
+      "title": "“数”读中央经济工作会议",
+      "desc": "",
+      "hot": 27440565,
+      "url": "https://www.toutiao.com/trending/7718023982955597362/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/72fa4c1bf21e4082bcd97587660c68b8~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=%2Bzye90qBRLoVRDZt%2BNqgExFUdzA%3D",
+      "rank": 3,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717939426605351474",
+      "title": "A股上演奇迹日",
+      "desc": "",
+      "hot": 24829250,
+      "url": "https://www.toutiao.com/trending/7717939426605351474/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/5900bf16eb1b4f05bd254c8c9c9434ad~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=43Ku0GoXSKtojbVpUTOtif%2Fa3Tc%3D",
+      "rank": 4,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717943547232748082",
+      "title": "中方回应普京最新涉华表态",
+      "desc": "",
+      "hot": 22466434,
+      "url": "https://www.toutiao.com/trending/7717943547232748082/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/3ee445faf6384a94916fcdc19ee3deb1~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=zffJJIBACAs8RxBwMRQSs%2Bjf%2BfU%3D",
+      "rank": 5,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717986737741595146",
+      "title": "中国文联新一届领导名单公布",
+      "desc": "",
+      "hot": 20328470,
+      "url": "https://www.toutiao.com/trending/7717986737741595146/",
+      "cover": "https://p3-sign.toutiaoimg.com/top-static-files-outer/breaknews/8bd2d484-0f75-46b1-8f38-485cbe5b5624~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=oGUcqeFmqBYPaYvLowewYn4IO3U%3D",
+      "rank": 6,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717992224432177673",
+      "title": "朱昌杰被开除党籍",
+      "desc": "",
+      "hot": 18393960,
+      "url": "https://www.toutiao.com/trending/7717992224432177673/",
+      "cover": "https://p3-sign.toutiaoimg.com/top-static-files-outer/breaknews/480cebd4-bd16-45e6-950d-49a16d6898df~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=%2BRdVi9xcofO0dItrD18nurU%2BvBk%3D",
+      "rank": 7,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717973422278050331",
+      "title": "为中国人的“争气机”点赞",
+      "desc": "",
+      "hot": 16643544,
+      "url": "https://www.toutiao.com/trending/7717973422278050331/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/62cf2c6a3a564d948f987222b3ebb957~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=zqV5nDXcZBXcdKzRkDW%2FmFiM73M%3D",
+      "rank": 8,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717131673506332681",
+      "title": "以色列新总理称战争目标尚未实现",
+      "desc": "",
+      "hot": 15059701,
+      "url": "https://www.toutiao.com/trending/7717131673506332681/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/0561c2f3bdb9468ca737255e92aa1f39~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=g%2BhHxaQgq%2F2RwwR0ddzm08Lpq6I%3D",
+      "rank": 9,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717629051503510043",
+      "title": "提高劳动报酬和居民收入“两个比重”",
+      "desc": "",
+      "hot": 13626581,
+      "url": "https://www.toutiao.com/trending/7717629051503510043/",
+      "cover": "https://p3-sign.toutiaoimg.com/top-static-files-outer/breaknews/209cd139-cd55-458a-ac2a-08ae85befeb1~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=v%2Be5y2auPCvMXcvYVcmCxkv%2B45k%3D",
+      "rank": 10,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717607054718124068",
+      "title": "“乌鲁木齐停车费无上限”不实",
+      "desc": "",
+      "hot": 12329840,
+      "url": "https://www.toutiao.com/trending/7717607054718124068/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/1cec4a0794e14b88b7baaca7ea49375c~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=VVIz1Jcz7zwNgoYKRMOMsoY3SvA%3D",
+      "rank": 11,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7718003848530365961",
+      "title": "邵永灵谈内塔尼亚胡下台后油价下跌",
+      "desc": "",
+      "hot": 11156501,
+      "url": "https://www.toutiao.com/trending/7718003848530365961/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/6b23f0b97aef4e219451319be48e4641~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=D9t%2FkEWBfzSPw0jKFDJwcuWMAA4%3D",
+      "rank": 12,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717945613924729394",
+      "title": "中东部将再迎一轮大范围雨雪",
+      "desc": "",
+      "hot": 10094819,
+      "url": "https://www.toutiao.com/trending/7717945613924729394/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/45da846dc98c49edbe0e549cea53d5b6~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=PYpHunLQiQxi9tfRIAR8p1snnZM%3D",
+      "rank": 13,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717269108383481898",
+      "title": "甲亢哥的中文已经超越了我的英文",
+      "desc": "",
+      "hot": 9134170,
+      "url": "https://www.toutiao.com/trending/7717269108383481898/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/5e2139c280af41278c75284602ec7e3a~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=bOCZ8tjOTAfy4KJXrrkow0ExM5o%3D",
+      "rank": 14,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717308291009167396",
+      "title": "内塔尼亚胡发言超时仍拒绝下台",
+      "desc": "",
+      "hot": 8264939,
+      "url": "https://www.toutiao.com/trending/7717308291009167396/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/8326d1457f314c9c932b588a3bcdf22c~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=XLXYT1DJN1yyKq42NXEXnyoB%2BRM%3D",
+      "rank": 15,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7718003357901671955",
+      "title": "新版红旗17AE/G有多强",
+      "desc": "",
+      "hot": 7478426,
+      "url": "https://www.toutiao.com/trending/7718003357901671955/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/67ce74b9cd6549c898d8ec5a7e05d9a1~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=GC0MxvcB8A9bqwurWCgYvl6JC6w%3D",
+      "rank": 16,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717647865733136946",
+      "title": "周迅：当下最想组建家庭",
+      "desc": "",
+      "hot": 6766760,
+      "url": "https://www.toutiao.com/trending/7717647865733136946/",
+      "cover": "https://p3-sign.toutiaoimg.com/top-static-files-outer/breaknews/42232f2b-6154-44bd-9067-7b247550d821~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=Rqijt6jW0T6jHnlMQ53M5jbwCog%3D",
+      "rank": 17,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717968597428060698",
+      "title": "本周A股20大牛股出炉",
+      "desc": "",
+      "hot": 6122817,
+      "url": "https://www.toutiao.com/trending/7717968597428060698/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/345470839a1b418a8607cb4612d4ffd7~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=fg58tV1j0aNfsH0R0naGxTPKRoM%3D",
+      "rank": 18,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717941165740065306",
+      "title": "油价创阶段新低",
+      "desc": "",
+      "hot": 5540154,
+      "url": "https://www.toutiao.com/trending/7717941165740065306/",
+      "cover": "https://p3-sign.toutiaoimg.com/top-static-files-outer/breaknews/e9e5d787-bc74-4b6a-a34d-75db78ba3894~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=R50cy2WicpmoRPTy2G%2BY3ae63kU%3D",
+      "rank": 19,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7718004587747475994",
+      "title": "中国作协新一届领导机构产生",
+      "desc": "",
+      "hot": 5012939,
+      "url": "https://www.toutiao.com/trending/7718004587747475994/",
+      "cover": "https://p3-sign.toutiaoimg.com/top-static-files-outer/breaknews/299e1387-c3fa-4dc3-9232-b5a40a043b20~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=uFrog3LRLqi%2BdhPf6pdU1dfClYM%3D",
+      "rank": 20,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717905859427254835",
+      "title": "前男友曝刘晓庆私生活混乱",
+      "desc": "",
+      "hot": 4535894,
+      "url": "https://www.toutiao.com/trending/7717905859427254835/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/16982b3248a048e2a021bb645f75757a~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=xmIjpEH2GrZs2JvVb6ul2KfwJ00%3D",
+      "rank": 21,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717980153721340442",
+      "title": "王文涛：我国经济依然是风景这边独好",
+      "desc": "",
+      "hot": 4104247,
+      "url": "https://www.toutiao.com/trending/7717980153721340442/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/0f30a5c5bfd44fcaa3898dbe5d7cc1cc~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=c5ljSc5OISCk0AeJDiNRlGy2Dkk%3D",
+      "rank": 22,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717954006202794523",
+      "title": "《疾风劲草》总制片人谈好演员标准",
+      "desc": "",
+      "hot": 3713676,
+      "url": "https://www.toutiao.com/trending/7717954006202794523/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/d7fb46ca1625429d8c240d42cf75b4fa~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=zp5g7A3PUUiketqIUhCy%2FSTKmmg%3D",
+      "rank": 23,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717970263656710186",
+      "title": "空军招飞状元变身航展讲解员",
+      "desc": "",
+      "hot": 3360273,
+      "url": "https://www.toutiao.com/trending/7717970263656710186/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/f267ee83ea624efeb441d0afc99c9437~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=k3SropW5Gsa1FjSCmWNqaNaFSGc%3D",
+      "rank": 24,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717090915784851510",
+      "title": "中央定调生育政策",
+      "desc": "",
+      "hot": 3040501,
+      "url": "https://www.toutiao.com/trending/7717090915784851510/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/0955fde8b0614b4a9d0a5468fc0407a9~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=YBcO7KOSroYuY%2Bg%2FriR9RmbpltQ%3D",
+      "rank": 25,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717954949854429734",
+      "title": "33岁退役军人跳水救人牺牲",
+      "desc": "",
+      "hot": 2751159,
+      "url": "https://www.toutiao.com/trending/7717954949854429734/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/7ddae9b498804e90ac0f9ffa87288a73~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=cCAsX8sXWPLUR61rLdSkWDE3wjQ%3D",
+      "rank": 26,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717907880578449930",
+      "title": "王楚钦回应发球被罚后状态起伏",
+      "desc": "",
+      "hot": 2489351,
+      "url": "https://www.toutiao.com/trending/7717907880578449930/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/62cfd01521684c2c9fa5fdc79db5f910~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=Krl4fX5zNFUT%2B3dFZo374sEZqM0%3D",
+      "rank": 27,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717627259684520475",
+      "title": "床单一周不换已经脏到位了",
+      "desc": "",
+      "hot": 2252458,
+      "url": "https://www.toutiao.com/trending/7717627259684520475/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/695a8a9f9acf480fb37d725e344118d9~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=btZQPqfQdhwmHk5AhJU7XzsJKBM%3D",
+      "rank": 28,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717866214774309386",
+      "title": "沙特王储将缺席G20峰会",
+      "desc": "",
+      "hot": 2038108,
+      "url": "https://www.toutiao.com/trending/7717866214774309386/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/4a4d8dba98c04a7384d0b1807d2ee770~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=SLTp8PLZ2Dp8ExDEPufDp85fenE%3D",
+      "rank": 29,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717811142231330367",
+      "title": "内塔尼亚胡下台",
+      "desc": "",
+      "hot": 1668662,
+      "url": "https://www.toutiao.com/trending/7717811142231330367/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/bd6413150e944e0a96bb4a76bd54d3cf~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=79ymcjbWRb0KkxJZPXJl1ufWO3w%3D",
+      "rank": 31,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717991260577186313",
+      "title": "邓亚萍回应是否会复出",
+      "desc": "",
+      "hot": 1509868,
+      "url": "https://www.toutiao.com/trending/7717991260577186313/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/ecc4e09476ec49af91ee5cd395a88ef8~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=jmZSqJS%2FpjDES1SreF2mTURCBN4%3D",
+      "rank": 32,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717979094977217033",
+      "title": "何立峰：继续防范化解金融风险",
+      "desc": "",
+      "hot": 1366185,
+      "url": "https://www.toutiao.com/trending/7717979094977217033/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/a74513e1722e41c78d58cd6ef729f99d~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=9BXK3UxQqdgfWCxQtQAqo9MkS78%3D",
+      "rank": 33,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717888832080675355",
+      "title": "山姆回应闲鱼150元开会员卡",
+      "desc": "",
+      "hot": 1236175,
+      "url": "https://www.toutiao.com/trending/7717888832080675355/",
+      "cover": "https://p3-sign.toutiaoimg.com/top-static-files-outer/breaknews/cc060bbe-0be3-4a38-9379-d07717bfd7dd~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=%2FJSBRvcDdLRpVJMTFjmpLWPnwWs%3D",
+      "rank": 34,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717943973815960073",
+      "title": "中方愿推动迈阿密峰会取得积极成果",
+      "desc": "",
+      "hot": 1118537,
+      "url": "https://www.toutiao.com/trending/7717943973815960073/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/d87a4b8b6afc421ea9306c38c7ed7021~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=yKraXFigkTXbb5WD2a5Ocka0W78%3D",
+      "rank": 35,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717948421739070003",
+      "title": "女童小区内被马拖行致死案一审宣判",
+      "desc": "",
+      "hot": 1012094,
+      "url": "https://www.toutiao.com/trending/7717948421739070003/",
+      "cover": "https://p3-sign.toutiaoimg.com/top-static-files-outer/breaknews/6a74b127-974a-493d-b102-505d105be8e1~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=EqDEhke4v4C%2FeutTmxjr%2BMyR8wI%3D",
+      "rank": 36,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717953131347378715",
+      "title": "媒体：网红打扰梁杰财老家无底线",
+      "desc": "",
+      "hot": 915781,
+      "url": "https://www.toutiao.com/trending/7717953131347378715/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/1806601922524572a9b51f591a393100~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=MyfuvxamowWksQxshAVcH%2FQtwJc%3D",
+      "rank": 37,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717666972953231881",
+      "title": "普京回应是否邀请梅拉尼娅赴俄工作",
+      "desc": "",
+      "hot": 828633,
+      "url": "https://www.toutiao.com/trending/7717666972953231881/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/2003701c2b6c43669d5ef9058dfc1e64~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=OUrsFIcWJTk1Ihdlbj0yGcv4MtM%3D",
+      "rank": 38,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717903037372744201",
+      "title": "教师要求学生“自愿捐赠器官”",
+      "desc": "",
+      "hot": 749778,
+      "url": "https://www.toutiao.com/trending/7717903037372744201/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/1c481f2ea556480cb089cf69de39cd93~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=Cl5PrGme1hNGp7SyZZbMzr%2B8DF4%3D",
+      "rank": 39,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7715177143651598875",
+      "title": "中方高度重视海外中国公民合法权益",
+      "desc": "",
+      "hot": 678427,
+      "url": "https://www.toutiao.com/trending/7715177143651598875/",
+      "cover": "https://p3-sign.toutiaoimg.com/mosaic-legacy/2b29000036f8405561443~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=GQR5CqoONRShjDSehqUKm5wASXA%3D",
+      "rank": 40,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717939426605335090",
+      "title": "杜兰特：瓦格勒的未来会非常光明",
+      "desc": "",
+      "hot": 613866,
+      "url": "https://www.toutiao.com/trending/7717939426605335090/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/8ed08f0af9e1452dbb4e49e915f06200~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=EaQvGNB1jMSe7MJ%2FebJR3%2BbJ%2FDU%3D",
+      "rank": 41,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717999179808640575",
+      "title": "俄军为何加速进攻",
+      "desc": "",
+      "hot": 555449,
+      "url": "https://www.toutiao.com/trending/7717999179808640575/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/327bdeceb1e64c6988fb5c603c11e9ee~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=w%2FgeJ4YZWRr2a%2FJmDPxFKueCJzU%3D",
+      "rank": 42,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717870108039086630",
+      "title": "两名女兵雨中下直升机步调瞬间一致",
+      "desc": "",
+      "hot": 502591,
+      "url": "https://www.toutiao.com/trending/7717870108039086630/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/69578501d27f4509807feb0854d84d9c~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=hH5HvyslwLUp6RyU5ZWaKGlsYV4%3D",
+      "rank": 43,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717984156278374938",
+      "title": "元旦假期火车票12月17日起开售",
+      "desc": "",
+      "hot": 454763,
+      "url": "https://www.toutiao.com/trending/7717984156278374938/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/76ec095cf92f43f097e0e4b60a3744cd~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=%2FJ7GlWQrVToW97RLegf5i8Wr%2Fus%3D",
+      "rank": 44,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717980422102204979",
+      "title": "北方持续低温到底何时回暖",
+      "desc": "",
+      "hot": 411487,
+      "url": "https://www.toutiao.com/trending/7717980422102204979/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/7306af3045784aedad67fbd7956678b0~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=RJ%2BtXT7VPvAqT1HYDu8evH2dfyc%3D",
+      "rank": 45,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7715705963810112038",
+      "title": "杨利伟：轻舟和昊龙将携手送太空快递",
+      "desc": "",
+      "hot": 372328,
+      "url": "https://www.toutiao.com/trending/7715705963810112038/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/11d5515c331b4df38105023698ceb2f8~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=XWdHFOo%2FDkWv6n2M7Ctm79UnHL4%3D",
+      "rank": 46,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7718003929941806628",
+      "title": "国际金价下跌水贝为何人满为患",
+      "desc": "",
+      "hot": 336897,
+      "url": "https://www.toutiao.com/trending/7718003929941806628/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/8fe931a2ec214be6897c16eda6e6e21e~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=awlhbgmgY7kF93L0DsTOhudFxeg%3D",
+      "rank": 47,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717883384756290075",
+      "title": "媒体：立陶宛的后悔有点迟",
+      "desc": "",
+      "hot": 304837,
+      "url": "https://www.toutiao.com/trending/7717883384756290075/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/683cb339350a4009967264a51f52063a~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=NdI3%2BjLnWoOqm8tF5WRpsmt0oTU%3D",
+      "rank": 48,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7717985769474884105",
+      "title": "评论员：美想介入台海没有任何胜算",
+      "desc": "",
+      "hot": 275828,
+      "url": "https://www.toutiao.com/trending/7717985769474884105/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/206694db8f3b4757b3dd0d4b42f154ae~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=9lPjroHTUIET6ot5blqTOy0WMJQ%3D",
+      "rank": 49,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "toutiao",
+      "id": "7718001404735917578",
+      "title": "美银：市场低估了硬着陆的风险",
+      "desc": "",
+      "hot": 249579,
+      "url": "https://www.toutiao.com/trending/7718001404735917578/",
+      "cover": "https://p3-sign.toutiaoimg.com/tos-cn-i-qvj2lq49k0/ed37fe1a5db541ffaf59c3d57276ba7b~tplv-tt-shrink:960:540.jpeg?_iz=30575&from=sign_default&lk3s=8d617dac&x-expires=1799539200&x-signature=W29tHDdUBYUUBPhS0zfyCvlqwls%3D",
+      "rank": 50,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4107303448250112",
+      "title": "2块钱一包卡，孩子抽掉一万多",
+      "desc": "",
+      "hot": null,
+      "url": "https://www.36kr.com/p/4107303448250112",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_2bc74c7ed3d049238d1cc9720ddda3e0@5888275@ai_oswg881029oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 3,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4107317807826691",
+      "title": "视频模型杀红眼了",
+      "desc": "",
+      "hot": 14,
+      "url": "https://www.36kr.com/p/4107317807826691",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_a5db98118bef4247862e713503dbba4a@5888275@ai_oswg1065226oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 7,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4107070439671558",
+      "title": "恒大汽车退市，丢下1429个“车市孤儿”",
+      "desc": "",
+      "hot": 3,
+      "url": "https://www.36kr.com/p/4107070439671558",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_7749958437e24a8d89180152e664b737@000000@ai_oswg301644oswg1872oswg1248_img_000~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 8,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4107220199212804",
+      "title": "逃离降温！去这个霸气的小城，不输三亚却物价极低",
+      "desc": "",
+      "hot": 5,
+      "url": "https://www.36kr.com/p/4107220199212804",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_3eca0d6eabac47e28e4dd6a8efd16abe@6208419_oswg1062296oswg1053oswg495_img_png?x-oss-process=image/resize,m_mfit,w_600,h_400,limit_0/crop,w_600,h_400,g_center",
+      "rank": 13,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4107232812353026",
+      "title": "玛莎拉蒂老车主，能接受新车挂尊界标吗",
+      "desc": "",
+      "hot": null,
+      "url": "https://www.36kr.com/p/4107232812353026",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_94325b22f80944d3a75734aa3c95db1c@000000@ai_oswg383924oswg1872oswg1248_img_000~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 14,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4107325145335303",
+      "title": "起猛了，Meta造了个“Seedream”",
+      "desc": "",
+      "hot": null,
+      "url": "https://www.36kr.com/p/4107325145335303",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_6424e1c0de5d4abe944c7c3afb4e929a@5888275@ai_oswg944843oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 16,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4106448470377986",
+      "title": "分享5个我觉得非常有用的思维方式",
+      "desc": "",
+      "hot": 38,
+      "url": "https://www.36kr.com/p/4106448470377986",
+      "cover": "https://img.36krcdn.com/hsossms/20261210/v2_f828e941fe6c445dab35877e0601ce86@000000@ai_oswg405048oswg1536oswg1536_img_000~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 18,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4106526897227272",
+      "title": "连Rain都有脂肪肝，普通人的代谢健康为什么这么难",
+      "desc": "",
+      "hot": 10,
+      "url": "https://www.36kr.com/p/4106526897227272",
+      "cover": "https://img.36krcdn.com/hsossms/20261210/v2_3fd58fb0939a43039a8aee37799504fc@000000@ai_oswg310876oswg1248oswg1872_img_000~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 20,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4107169511114501",
+      "title": "北方人交个暖气费，怎么还玩上谍战了？",
+      "desc": "",
+      "hot": 5,
+      "url": "https://www.36kr.com/p/4107169511114501",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_730752121a9e4db0bd664596de7a75f9@1743780481@ai_oswg1022627oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 21,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4106363474970375",
+      "title": "盒马、美团、京东为什么突然都盯上了“硬折扣”？",
+      "desc": "",
+      "hot": 3,
+      "url": "https://www.36kr.com/p/4106363474970375",
+      "cover": "https://img.36krcdn.com/hsossms/20261210/v2_7ba67c7287d54e519b8022032f2178f5@000000@ai_oswg468817oswg1872oswg1248_img_000~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 23,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4104670314006277",
+      "title": "从Demo到真实需求：下一代科技产品如何找到市场？｜硬氪NEXT·下一代大会",
+      "desc": "",
+      "hot": null,
+      "url": "https://www.36kr.com/p/4104670314006277",
+      "cover": "https://img.36krcdn.com/hsossms/20261209/v2_e6bc808a1d084e4b801a754504556acb@5920579_oswg173960oswg1053oswg495_img_jpg?x-oss-process=image/resize,m_mfit,w_600,h_400,limit_0/crop,w_600,h_400,g_center",
+      "rank": 24,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4069681962259335",
+      "title": "职场中“靠谱老好人”的隐性代价",
+      "desc": "",
+      "hot": 21,
+      "url": "https://www.36kr.com/p/4069681962259335",
+      "cover": "https://img.36krcdn.com/hsossms/20261114/v2_c4287ab58e074dbb81827df926da4e7c@5382598_oswg445292oswg600oswg400_img_png",
+      "rank": 25,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4107612215035654",
+      "title": "老外买爆了的“三秒玩具”，被浙江这里包圆了",
+      "desc": "",
+      "hot": 7,
+      "url": "https://www.36kr.com/p/4107612215035654",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_db72512263fe4ba092546e7947d09ff7@5888275@ai_oswg745071oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 27,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4107201899693568",
+      "title": "过去一年到底什么二手房更好卖",
+      "desc": "",
+      "hot": 2,
+      "url": "https://www.36kr.com/p/4107201899693568",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_f7d5deb43d4747ee99f23d59d49f62c9@5895420@ai_oswg832454oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 29,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4107194536036100",
+      "title": "挤满上千万中国人的袖珍小国，竟是瑞士的最佳平替？",
+      "desc": "",
+      "hot": 2,
+      "url": "https://www.36kr.com/p/4107194536036100",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_5da00ac9d53c400cb56ca43d3315da69@6208419@ai_oswg916676oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 30,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4107295048975875",
+      "title": "脆皮捏捏，把打工人哄成了胚胎",
+      "desc": "",
+      "hot": null,
+      "url": "https://www.36kr.com/p/4107295048975875",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_528055bfe5514c73858c6af1ec8cb19f@1743780481@ai_oswg941018oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 31,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4093321121858307",
+      "title": "连衣服都能像外卖一样配送，我们是不是太追求便利了？",
+      "desc": "",
+      "hot": 8,
+      "url": "https://www.36kr.com/p/4093321121858307",
+      "cover": "https://img.36krcdn.com/hsossms/20261201/v2_38ec5ab0f92c4a95a9f2df3f39d71913@338879292@ai_oswg923058oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 32,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4107062058157568",
+      "title": "12.5亿杯伯牙绝弦，撑不起张俊杰的野心",
+      "desc": "",
+      "hot": 2,
+      "url": "https://www.36kr.com/p/4107062058157568",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_7d1e1bdbcb8b44b79c204a6ee5a8e2a9@000000@ai_oswg307927oswg2048oswg1152_img_000~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 34,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4107054908688134",
+      "title": "内需搞起来，得学胖东来",
+      "desc": "",
+      "hot": 3,
+      "url": "https://www.36kr.com/p/4107054908688134",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_f666dd3d75394d09af928c8d6043ee52@000000@ai_oswg290090oswg1248oswg1872_img_000~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 35,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4107558774294024",
+      "title": "阿里重仓一位90后",
+      "desc": "",
+      "hot": 2,
+      "url": "https://www.36kr.com/p/4107558774294024",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_fe614bb79ab6401fab26b3009b349841@000000@ai_oswg343803oswg1536oswg1536_img_000~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 37,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4107243753883145",
+      "title": "国内商场现在做冬季美陈，简直强得可怕",
+      "desc": "",
+      "hot": null,
+      "url": "https://www.36kr.com/p/4107243753883145",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_0fa5b344693944d086e63f79403c65cb@5895420_oswg1269209oswg1053oswg495_img_png?x-oss-process=image/resize,m_mfit,w_600,h_400,limit_0/crop,w_600,h_400,g_center",
+      "rank": 39,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4107054961755910",
+      "title": "一款游戏的巅峰，整个行业的窄门",
+      "desc": "",
+      "hot": 2,
+      "url": "https://www.36kr.com/p/4107054961755910",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_29321bccadbf49d7a8d8bd070f8838df@000000@ai_oswg282584oswg1872oswg1248_img_000~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 40,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4104643092252161",
+      "title": "从技术创新到核心壁垒：下一代科技企业的竞争力如何建立丨硬氪NEXT·下一代大会",
+      "desc": "",
+      "hot": null,
+      "url": "https://www.36kr.com/p/4104643092252161",
+      "cover": "https://img.36krcdn.com/hsossms/20261210/v2_0993485b298f42f9b55d73be39957f48@430412560@ai_oswg964873oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 41,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4107193033950976",
+      "title": "“这一次跌得不一样”，美股全线大跌，华尔街担心“美联储终结牛市”",
+      "desc": "",
+      "hot": null,
+      "url": "https://www.36kr.com/p/4107193033950976",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_7e33aaeb7f1f4723b419b84fd5bbf455@1743780481@ai_oswg790831oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 42,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4107441482991362",
+      "title": "数字游牧 2.0时代，一个人是起点，一群人才是答案",
+      "desc": "",
+      "hot": 3,
+      "url": "https://www.36kr.com/p/4107441482991362",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_ecdb2b4c52a84525948a239316912f5f@6460703_oswg77631oswg600oswg400_img_jpg",
+      "rank": 44,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4107205203822344",
+      "title": "外资巨头加仓内地，集体来抄底？",
+      "desc": "",
+      "hot": null,
+      "url": "https://www.36kr.com/p/4107205203822344",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_f085c13a83634c4aa549b7c1acf0c841@6208419@ai_oswg818932oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 45,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4107068205778697",
+      "title": "罕见，Anthropic CEO承认亲手批准盗版，出版商索赔一亿美金",
+      "desc": "",
+      "hot": 3,
+      "url": "https://www.36kr.com/p/4107068205778697",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_fa8653c4ebb54b1b9f4f5f10589f81e1@1743780481@ai_oswg1052111oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 47,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4107446956181252",
+      "title": "Anthropic未公开模型，已经排到Model 7了",
+      "desc": "",
+      "hot": 2,
+      "url": "https://www.36kr.com/p/4107446956181252",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_ebbcdbe37e3c44568aa9c07603820362@000000@ai_oswg224147oswg1248oswg1872_img_000~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 48,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4107318137980419",
+      "title": "《GTA6》赢麻：但抱歉，TGA真别“演”了",
+      "desc": "",
+      "hot": null,
+      "url": "https://www.36kr.com/p/4107318137980419",
+      "cover": "https://img.36krcdn.com/hsossms/20261211/v2_7d58242bb3ff47a194ebc9ffc3a2a745@5888275@ai_oswg912976oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 49,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "36kr",
+      "id": "4106447393851136",
+      "title": "金价跌了的这一年，老铺门口还在排队",
+      "desc": "",
+      "hot": 2,
+      "url": "https://www.36kr.com/p/4106447393851136",
+      "cover": "https://img.36krcdn.com/hsossms/20261210/v2_24106f3cdc264f38a2be37f33518b8fb@1743780481@ai_oswg869885oswg1053oswg495_img_png~tplv-1marlgjv7f-ai-v3:600:400:600:400:q70.jpg",
+      "rank": 50,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "juejin",
+      "id": "7717548407396532267",
+      "title": "Code Review？还Review个球啊！",
+      "desc": "",
+      "hot": 864,
+      "url": "https://juejin.cn/post/7717548407396532267",
+      "cover": "",
+      "rank": 2,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "juejin",
+      "id": "7717485594670432266",
+      "title": "为什么越来越多人用Kong？",
+      "desc": "",
+      "hot": 684,
+      "url": "https://juejin.cn/post/7717485594670432266",
+      "cover": "",
+      "rank": 3,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "juejin",
+      "id": "7716813283810541568",
+      "title": "Android ProfilingManager ：一个 App 怎么把 ANR 降低 56%，P99 内存降低 35.5%？",
+      "desc": "",
+      "hot": 333,
+      "url": "https://juejin.cn/post/7716813283810541568",
+      "cover": "",
+      "rank": 5,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "juejin",
+      "id": "7716924329208512531",
+      "title": "一个中医用 Three.js 做了个能玩的 3D 天体模型，解开人体循环千年悖论",
+      "desc": "",
+      "hot": 306,
+      "url": "https://juejin.cn/post/7716924329208512531",
+      "cover": "",
+      "rank": 6,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "juejin",
+      "id": "7716753843430326315",
+      "title": "如何在 Carbon-based Coding 和 vibe coding 中寻找平衡？",
+      "desc": "",
+      "hot": 243,
+      "url": "https://juejin.cn/post/7716753843430326315",
+      "cover": "",
+      "rank": 8,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "juejin",
+      "id": "7717572795618377743",
+      "title": "Flutter 准备重写 Android Hybrid Composition，终于啊！！",
+      "desc": "",
+      "hot": 180,
+      "url": "https://juejin.cn/post/7717572795618377743",
+      "cover": "",
+      "rank": 11,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "juejin",
+      "id": "7717510365617635363",
+      "title": "微软面试题：100个囚徒1个灯泡，没有任何通信，怎么确定所有人都来过？",
+      "desc": "",
+      "hot": 171,
+      "url": "https://juejin.cn/post/7717510365617635363",
+      "cover": "",
+      "rank": 14,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "juejin",
+      "id": "7716808229380767771",
+      "title": "Compose 智能重组：计算状态与延迟读取",
+      "desc": "",
+      "hot": 135,
+      "url": "https://juejin.cn/post/7716808229380767771",
+      "cover": "",
+      "rank": 22,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "juejin",
+      "id": "7717210222134575131",
+      "title": "同一 H5 二维码：微信扫码正常，支付宝却卡在认证页？",
+      "desc": "",
+      "hot": 108,
+      "url": "https://juejin.cn/post/7717210222134575131",
+      "cover": "",
+      "rank": 27,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "juejin",
+      "id": "7717178015130796066",
+      "title": "Nano Banana 3 实测｜改字、拆层和挪物件，原图还能保住多少？",
+      "desc": "",
+      "hot": 90,
+      "url": "https://juejin.cn/post/7717178015130796066",
+      "cover": "",
+      "rank": 35,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "juejin",
+      "id": "7716917277488693286",
+      "title": "ew-color-picker 2.0.28 → 2.0.30：主题、Tabs、开关，以及一次彻底的体积与维护性整理",
+      "desc": "",
+      "hot": 90,
+      "url": "https://juejin.cn/post/7716917277488693286",
+      "cover": "",
+      "rank": 39,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "juejin",
+      "id": "7717137027951001600",
+      "title": "uni-app x 全能二维码组件，可自定义颜色和形状，Logo，设置纠错等级",
+      "desc": "",
+      "hot": 81,
+      "url": "https://juejin.cn/post/7717137027951001600",
+      "cover": "",
+      "rank": 46,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "juejin",
+      "id": "7717591823287992355",
+      "title": "做了三年在线文档，我发现90%的企业都卡在「格式兼容」这一关",
+      "desc": "",
+      "hot": 81,
+      "url": "https://juejin.cn/post/7717591823287992355",
+      "cover": "",
+      "rank": 50,
+      "rank_total": 50,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "csdn",
+      "id": "172108833",
+      "title": "12 款模型当一个团队用：一份Token Plan + WorkBuddy 的科研工作流",
+      "desc": "",
+      "hot": 10903,
+      "url": "https://blog.csdn.net/m0_64336780/article/details/172108833",
+      "cover": "https://i-blog.csdnimg.cn/direct/b6c8e44b98a84913b1dbdbea95dd6a42.png",
+      "rank": 3,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "csdn",
+      "id": "172098496",
+      "title": "【Linux网络】TCP 明明会丢包，为什么还能可靠传输？从 TCP 报头、ACK 到三次握手与四次挥手深度解析",
+      "desc": "",
+      "hot": 9511,
+      "url": "https://blog.csdn.net/2402_87731470/article/details/172098496",
+      "cover": "https://i-blog.csdnimg.cn/direct/69c101d0c73c4d97ae64b3dfde6a956b.png",
+      "rank": 7,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "csdn",
+      "id": "172122749",
+      "title": "集中式与分布式：门店断网时，库存账由谁确认",
+      "desc": "",
+      "hot": 7440,
+      "url": "https://blog.csdn.net/Mrxiao_bo/article/details/172122749",
+      "cover": "https://i-blog.csdnimg.cn/direct/ee437283864a4a3b948402afe6e41017.png",
+      "rank": 9,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "csdn",
+      "id": "172158819",
+      "title": "第二十二届全国大学生智能汽车竞赛 晶品智慧战场",
+      "desc": "",
+      "hot": 6044,
+      "url": "https://blog.csdn.net/zhuoqingjoking97298/article/details/172158819",
+      "cover": "https://i-blog.csdnimg.cn/direct/a231666bb1234b87a989ee2040556f4f.png",
+      "rank": 13,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "csdn",
+      "id": "171941606",
+      "title": "MySQL——基本查询（上）",
+      "desc": "",
+      "hot": 6015,
+      "url": "https://blog.csdn.net/2501_93697341/article/details/171941606",
+      "cover": "https://i-blog.csdnimg.cn/direct/9eee82bdaa284df39247ddb423190668.png",
+      "rank": 14,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "csdn",
+      "id": "172219729",
+      "title": "【K8s】04Pod 生命周期、探针与优雅上下线",
+      "desc": "",
+      "hot": 5613,
+      "url": "https://blog.csdn.net/qq_41840843/article/details/172219729",
+      "cover": "https://i-blog.csdnimg.cn/direct/ec959fc5de5f4e948e0e578716e94a04.png",
+      "rank": 15,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "csdn",
+      "id": "172104069",
+      "title": "OpenFeign 参数传递：单参数、对象、JSON 全搞定（二）",
+      "desc": "",
+      "hot": 5398,
+      "url": "https://blog.csdn.net/2502_93799892/article/details/172104069",
+      "cover": "https://i-blog.csdnimg.cn/direct/82eac4b431ec43a5b4d4959d7462f847.png",
+      "rank": 16,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "csdn",
+      "id": "172127179",
+      "title": "Go 序列化取舍：标准库、sonic 与 Protobuf 的 4 个边界",
+      "desc": "",
+      "hot": 4989,
+      "url": "https://blog.csdn.net/2501_92769340/article/details/172127179",
+      "cover": "https://i-blog.csdnimg.cn/direct/91ca5c31e589477cb818ce4e96b0a962.png",
+      "rank": 17,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "csdn",
+      "id": "172061868",
+      "title": "鸿蒙 PC 的三层壳：ArkTS 立窗、QPA 接线、Qt 住最内层",
+      "desc": "",
+      "hot": 4404,
+      "url": "https://blog.csdn.net/u010805607/article/details/172061868",
+      "cover": "",
+      "rank": 19,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "csdn",
+      "id": "172193260",
+      "title": "安全可靠名录里的两条时序路线：从 TimechoDB（基于 Apache IoTDB）与 DolphinDB 说起",
+      "desc": "",
+      "hot": 4126,
+      "url": "https://blog.csdn.net/beautifulmemory/article/details/172193260",
+      "cover": "https://i-blog.csdnimg.cn/direct/493cf9d2d4ea4e04bf59aee56509f60d.png",
+      "rank": 20,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "csdn",
+      "id": "172230558",
+      "title": "从固定并行度到弹性调度：Flink 资源优化速查手册",
+      "desc": "",
+      "hot": 3349,
+      "url": "https://blog.csdn.net/yweng18/article/details/172230558",
+      "cover": "https://i-blog.csdnimg.cn/direct/39391ef3345e4830a76861a35aece88a.png",
+      "rank": 22,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "csdn",
+      "id": "172175075",
+      "title": "鸿蒙 PC 里装两份 www，Cordova 删哪一份都是旧页面",
+      "desc": "",
+      "hot": 2875,
+      "url": "https://blog.csdn.net/2601_94997069/article/details/172175075",
+      "cover": "https://i-blog.csdnimg.cn/direct/c47bc5b1f5c749e28cc31da6e6b14138.png",
+      "rank": 24,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "csdn",
+      "id": "172188699",
+      "title": "鸿蒙 PC × Electron：引擎舱、入口桥与三个模块的分工",
+      "desc": "",
+      "hot": 2827,
+      "url": "https://blog.csdn.net/2602_95191849/article/details/172188699",
+      "cover": "",
+      "rank": 25,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "csdn",
+      "id": "172058037",
+      "title": "主进程 24 行：1180×760 的窗与三行防白闪，Electron 在鸿蒙 PC 上",
+      "desc": "",
+      "hot": 2662,
+      "url": "https://blog.csdn.net/2501_94280126/article/details/172058037",
+      "cover": "",
+      "rank": 26,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "csdn",
+      "id": "172103073",
+      "title": "从特种兵到海陆空协同：读懂MultiAgent系统设计精髓",
+      "desc": "",
+      "hot": 2648,
+      "url": "https://blog.csdn.net/dj_798/article/details/172103073",
+      "cover": "",
+      "rank": 27,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "csdn",
+      "id": "172006421",
+      "title": "更少的 Token，更好的交付？阶跃 Step 5 深度实测",
+      "desc": "",
+      "hot": 2605,
+      "url": "https://blog.csdn.net/CC1991_/article/details/172006421",
+      "cover": "https://i-blog.csdnimg.cn/direct/76ce51ff8cb94d84af2599c35be099e8.png",
+      "rank": 28,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "csdn",
+      "id": "172259098",
+      "title": "词元经济在三甲医院中的应用",
+      "desc": "",
+      "hot": 2588,
+      "url": "https://blog.csdn.net/kkiron/article/details/172259098",
+      "cover": "https://i-blog.csdnimg.cn/direct/e254d705062743d88f44ee7168cf9cff.png",
+      "rank": 29,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "csdn",
+      "id": "172176287",
+      "title": "渲染层不碰文件系统，Electron 的 preload 只给鸿蒙 PC 留十八个通道",
+      "desc": "",
+      "hot": 2570,
+      "url": "https://blog.csdn.net/2601_94957586/article/details/172176287",
+      "cover": "https://i-blog.csdnimg.cn/direct/cb85c72d109d40cea02ddf1f3946e5c6.png",
+      "rank": 30,
+      "rank_total": 30,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1040146",
+      "title": "“玛界”来了！Stellantis 集团官宣玛莎拉蒂与鸿蒙智行、江淮汽车和引望达成合作",
+      "desc": "",
+      "hot": 154,
+      "url": "https://www.ithome.com/0/104/0146.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1040146_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 1,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1040180",
+      "title": "小米 18 标准版手机首销当晚数据曝光，同比上代同期增长 100%",
+      "desc": "",
+      "hot": 278,
+      "url": "https://www.ithome.com/0/104/0180.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1040180_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 4,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1040372",
+      "title": "TGA 2026 年度游戏完整获奖名单公布：《GTA 6》大满贯，《影之刃零》摘得最佳动作游戏",
+      "desc": "",
+      "hot": 102,
+      "url": "https://www.ithome.com/0/104/0372.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1040372_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 5,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1040231",
+      "title": "卢伟冰：小米 18 手机开售 4 小时，销量超过上代同期 28 小时",
+      "desc": "",
+      "hot": 332,
+      "url": "https://www.ithome.com/0/104/0231.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1040231_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 6,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1040259",
+      "title": "国产大作《影之刃零》获 TGA 2026 最佳动作游戏",
+      "desc": "",
+      "hot": 147,
+      "url": "https://www.ithome.com/0/104/0259.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1040259_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 8,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1040148",
+      "title": "玛莎拉蒂、鸿蒙智行、江淮汽车、引望合作细节公布：中国大陆市场，纯电及增程车型计划采用尊界品牌",
+      "desc": "",
+      "hot": 79,
+      "url": "https://www.ithome.com/0/104/0148.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1040148_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 10,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1040195",
+      "title": "华为小艺输入法安装量突破 1 亿次，成为首款“破亿”鸿蒙应用",
+      "desc": "",
+      "hot": 187,
+      "url": "https://www.ithome.com/0/104/0195.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1040195_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 11,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1040414",
+      "title": "Anthropic CEO 阿莫迪百度经历曝光：简历险被筛，与吴恩达产生分歧最终离职",
+      "desc": "",
+      "hot": 88,
+      "url": "https://www.ithome.com/0/104/0414.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1040414_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 12,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1040127",
+      "title": "中央定调明年继续“国补”",
+      "desc": "",
+      "hot": 355,
+      "url": "https://www.ithome.com/0/104/0127.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1040127_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 14,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1037712",
+      "title": "16+512G 7999 → 3899 元：华为 Pura 80 Pro+ 新低，配一英寸高动态主摄",
+      "desc": "",
+      "hot": 303,
+      "url": "https://www.ithome.com/0/103/7712.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1037712_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 15,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1037999",
+      "title": "小米卢伟冰：内存涨价远未结束，手机价格还会继续上涨",
+      "desc": "",
+      "hot": 404,
+      "url": "https://www.ithome.com/0/103/7999.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1037999_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 16,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1037668",
+      "title": "红果短剧撤下“重生”“穿越”等入口",
+      "desc": "",
+      "hot": 330,
+      "url": "https://www.ithome.com/0/103/7668.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1037668_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 18,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1037808",
+      "title": "曝微信 iOS 版在直板 iPhone 也能实现液态玻璃，即将开启灰度",
+      "desc": "",
+      "hot": 244,
+      "url": "https://www.ithome.com/0/103/7808.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1037808_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 24,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1039141",
+      "title": "华为回应“钱包刷卡页看到短剧推荐服务”：已取消相关推荐服务",
+      "desc": "",
+      "hot": 581,
+      "url": "https://www.ithome.com/0/103/9141.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1039141_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 26,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1037364",
+      "title": "华为鸿蒙一亿感恩有礼实体纪念章领取活动开启报名",
+      "desc": "",
+      "hot": 420,
+      "url": "https://www.ithome.com/0/103/7364.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1037364_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 29,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1037999",
+      "title": "小米卢伟冰：内存涨价远未结束，手机价格还会继续上涨",
+      "desc": "",
+      "hot": 417,
+      "url": "https://www.ithome.com/0/103/7999.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1037999_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 30,
+      "rank_total": 48,
+      "shape": "dailyhot"
+    },
+    {
+      "source": "ithome",
+      "id": "1037668",
+      "title": "红果短剧撤下“重生”“穿越”等入口",
+      "desc": "",
+      "hot": 385,
+      "url": "https://www.ithome.com/0/103/7668.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1037668_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 31,
+      "rank_total": 48,
+      "shape": "dailyhot"
+    },
+    {
+      "source": "ithome",
+      "id": "1038271",
+      "title": "含产线操作工：比亚迪为现有百万员工全员缴纳五险一金，去年缴纳社保超 200 亿元",
+      "desc": "",
+      "hot": 374,
+      "url": "https://www.ithome.com/0/103/8271.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1038271_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 32,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1040127",
+      "title": "中央定调明年继续“国补”",
+      "desc": "",
+      "hot": 367,
+      "url": "https://www.ithome.com/0/104/0127.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1040127_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 33,
+      "rank_total": 48,
+      "shape": "dailyhot"
+    },
+    {
+      "source": "ithome",
+      "id": "1039848",
+      "title": "博主晒新交付尊界 V800 汽车，曝刹车踏板支架已换金属件",
+      "desc": "",
+      "hot": 359,
+      "url": "https://www.ithome.com/0/103/9848.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1039848_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 34,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1039994",
+      "title": "华为星芒被指背刺首发用户，总经理刘赫曾宣布“先锋中的先锋用户”加赠 6 个月小艺会员",
+      "desc": "",
+      "hot": 352,
+      "url": "https://www.ithome.com/0/103/9994.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1039994_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 35,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1040231",
+      "title": "卢伟冰：小米 18 手机开售 4 小时，销量超过上代同期 28 小时",
+      "desc": "",
+      "hot": 339,
+      "url": "https://www.ithome.com/0/104/0231.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1040231_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 36,
+      "rank_total": 48,
+      "shape": "dailyhot"
+    },
+    {
+      "source": "ithome",
+      "id": "1027260",
+      "title": "B站宣布免费送所有人大会员，英雄联盟 S16 全球总决赛中国战队 BLG 夺冠",
+      "desc": "",
+      "hot": 309,
+      "url": "https://www.ithome.com/0/102/7260.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/11/1027260_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 40,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1031928",
+      "title": "男子开辅助驾驶巡航后低头玩手机撞死见义勇为救人者：获刑一年九个月，判赔 200 余万元",
+      "desc": "",
+      "hot": 377,
+      "url": "https://www.ithome.com/0/103/1928.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/11/1031928_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 41,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1029644",
+      "title": "苹果手机能用安卓 App 了：App Store 上架安卓虚拟机，iPhone、iPad 都能装",
+      "desc": "",
+      "hot": 497,
+      "url": "https://www.ithome.com/0/102/9644.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/11/1029644_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 42,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1035390",
+      "title": "股神巴菲特去世，享年 96 岁",
+      "desc": "",
+      "hot": 316,
+      "url": "https://www.ithome.com/0/103/5390.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/12/1035390_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 43,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1030551",
+      "title": "九年长篇今日完结：国漫《斗破苍穹》剧场版《双帝之战》定档午间 12 点开播",
+      "desc": "",
+      "hot": 128,
+      "url": "https://www.ithome.com/0/103/0551.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/11/1030551_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 45,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1032464",
+      "title": "懂车帝最新回应“尊界 V800 刹车踏板支架断裂”事件：公司内部仍在等待相关结果",
+      "desc": "",
+      "hot": 539,
+      "url": "https://www.ithome.com/0/103/2464.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/11/1032464_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 46,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "ithome",
+      "id": "1031541",
+      "title": "华为“发钱”了：鸿蒙一亿感恩有礼活动细则公开，设备使用一天 = 100 积分，最高价值 883 元",
+      "desc": "",
+      "hot": 620,
+      "url": "https://www.ithome.com/0/103/1541.htm",
+      "cover": "https://img.ithome.com/newsuploadfiles/thumbnail/2026/11/1031541_240.jpg?x-bce-process=image/format,f_auto",
+      "rank": 48,
+      "rank_total": 48,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "120157",
+      "title": "派评 | 近期值得关注的 App",
+      "desc": ">下载少数派客户端、关注少数派公众号，解锁全新阅读体验📰>实用、好用的正版软件，少数派为你呈现🚀",
+      "hot": 18,
+      "url": "https://sspai.com/post/120157",
+      "cover": "2026/11/2/article/6bc5dfcd-471f-641e-71fa-3bd897e5f158.jpeg",
+      "rank": 1,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "120120",
+      "title": "工作多年后，还有必要再读一个硕士吗？",
+      "desc": "我对学生身份的一些想象，背后的代价可能远比我能承受的更大。",
+      "hot": 77,
+      "url": "https://sspai.com/post/120120",
+      "cover": "2026/12/7/article/d723590c-54be-224a-9ea7-8c4efa91b501.png",
+      "rank": 2,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "120053",
+      "title": "浏览器扩展合集：实用而有趣的浏览器扩展，我们又为你找到了这 7 款",
+      "desc": "我们又为你搜集了 7 款值得一试的浏览器扩展，其中既有派友自荐和社区分享的小工具，也有最近冒头的新面孔。",
+      "hot": 37,
+      "url": "https://sspai.com/post/120053",
+      "cover": "2026/8/16/article/32a7bbb1-000e-d50f-a8f4-2c321e5c6f18.jpeg",
+      "rank": 3,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "120038",
+      "title": "本周看什么 | 最近值得一看的 9 部作品",
+      "desc": "☕️TL;DR近期佳作推荐：[电影]辩护倒数、[法剧]保罗、[动画]愚者之夜、[电影]每时每刻、[纪录片]泰森、[纪录片]马修·派瑞：老友最后的传记、🔦[纪录片]守护解放西·传承季、[真人秀]只是异性 ...",
+      "hot": 13,
+      "url": "https://sspai.com/post/120038",
+      "cover": "2026/12/4/article/5d5484e8-1831-bd64-5989-0514cf922b09.png",
+      "rank": 4,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119145",
+      "title": "怀旧手记｜惠普 OmniBook 900B：1999 年的美系轻薄笔记本",
+      "desc": "为什么绝大部分人，包括我对于惠普早期的笔记本印象几乎都是 Evo、NX、NC 呢？惠普自家的 OmniBook 系列在「千禧年」之后哪去了？",
+      "hot": 22,
+      "url": "https://sspai.com/post/119145",
+      "cover": "2026/12/02/ebd1a6bdc252fc83751ec41ce85f28fb.png",
+      "rank": 5,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119956",
+      "title": "为了不让阅读输给短视频，我做了「每次只读 100 字」的阅读器",
+      "desc": "为什么阅读总是输给短视频我曾经多次在刷短视频刷到疲倦时问自己，如果今天拿一本书来读，哪怕只读一页，会怎么样。我也不止一次在社交媒体上刷到这样的帖子：一边沉迷短视频，一边又反思自己为什么不能少刷一点。短 ...",
+      "hot": 51,
+      "url": "https://sspai.com/post/119956",
+      "cover": "2026/12/4/article/526b0559-2860-6387-0bcd-8212ff053352.png",
+      "rank": 6,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119988",
+      "title": "新玩意 257｜少数派的编辑们最近买了啥？",
+      "desc": "编注：很多读者都会好奇少数派的编辑们到底平时都「买了啥」。我们希望通过「编辑部的新玩意」介绍编辑部成员们最近在用的新奇产品，让他们自己来谈谈这些新玩意的使用体验究竟如何。内容声明：《新玩意》栏目如含有 ...",
+      "hot": 30,
+      "url": "https://sspai.com/post/119988",
+      "cover": "2026/12/3/article/05c8fd9f-1c4e-9fd0-6ff2-54724930fac6.png",
+      "rank": 8,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119957",
+      "title": "Oura Ring 5 体验：一枚替代不了手表的戒指",
+      "desc": "设备换了一代又一代，真正决定生活走向的，始终还是屏幕之外的我自己。",
+      "hot": 33,
+      "url": "https://sspai.com/post/119957",
+      "cover": "2026/12/3/article/95cd8b31-6546-28e3-32bd-653dd65bd21c.jpeg",
+      "rank": 9,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119918",
+      "title": "一日一技｜在 Windows 11 上手动启用新版搜索和运行对话框",
+      "desc": "告新版运行对话框和新版搜索即将推送，但如果你不打算等……",
+      "hot": 24,
+      "url": "https://sspai.com/post/119918",
+      "cover": "2026/12/02/3c872366cf81e604cd8786d90e35fdd9.png",
+      "rank": 10,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119867",
+      "title": "久违的金属机身，重回 6 英寸的便携感受：Kindle 2026 体验",
+      "desc": "2026年，亚马逊对Kindle产品线进行了新一轮更新，包括Kindle、KindlePaperwhite和KindleColorsoft。其中最吸引我的，是Kindle基础产品线新增的32GB铝金属 ...",
+      "hot": 63,
+      "url": "https://sspai.com/post/119867",
+      "cover": "2026/12/01/b108779ad0b3b0a814f00ebf74247a0d.jpg",
+      "rank": 11,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119862",
+      "title": "社区速递 168｜PITAKA 手机壳、苹果年度打分与双十一退烧",
+      "desc": "除了首页时间流和侧栏的精选展位，少数派Matrix社区还有很多优秀内容因条件所限无法得到有效曝光，因此我们决定重启Matrix周报，并在此基础上添加更多社区内容、作者投稿新玩意呈现给大家。上周社区速递 ...",
+      "hot": 13,
+      "url": "https://sspai.com/post/119862",
+      "cover": "2026/6/30/article/831096df-1239-9d40-8cb1-c42319e8f9f3.png",
+      "rank": 12,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119848",
+      "title": "往返日本数次，这是我的东京购物地图",
+      "desc": "Hello Tokyo，下次我再带着空行李与你相见。",
+      "hot": 95,
+      "url": "https://sspai.com/post/119848",
+      "cover": "2026/12/1/article/66b28e29-417d-9b61-17c2-562706886db6.jpeg",
+      "rank": 13,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119006",
+      "title": "怀旧手记｜联想天玑 1000：一台试图「与世界同步」的国产 PDA",
+      "desc": "你可能没见过的联想掌上电脑。",
+      "hot": 15,
+      "url": "https://sspai.com/post/119006",
+      "cover": "2026/11/30/dc62550f9270ae011b0944644d125a24.jpg",
+      "rank": 14,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119811",
+      "title": "派评 | 近期值得关注的 App",
+      "desc": ">下载少数派客户端、关注少数派公众号，解锁全新阅读体验📰>实用、好用的正版软件，少数派为你呈现🚀",
+      "hot": 22,
+      "url": "https://sspai.com/post/119811",
+      "cover": "2026/10/19/article/4a227995-3922-0384-02cd-9bef1f9a78ea.png",
+      "rank": 15,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119651",
+      "title": "「黑五」值得买：不容错过的数码硬件优惠",
+      "desc": "除了软件服务，这个黑五还有这些硬件值得一看。",
+      "hot": 13,
+      "url": "https://sspai.com/post/119651",
+      "cover": "11/27/2026/article/99e5a4c9-b360-6fb8-4588-390d5d2e802b.jpeg",
+      "rank": 16,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119686",
+      "title": "本月玩什么｜GTA VI、塞尔达传说 时之笛、魔兽世界：无限",
+      "desc": "以上便是部分近期值得探讨的新游信息汇总，个人角度仅供参考。本期不设特定有奖互动话题，欢迎你在评论区分享11月新作游玩体验，可以是本文出现的，也可以是本文未提及、但你特别想推荐给派友的。我们下期再见！> ...",
+      "hot": 14,
+      "url": "https://sspai.com/post/119686",
+      "cover": "2026/11/28/article/6e0e7447-438a-0e37-fd33-aef1096729d6.jpeg",
+      "rank": 17,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119658",
+      "title": "本周看什么 | 最近值得一看的 8 部作品",
+      "desc": "☕️TL;DR近期佳作推荐：[电影]泥面人、[电影]峡湾、[电影]童话继姊妹、[英剧]警之光第四季、[加拿大]槲寄生谋杀案第三季、[国产]今天是太阳雨、[纪录片]一切如你所见、[真人秀]魔鬼的计谋：死 ...",
+      "hot": 14,
+      "url": "https://sspai.com/post/119658",
+      "cover": "2026/11/27/article/f3c39a92-16e3-6f80-a3c9-8d744ef81314.png",
+      "rank": 19,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119533",
+      "title": "思维导图：要自己「画」，不要「读」别人的",
+      "desc": "Matrix首页推荐Matrix是少数派的写作社区，我们主张分享真实的产品体验，有实用价值的经验与思考。我们会不定期挑选Matrix最优质的文章，展示来自用户的最真实的体验和观点。文章代表作者个人观点 ...",
+      "hot": 32,
+      "url": "https://sspai.com/post/119533",
+      "cover": "2026/11/25/c58075323d2cf5ac053d935fcd91e100.jpg",
+      "rank": 20,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119601",
+      "title": "「黑五」值得买：不容错过的 App 和服务优惠",
+      "desc": "先预祝大家买得愉快、用得舒心。",
+      "hot": 20,
+      "url": "https://sspai.com/post/119601",
+      "cover": "2026/11/27/article/e56f4d84-332e-fe3b-0e2a-cbbc681a2bf8.png",
+      "rank": 21,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119563",
+      "title": "论文作图不求人，用 ChatGPT 和 Keynote 免费搞定机理图",
+      "desc": "在 AI 工具玲琅满目的今天，用各种方法「写」出一篇论文已经不算难事。但有一个环节依然很让人头疼——论文里的机理图。",
+      "hot": 39,
+      "url": "https://sspai.com/post/119563",
+      "cover": "2026/11/25/afcbfaaf7e161be773c6089616a1b3d4.jpg",
+      "rank": 23,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119264",
+      "title": "翻开 2027， 值得入手的新年日历推荐",
+      "desc": "按照中国的农历纪年法，2027年是羊年，《说文解字》说「羊，祥也」。《诗经・小雅・无羊》云「尔羊来思，其角濈濈」，写羊群缓缓归野，安然相聚，恰合丁未岁的平和气象。一只吉羊，一册日历，便是收纳这一年日常 ...",
+      "hot": 22,
+      "url": "https://sspai.com/post/119264",
+      "cover": "2026/11/25/article/b80ac951-238e-6b23-adf1-a5468cbce289.png",
+      "rank": 24,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119492",
+      "title": "社区速递 167｜迪卡侬折叠车、静电白板贴与跨系统设备协同",
+      "desc": "除了首页时间流和侧栏的精选展位，少数派Matrix社区还有很多优秀内容因条件所限无法得到有效曝光，因此我们决定重启Matrix周报，并在此基础上添加更多社区内容、作者投稿新玩意呈现给大家。上周社区速递 ...",
+      "hot": 15,
+      "url": "https://sspai.com/post/119492",
+      "cover": "2026/6/30/article/831096df-1239-9d40-8cb1-c42319e8f9f3.png",
+      "rank": 26,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119035",
+      "title": "[限时特惠] 从构思到完稿，让长文写作更有条理：妙笔",
+      "desc": "写一篇短文，我们可能只需要一个能让人打开即用的编辑器，比如说Apple用户最常用的系统备忘录，或者广为人知的桌面应用MicrosoftWord。但当文章的篇幅逐渐变长，一些原本不太起眼的事情也会变得麻 ...",
+      "hot": 11,
+      "url": "https://sspai.com/post/119035",
+      "cover": "2026/11/24/article/dbf52786-c866-36af-73d0-0a9dd48731b6.png",
+      "rank": 27,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119438",
+      "title": "派评 | 近期值得关注的 App",
+      "desc": ">下载少数派客户端、关注少数派公众号，解锁全新阅读体验📰>实用、好用的正版软件，少数派为你呈现🚀",
+      "hot": 15,
+      "url": "https://sspai.com/post/119438",
+      "cover": "2026/11/16/article/3b1f40e6-1016-a8e1-19c9-cc68f5f8553c.png",
+      "rank": 28,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119023",
+      "title": "养鱼更省心，造景更自由：米家智能鱼缸 2 Pro 体验",
+      "desc": "今年8月，小米推出了全新的米家智能鱼缸2Pro。米家智能鱼缸系列目前已经推出了三款产品，分别是一代、桌面版（二代）和最新的2Pro。这一系列产品始终围绕一体化设计和智能养鱼展开，降低入门级用户养鱼的门 ...",
+      "hot": 24,
+      "url": "https://sspai.com/post/119023",
+      "cover": "2026/11/15/8b107ee879eb13e336514b65e19b4ecc.png",
+      "rank": 29,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119412",
+      "title": "写在动荡之后：漫步巴黎的寻常一日",
+      "desc": "巴黎市徽上的那艘船，依然留着它的格言：「任凭风浪，亦不沉没。」",
+      "hot": 38,
+      "url": "https://sspai.com/post/119412",
+      "cover": "2026/11/22/b570923f239a12361f4fc6d239d03c83.jpg",
+      "rank": 30,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "118705",
+      "title": "新手问号 | 用智能插座为旧款 Apple 设备设置「充电上限」",
+      "desc": "曲线救国，旧的 Apple 设备也能拥有了「充电上限」功能。",
+      "hot": 16,
+      "url": "https://sspai.com/post/118705",
+      "cover": "2026/11/07/a2a6078b6ffb52e745b969f3bea690a3.png",
+      "rank": 31,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "103701",
+      "title": "LaunchOS：原生的启动台，给念旧的你",
+      "desc": "LaunchOS 是一个专为 macOS 26 及以上研发的启动台替代产品，可以通过它找回近乎一模一样的原生旧版启动台的使用体验。",
+      "hot": 40,
+      "url": "https://sspai.com/post/103701",
+      "cover": "2025/11/10/8dd1a65f1e2b2d37e9575779d35cf032.jpg",
+      "rank": 33,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119318",
+      "title": "从深圳到上海，少数派的共创故事还在继续",
+      "desc": "11月20日，2026虹桥国际科技周在上海举行。作为聚焦科技创新、产业协作与未来趋势的交流平台，本届科技周汇聚了来自不同领域的创新者、创业者与行业观察者。少数派也在现场带来了主题论坛分享，与参与者一起 ...",
+      "hot": 16,
+      "url": "https://sspai.com/post/119318",
+      "cover": "2026/12/7/article/01d09656-54c5-c139-6284-43e2df97c217.jpeg",
+      "rank": 34,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119291",
+      "title": "这群在鸿蒙写应用的年轻人，只想做点「用得上」的",
+      "desc": "上周末，今年正式被列入「全国普通高校学科竞赛排行榜」的2026鸿蒙高校创新赛在南京大学迎来全国总决赛颁奖典礼。华为董事、终端BGCEO何刚出席现场致辞并为获奖选手颁奖。他在现场表示，HarmonyOS ...",
+      "hot": 10,
+      "url": "https://sspai.com/post/119291",
+      "cover": "2026/11/19/article/17c192e5-99f8-1c1d-dd4a-699c2d1d9e00.jpeg",
+      "rank": 35,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119337",
+      "title": "本周看什么 | 最近值得一看的 10 部作品",
+      "desc": "📅本周新预告《克里夫·布斯的惊险再冒险》终极预告11月18日，《好莱坞往事》续集电影《克里夫·布斯的惊险再冒险》发布了终极预告，将于11月25日在北美上映，12月23日上线Netflix。大卫·芬奇执 ...",
+      "hot": 21,
+      "url": "https://sspai.com/post/119337",
+      "cover": "2026/11/20/article/c90e6bb8-c421-f867-386b-70150d1a5300.png",
+      "rank": 36,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119327",
+      "title": "游戏史最高分，不负 13 年的等待：《GTA 6》游玩体验",
+      "desc": "编注：本文首发于「篝火营地」，原作者多边形。少数派经授权后转载，仅对文章格式略作调整。原标题：《侠盗猎车手6》游戏评测：10分｜篝火。作为RockstarGames时隔13年推出的《侠盗猎车手》系列新 ...",
+      "hot": 43,
+      "url": "https://sspai.com/post/119327",
+      "cover": "2026/11/20/article/6e6bee76-28d0-2ad7-5e0a-8830f2bd566f.jpeg",
+      "rank": 37,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "118879",
+      "title": "浮屏：截图即可「上岛」，还能帮你记录生活",
+      "desc": "浮屏是我一个人开发的应用。它最初只是为了解决一杯柠檬水的取餐码问题，后来慢慢长成了一个记录生活小片段的工具。",
+      "hot": 66,
+      "url": "https://sspai.com/post/118879",
+      "cover": "2026/11/19/c3ab76874f5615e04b1ab77d291ce66c.png",
+      "rank": 38,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119287",
+      "title": "新玩意 256｜少数派的编辑们最近买了啥？",
+      "desc": "编注：很多读者都会好奇少数派的编辑们到底平时都「买了啥」。我们希望通过「编辑部的新玩意」介绍编辑部成员们最近在用的新奇产品，让他们自己来谈谈这些新玩意的使用体验究竟如何。内容声明：《新玩意》栏目如含有 ...",
+      "hot": 25,
+      "url": "https://sspai.com/post/119287",
+      "cover": "2026/11/19/article/575e44ab-c6e9-d22d-6cd5-390b8bb97b38.png",
+      "rank": 39,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "sspai",
+      "id": "119191",
+      "title": "给 Apple 的 2026 年打分，请你一起参与",
+      "desc": "2026年以来，Apple在硬件领域明显加快了产品线的拓展。定价亲民、采用A系列芯片的MacBookNeo让Mac触及更广泛的消费群体，也引发了对性能妥协与长期使用价值的讨论。M6芯片继续推进Appl ...",
+      "hot": 25,
+      "url": "https://sspai.com/post/119191",
+      "cover": "11/18/2026/article/fa3cc468-1760-1714-e325-77e14dd37586.png",
+      "rank": 40,
+      "rank_total": 40,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "github",
+      "id": "7",
+      "title": "minimax-code",
+      "desc": "MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
+      "hot": 3214,
+      "url": "https://github.com/MiniMax-AI/minimax-code",
+      "cover": "",
+      "rank": 8,
+      "rank_total": 15,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "github",
+      "id": "11",
+      "title": "PathOfBuilding-PoE2",
+      "desc": "",
+      "hot": 2037,
+      "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2",
+      "cover": "",
+      "rank": 12,
+      "rank_total": 15,
+      "shape": "dailyhot",
+      "first_seen": null
+    },
+    {
+      "source": "github",
+      "id": "14",
+      "title": "xtool",
+      "desc": "Cross-platform Xcode replacement. Build and deploy iOS apps with SwiftPM on Linux, Windows, macOS.",
+      "hot": 17214,
+      "url": "https://github.com/xtool-org/xtool",
+      "cover": "",
+      "rank": 15,
+      "rank_total": 15,
+      "shape": "dailyhot",
+      "first_seen": null
+    }
+  ],
+  "first_collected_at": "2026-12-11T21:13:04.318442+08:00",
+  "collection_runs": [
+    {
+      "at": "2026-12-11T21:13:04.318442+08:00",
+      "fetched": 283,
+      "kept": 106,
+      "dropped": 177,
+      "sources_ok": 7,
+      "sources_failed": 0,
+      "kept_new": 106
+    },
+    {
+      "at": "2026-12-11T21:13:19.144646+08:00",
+      "fetched": 283,
+      "kept": 106,
+      "dropped": 177,
+      "sources_ok": 7,
+      "sources_failed": 0,
+      "kept_new": 3
+    },
+    {
+      "at": "2026-12-11T21:13:19.737798+08:00",
+      "fetched": 283,
+      "kept": 106,
+      "dropped": 177,
+      "sources_ok": 7,
+      "sources_failed": 0,
+      "kept_new": 3
+    }
+  ]
+}

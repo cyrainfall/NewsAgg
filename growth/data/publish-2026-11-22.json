@@ -1,0 +1,154 @@
+{
+  "date": "2026-11-22",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "llm-price-war-signals-commoditization.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-11-22",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-11-22.json",
+    "sent": 5,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "英伟达市值跌掉2.7万亿：你手里的显卡和股票哪个先动？",
+        "verdict": "title_found",
+        "gid": "1882563542501388"
+      },
+      {
+        "ok": true,
+        "title": "混元Hy4-flash降到1/20：程序员该换吗？看激活参数",
+        "verdict": "title_found",
+        "gid": "1882563616044032"
+      },
+      {
+        "ok": true,
+        "title": "Anthropic研究员说几乎所有人失业：他给的证据在哪？",
+        "verdict": "title_found",
+        "gid": "1882563699555356"
+      },
+      {
+        "ok": true,
+        "title": "打工人花5499买「首款AI手机」：买的是AI还是新机？",
+        "verdict": "title_found",
+        "gid": "1882563787565132"
+      },
+      {
+        "ok": true,
+        "title": "程序员买了128GB内存：本地跑模型变日常，卡点却不在硬件",
+        "verdict": "title_found",
+        "gid": "1882563871360208"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-11-22T21:07:35.330390+08:00",
+    "slug": "2026-11-22-price-war-is-cost-not-capability",
+    "title": "程序员换成1/20成本的模型：省下的钱，能力没跟着省",
+    "title_on_platform": "程序员换成1/20成本的模型：省下的钱，能力没跟着省",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"程序员换成1/20成本的模型：省下的钱，能力没跟着省\",\n  \"expected_title\": \"程序员换成1/20成本的模型：省下的钱，能力没跟着省\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/publish\"\n}\n",
+    "daily_override": null,
+    "card_file": "llm-price-war-signals-commoditization.md",
+    "snapshot": {
+      "content_sha256": "fddafee3982ba8519fbaf2e157f00e442efdd13eec795ced7b2174748b80fe1e",
+      "published_at": "2026-11-22T21:09:08.342564+08:00",
+      "git_blob": "86f15b4c4ff87fe607b31256c59c0d4c31b73507"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "程序员"
+        ],
+        "anti_markers": [
+          "成本"
+        ],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [
+          "成本"
+        ],
+        "hit": true
+      },
+      "contrast_shape": {
+        "markers": [
+          "换"
+        ],
+        "hit": true
+      },
+      "concrete_number": {
+        "hit": true
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "action",
+        "action_markers": [
+          "打开"
+        ],
+        "boundary_markers": [],
+        "tail": "夜里看到那条换模型的帖子。他打开报表，把两列数字对了一遍。他盯着那行数字看了很久。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 1,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 1
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-11-22T21:07:35.330390+08:00|2026-11-22-price-war-is-cost-not-capability|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7710982058520134144",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

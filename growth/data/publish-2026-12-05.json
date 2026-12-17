@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-05",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "ai-replacing-developers-misreads-the-work.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-12-05",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-12-05.json",
+    "sent": 6,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "外包程序员让AI干活，为什么反而先写那行不要重试",
+        "verdict": "title_found",
+        "gid": "1883741299031049"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员用AI半年能力感掉0.09，为什么反而先问技能",
+        "verdict": "title_found",
+        "gid": "1883741372975114"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员看到42%这个数，为什么反而先问是谁在用",
+        "verdict": "title_found",
+        "gid": "1883741469361163"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员看到69%这个数，为什么反而先问交出去以后",
+        "verdict": "title_found",
+        "gid": "1883741567058954"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员把AI的本事算成自己的，为什么反而先虚",
+        "verdict": "title_found",
+        "gid": "1883741657432074"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员看那份手写笔记，为什么反而先看最后一行",
+        "verdict": "title_found",
+        "gid": "1883741752476681"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-12-05T21:09:29.789695+08:00",
+    "slug": "2026-12-05-agent-needs-a-signature",
+    "title": "外包程序员让AI写代码，为什么反而先管住签字",
+    "title_on_platform": "外包程序员让AI写代码，为什么反而先管住签字",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"外包程序员让AI写代码，为什么反而先管住签字\",\n  \"expected_title\": \"外包程序员让AI写代码，为什么反而先管住签字\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/publish\"\n}\n",
+    "daily_override": null,
+    "card_file": "ai-replacing-developers-misreads-the-work.md",
+    "snapshot": {
+      "content_sha256": "d5819afa2c00c33f375a41b139c935fef272902af2c38e7082863e8138e75f90",
+      "published_at": "2026-12-05T21:10:35.567730+08:00",
+      "git_blob": "e82c1785b4748b7c9943af7c680d812823417d26"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "程序员",
+          "外包"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": false
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "明年那一格会被谁填，今晚值班的这个人不知道。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 4,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 4
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-12-05T21:09:29.789695+08:00|2026-12-05-agent-needs-a-signature|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7715806582487794226",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

@@ -42,7 +42,6 @@ VAR = re.compile(r"\$[A-Za-z_][A-Za-z0-9_]*")
 # 会跑 shell 的脚本。逐个列出来而不是扫全仓：扫描范围应当是「会被执行
 # 的 shell」，不是「所有 .sh 文件」（有些是文档片段，故意用 $var 的写法）。
 SHELL_SCRIPTS = [
-    ".agents/skills/newsagg-collect/scripts/run_all.sh",
     "scripts/bootstrap-wewrite.sh",
     # 四条定时任务的第一句（采集与主流程都要先确保热榜服务在跑）。
     # ADR-0076 残余风险 81：新增 shell 脚本必须手动加进这个列表，

@@ -1,0 +1,148 @@
+{
+  "date": "2026-11-19",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "ai-capital-pricing-shifts-to-unit-economics.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-11-19",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-11-19.json",
+    "sent": 5,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "英伟达停供H200，你手里的卡会涨吗？先看它财报破了千亿",
+        "verdict": "title_found",
+        "gid": "1882291760187396"
+      },
+      {
+        "ok": true,
+        "title": "GPT-6.2跑分第三，程序员却把它设成默认：图的是什么？",
+        "verdict": "title_found",
+        "gid": "1882291836090371"
+      },
+      {
+        "ok": true,
+        "title": "面试了20个前端，高薪的都不拼底层原理：他们拼什么？",
+        "verdict": "title_found",
+        "gid": "1882291913358404"
+      },
+      {
+        "ok": true,
+        "title": "DeepSeek开始限额，开发者先感到疼：省下的钱去哪了",
+        "verdict": "title_found",
+        "gid": "1882292002871300"
+      },
+      {
+        "ok": true,
+        "title": "英伟达季度营收破千亿，股价反而跌：程序员该怎么读这份财报？",
+        "verdict": "title_found",
+        "gid": "1882292085602307"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-11-19T21:07:40.174746+08:00",
+    "slug": "2026-11-19-unit-economics-bill",
+    "title": "程序员把默认模型换成Sol：它跑分第三，账单却最低",
+    "title_on_platform": "程序员把默认模型换成Sol：它跑分第三，账单却最低",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"程序员把默认模型换成Sol：它跑分第三，账单却最低\",\n  \"expected_title\": \"程序员把默认模型换成Sol：它跑分第三，账单却最低\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/publish\"\n}\n",
+    "daily_override": null,
+    "card_file": "ai-capital-pricing-shifts-to-unit-economics.md",
+    "snapshot": {
+      "content_sha256": "e65b96fdbd7b3ee29c6a4aa46fa4970e08b018274af33f3ddbab9c0923da251b",
+      "published_at": "2026-11-19T21:09:15.078402+08:00",
+      "git_blob": "b0aec2bc9497bf0e03e14fb61e68c00a7de3a462"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "程序员"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [
+          "换"
+        ],
+        "hit": true
+      },
+      "concrete_number": {
+        "hit": false
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "评论区第一条问的是：跑分差那么多，真的没感觉吗。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 2,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 2
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-11-19T21:07:40.174746+08:00|2026-11-19-unit-economics-bill|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7709868823930880554",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

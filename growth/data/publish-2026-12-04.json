@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-04",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "ai-coding-workflow-over-model-capability.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-12-04",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-12-04.json",
+    "sent": 6,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "外包程序员装了四个编程助手，为什么反而更贵了",
+        "verdict": "title_found",
+        "gid": "1883650705391627"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员接私活用AI，为什么反而先问它认不认目录",
+        "verdict": "title_found",
+        "gid": "1883650782089216"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员跑一个任务用了5.26M，为什么反而先问值不值",
+        "verdict": "title_found",
+        "gid": "1883650882918412"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员看到每卡118元，为什么反而先算一小时能出多少字",
+        "verdict": "title_found",
+        "gid": "1883650979742986"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员换了更强的模型，为什么反而先改工作流",
+        "verdict": "title_found",
+        "gid": "1883651074535561"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员看数据中心抢人，为什么反而先问工期",
+        "verdict": "title_found",
+        "gid": "1883651165808704"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-12-04T21:09:40.504754+08:00",
+    "slug": "2026-12-04-four-agent-same-model",
+    "title": "外包程序员同时开四个编程助手，为什么反而更慢了",
+    "title_on_platform": "外包程序员同时开四个编程助手，为什么反而更慢了",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"外包程序员同时开四个编程助手，为什么反而更慢了\",\n  \"expected_title\": \"外包程序员同时开四个编程助手，为什么反而更慢了\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/publish\"\n}\n",
+    "daily_override": null,
+    "card_file": "ai-coding-workflow-over-model-capability.md",
+    "snapshot": {
+      "content_sha256": "3603279463e9616c4d0304d83b8e8aeb6336104a062965c07a077558707caa1c",
+      "published_at": "2026-12-04T21:11:15.859782+08:00",
+      "git_blob": "2bf80d8e372ef053f6452e8d72e1ab299b11b8d8"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "程序员",
+          "外包"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": false
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "没人会看它堆上来那几分钟里，那个窗口开了几遍。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 0,
+        "with_source": 0,
+        "ratio": null,
+        "raw_matches": 0
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-12-04T21:09:40.504754+08:00|2026-12-04-four-agent-same-model|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7715435557093950003",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

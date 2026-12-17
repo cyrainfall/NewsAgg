@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-09",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "llm-price-war-signals-commoditization.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-12-09",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-12-09.json",
+    "sent": 6,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "外包程序员看手机跌3000，为什么反而先问那500是谁出的",
+        "verdict": "title_found",
+        "gid": "1884103650693131"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员想等更便宜，为什么反而先去查保价期",
+        "verdict": "title_found",
+        "gid": "1884103739254986"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员看到再减100，为什么反而先看限不限地区",
+        "verdict": "title_found",
+        "gid": "1884103833028619"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员看英伟达五连跌，为什么反而先看哪些人还在涨",
+        "verdict": "title_found",
+        "gid": "1884103918857226"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员等降价再买，为什么反而先算等待的价",
+        "verdict": "title_found",
+        "gid": "1884104013595034"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员看七万人表彰，为什么反而先问自己算什么",
+        "verdict": "title_found",
+        "gid": "1884104113110219"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-12-09T21:08:57.037971+08:00",
+    "slug": "2026-12-09-price-drop-who-pays",
+    "title": "�������Ա���ֻ���3000��Ϊʲô����������500��˭����",
+    "title_on_platform": "�������Ա���ֻ���3000��Ϊʲô����������500��˭����",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"�������Ա���ֻ���3000��Ϊʲô����������500��˭����\",\n  \"expected_title\": \"�������Ա���ֻ���3000��Ϊʲô����������500��˭����\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/articles\"\n}\n",
+    "daily_override": null,
+    "card_file": "llm-price-war-signals-commoditization.md",
+    "snapshot": {
+      "content_sha256": "ed94d9f56f79ac9382e228f922c8c8ef312560a810707a05081d9ea4a6c12688",
+      "published_at": "2026-12-09T21:10:25.063831+08:00",
+      "git_blob": "a8788095e9d65470de922f0d550222031203301d"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "����Ա",
+          "���"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": true
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "action",
+        "action_markers": [
+          "��"
+        ],
+        "boundary_markers": [],
+        "tail": "������̨�����ӽ����ﳵ������Ļ���Ǹ��۸񴰿ڡ�"
+      },
+      "contrast_has_source": {
+        "reversed_total": 2,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 2
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-12-09T21:08:57.037971+08:00|2026-12-09-price-drop-who-pays|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7717290778069926409",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

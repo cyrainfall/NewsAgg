@@ -1,0 +1,148 @@
+{
+  "date": "2026-11-20",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "open-source-llm-bottleneck-is-ops-not-capability.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-11-20",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-11-20.json",
+    "sent": 5,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "黄仁勋说愿意回来，董事会没松口：你等的那张卡谁定价？",
+        "verdict": "title_found",
+        "gid": "1882382355017735"
+      },
+      {
+        "ok": true,
+        "title": "程序员把大模型搬进NAS：第一晚踩了几个坑？",
+        "verdict": "title_found",
+        "gid": "1882382428872708"
+      },
+      {
+        "ok": true,
+        "title": "开发者给Claude建了AI工厂：7周38个模型，谁验收？",
+        "verdict": "title_found",
+        "gid": "1882382503057411"
+      },
+      {
+        "ok": true,
+        "title": "谷歌开源了AI自动化神器，程序员该学还是该等？",
+        "verdict": "title_found",
+        "gid": "1882382580949000"
+      },
+      {
+        "ok": true,
+        "title": "开源工具不要钱，运维要一个人：小团队算过这笔账吗",
+        "verdict": "title_found",
+        "gid": "1882382663497811"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-11-20T21:07:21.169455+08:00",
+    "slug": "2026-11-20-selfhost-ops-shift",
+    "title": "程序员在NAS上跑开源模型：省下的钱，变成了半夜值班",
+    "title_on_platform": "程序员在NAS上跑开源模型：省下的钱，变成了半夜值班",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"程序员在NAS上跑开源模型：省下的钱，变成了半夜值班\",\n  \"expected_title\": \"程序员在NAS上跑开源模型：省下的钱，变成了半夜值班\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/articles\"\n}\n",
+    "daily_override": null,
+    "card_file": "open-source-llm-bottleneck-is-ops-not-capability.md",
+    "snapshot": {
+      "content_sha256": "5278718cce23cacd43a18ded744e890657a7aa5fc340dabc16d3231ce3bb2e56",
+      "published_at": "2026-11-20T21:08:45.882418+08:00",
+      "git_blob": "c9eaa0ed1da85e7b9efe53e9d0d967bce7283554"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "程序员"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [
+          "成了"
+        ],
+        "hit": true
+      },
+      "concrete_number": {
+        "hit": false
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "夜里那篇教程的作者更新了一行备注：新增「断电自启」一节，附了一条 systemd 配置。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 1,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 1
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-11-20T21:07:21.169455+08:00|2026-11-20-selfhost-ops-shift|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7710239727823962667",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

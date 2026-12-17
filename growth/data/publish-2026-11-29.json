@@ -1,0 +1,146 @@
+{
+  "date": "2026-11-29",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "ai-productivity-claims-lack-reproducible-benchmarks.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-11-29",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-11-29.json",
+    "sent": 5,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "程序员微调0.6B模型：为什么答得对却修不好Bug？",
+        "verdict": "title_found",
+        "gid": "1883197721276426"
+      },
+      {
+        "ok": true,
+        "title": "DeepSeek要出付费模式：你的一次提问会涨多少？",
+        "verdict": "title_found",
+        "gid": "1883197794605056"
+      },
+      {
+        "ok": true,
+        "title": "没有AI，我不知道同事有多苦：有了AI谁更苦",
+        "verdict": "title_found",
+        "gid": "1883197878592715"
+      },
+      {
+        "ok": true,
+        "title": "打工人读冯骥的8000字：没有活要人干的那天怎么过",
+        "verdict": "title_found",
+        "gid": "1883197961794585"
+      },
+      {
+        "ok": true,
+        "title": "程序员把Java接大模型的赌注押下去：赌错要赔多久",
+        "verdict": "title_found",
+        "gid": "1883198049102858"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-11-29T21:07:34.613224+08:00",
+    "slug": "2026-11-29-recites-not-debugs",
+    "title": "程序员微调了0.6B模型：它答得对，Bug还是修不了",
+    "title_on_platform": "程序员微调了0.6B模型：它答得对，Bug还是修不了",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"程序员微调了0.6B模型：它答得对，Bug还是修不了\",\n  \"expected_title\": \"程序员微调了0.6B模型：它答得对，Bug还是修不了\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/articles\"\n}\n",
+    "daily_override": null,
+    "card_file": "ai-productivity-claims-lack-reproducible-benchmarks.md",
+    "snapshot": {
+      "content_sha256": "e8da1f63949c575312f3bae551895a7ff0eb779747e845a8579fd6c944c21685",
+      "published_at": "2026-11-29T21:09:03.824306+08:00",
+      "git_blob": "3c9b674fd4463d6f542088d15c7b397eca1bd5da"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "程序员"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": true
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "那条日志下面，模型的回答看起来毫无破绽。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 1,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 1
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-11-29T21:07:34.613224+08:00|2026-11-29-recites-not-debugs|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7713579505238934067",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

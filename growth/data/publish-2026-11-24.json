@@ -1,0 +1,146 @@
+{
+  "date": "2026-11-24",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "personal-ai-monetization-is-paid-demand-not-technology.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-11-24",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-11-24.json",
+    "sent": 5,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "黄仁勋回来了，英伟达一夜涨30%：你手里的票跟不跟？",
+        "verdict": "title_found",
+        "gid": "1882744999285760"
+      },
+      {
+        "ok": true,
+        "title": "网友用AI自己造桌宠：火的是那个角色还是代码？",
+        "verdict": "title_found",
+        "gid": "1882745074148428"
+      },
+      {
+        "ok": true,
+        "title": "老板给被AI抢了饭碗的人开药方：去打游戏",
+        "verdict": "title_found",
+        "gid": "1882745154019340"
+      },
+      {
+        "ok": true,
+        "title": "程序员一天造10个AI小工具：能卖钱的0个，他图什么？",
+        "verdict": "title_found",
+        "gid": "1882745244682304"
+      },
+      {
+        "ok": true,
+        "title": "AI画的UI六端都能渲染：设计师还剩什么活？",
+        "verdict": "title_found",
+        "gid": "1882745329730688"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-11-24T21:11:47.126060+08:00",
+    "slug": "2026-11-24-character-not-code",
+    "title": "程序员用AI做爆款桌宠：火的是那个角色，不是代码",
+    "title_on_platform": "程序员用AI做爆款桌宠：火的是那个角色，不是代码",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"程序员用AI做爆款桌宠：火的是那个角色，不是代码\",\n  \"expected_title\": \"程序员用AI做爆款桌宠：火的是那个角色，不是代码\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/publish\"\n}\n",
+    "daily_override": null,
+    "card_file": "personal-ai-monetization-is-paid-demand-not-technology.md",
+    "snapshot": {
+      "content_sha256": "76bcf326dcc8ccd41a87c472774b62075c95b4ff374341552f458a41abf0acfe",
+      "published_at": "2026-11-24T21:13:17.121605+08:00",
+      "git_blob": "6984757d9412648de1c782396d3276a7be05fafe"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "程序员"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": false
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "三百多条回复里，没有人问它用什么模型写的。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 1,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 1
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-11-24T21:11:47.126060+08:00|2026-11-24-character-not-code|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7711725303751623202",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

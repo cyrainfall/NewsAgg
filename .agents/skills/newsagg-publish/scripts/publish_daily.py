@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """每日自动发布：一条命令跑完「探针 + 长文」。
 
@@ -92,16 +92,22 @@ def resolve_card(root: Path, date: str) -> dict:
     未挂卡的文章另有冷却桶兜着（growth/engine.py 的 structure_cooldown）。
     """
     cards_dir = root / "knowledge" / "cards"
+    if not cards_dir.exists():
+        # 2026-12 重构：观点卡层已归档（archive/knowledge/cards），不挂卡也不告警。
+        return {"file": None, "source": None, "warnings": []}
     candidates: list[tuple[str, str]] = []
 
     sidecar = root / "growth" / "data" / f"card-{date}.txt"
     if sidecar.exists():
         try:
-            text = sidecar.read_text(encoding="utf-8", errors="replace").strip()
+            # utf-8-sig：09:00 侧写这份 sidecar 时可能带 BOM（2026-12-15 实测）。
+            # 纯 utf-8 读进来会让文件名以 \ufeff 开头，`knowledge/cards/<name>`
+            # 于是不存在，长文被记成 card_file=null —— 卡明明在，归因却断了。
+            text = sidecar.read_text(encoding="utf-8-sig", errors="replace").strip()
         except OSError:
             text = ""
         for line in text.splitlines():
-            name = line.strip().lstrip("-*").strip()
+            name = line.strip().lstrip("-*").strip().lstrip("\ufeff").strip()
             if name.endswith(".md"):
                 candidates.append((name, "card-<date>.txt"))
                 break
@@ -123,9 +129,7 @@ def resolve_card(root: Path, date: str) -> dict:
             return {"file": name, "source": source, "warnings": warnings}
         warnings.append(f"{source} 指向的卡不存在：knowledge/cards/{name}")
 
-    if not candidates:
-        warnings.append("没有找到今日观点卡（growth/data/card-<日期>.txt 或 plan 里的 `card:` 行）；"
-                        "这篇会记成 card_file=null，结构冷却只能按「未挂卡」这一桶算")
+
     return {"file": None, "source": None, "warnings": warnings}
 
 
@@ -209,9 +213,7 @@ def missing_article_report(date: str) -> dict:
         "missing": True,
         "required": True,
         "severity": "error",
-        "how_to_fix": ("09:00 的增长计划任务必须每天产出一篇长文"
-                       "（`python -m growth cooldown` 的 pick 给出写哪张卡）；"
-                       "21:00 不写稿，只报红"),
+        "how_to_fix": "21:00 任务需先产出 outputs/<日期>-*.md + cover；缺稿即红灯",
     }
 
 
@@ -322,3 +324,6 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+

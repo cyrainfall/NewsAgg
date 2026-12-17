@@ -1,0 +1,280 @@
+{
+  "clusters": [
+    {
+      "engagement_total": 471,
+      "sources": [
+        "hackernews"
+      ],
+      "summary": "Harvard researchers find AI coding agents shifted the bottleneck to code review",
+      "title": "Harvard researchers find AI coding agents shifted the bottleneck to code review"
+    },
+    {
+      "engagement_total": 4,
+      "sources": [
+        "hackernews"
+      ],
+      "summary": "What AI coding agents leave behind in 20k popular GitHub repos",
+      "title": "What AI coding agents leave behind in 20k popular GitHub repos"
+    },
+    {
+      "engagement_total": 3,
+      "sources": [
+        "hackernews"
+      ],
+      "summary": "Minutes to 15 Seconds for 1 Cent a Run: Rebuilding CI for AI Coding Agents",
+      "title": "Minutes to 15 Seconds for 1 Cent a Run: Rebuilding CI for AI Coding Agents"
+    },
+    {
+      "engagement_total": 10,
+      "sources": [
+        "hackernews"
+      ],
+      "summary": "Show HN: DevBeacon \u2013 See which AI coding agents need you, from the Mac notch",
+      "title": "Show HN: DevBeacon \u2013 See which AI coding agents need you, from the Mac notch"
+    },
+    {
+      "engagement_total": 9,
+      "sources": [
+        "hackernews"
+      ],
+      "summary": "Show HN: Uikits.tech \u2013 84 open-source UI Skill Packs for AI coding agents",
+      "title": "Show HN: Uikits.tech \u2013 84 open-source UI Skill Packs for AI coding agents"
+    },
+    {
+      "engagement_total": 6,
+      "sources": [
+        "hackernews"
+      ],
+      "summary": "Ringleader: Run, Track, and Share Your AI Coding Agents in One App",
+      "title": "Ringleader: Run, Track, and Share Your AI Coding Agents in One App"
+    },
+    {
+      "engagement_total": 3,
+      "sources": [
+        "hackernews"
+      ],
+      "summary": "Show HN: Agent Instincts \u2013 judgment reflexes for AI coding agents",
+      "title": "Show HN: Agent Instincts \u2013 judgment reflexes for AI coding agents"
+    },
+    {
+      "engagement_total": 13,
+      "sources": [
+        "hackernews"
+      ],
+      "summary": "The creator here! ask me anything This looks amazing, I'll give it a try!",
+      "title": "Port your codebase to Rust with AI coding agents"
+    },
+    {
+      "engagement_total": 4,
+      "sources": [
+        "hackernews"
+      ],
+      "summary": "My AI coding agents spend most of their time waiting",
+      "title": "My AI coding agents spend most of their time waiting"
+    },
+    {
+      "engagement_total": 13,
+      "sources": [
+        "hackernews"
+      ],
+      "summary": "pi_agent_rust \u2013 Native AI coding agent CLI written in Rust",
+      "title": "pi_agent_rust \u2013 Native AI coding agent CLI written in Rust"
+    },
+    {
+      "engagement_total": 3,
+      "sources": [
+        "hackernews"
+      ],
+      "summary": "Apple's FileMaker Pro Gaining Support for AI Coding Agents",
+      "title": "Apple's FileMaker Pro Gaining Support for AI Coding Agents"
+    },
+    {
+      "engagement_total": 5,
+      "sources": [
+        "hackernews"
+      ],
+      "summary": "The Superpowers plugin is probably making your AI coding agent worse",
+      "title": "The Superpowers plugin is probably making your AI coding agent worse"
+    }
+  ],
+  "freshness_verdicts": [],
+  "generated_at": "2026-12-17T13:02:47.909897Z",
+  "query": "AI coding agents",
+  "results": [
+    {
+      "candidate_id": "https://complexdiscovery.com/harvard-researchers-find-ai-coding-agents-shifted-the-bottleneck-to-code-review",
+      "cluster": 0,
+      "engagement": {
+        "comments": 471,
+        "points": 334
+      },
+      "published_at": "2026-11-17",
+      "relevance_score": 0.4999,
+      "source": "hackernews",
+      "summary": "Harvard researchers find AI coding agents shifted the bottleneck to code review",
+      "title": "Harvard researchers find AI coding agents shifted the bottleneck to code review",
+      "url": "https://complexdiscovery.com/harvard-researchers-find-ai-coding-agents-shifted-the-bottleneck-to-code-review/"
+    },
+    {
+      "candidate_id": "https://offleash-sec.github.io/offleash",
+      "cluster": 1,
+      "engagement": {
+        "comments": 1,
+        "points": 4
+      },
+      "published_at": "2026-12-15",
+      "relevance_score": 0.4462,
+      "source": "hackernews",
+      "summary": "What AI coding agents leave behind in 20k popular GitHub repos",
+      "title": "What AI coding agents leave behind in 20k popular GitHub repos",
+      "url": "https://offleash-sec.github.io/offleash/"
+    },
+    {
+      "candidate_id": "https://servletcloud.github.io/blog/2026/12/15/rebuilding-ci-for-ai-coding-agents.html",
+      "cluster": 2,
+      "engagement": {
+        "comments": 3,
+        "points": 3
+      },
+      "published_at": "2026-12-15",
+      "relevance_score": 0.4462,
+      "source": "hackernews",
+      "summary": "Minutes to 15 Seconds for 1 Cent a Run: Rebuilding CI for AI Coding Agents",
+      "title": "Minutes to 15 Seconds for 1 Cent a Run: Rebuilding CI for AI Coding Agents",
+      "url": "https://servletcloud.github.io/blog/2026/12/15/rebuilding-ci-for-ai-coding-agents.html"
+    },
+    {
+      "candidate_id": "https://mjanssen.nl/devbeacon",
+      "cluster": 3,
+      "engagement": {
+        "comments": 0,
+        "points": 10
+      },
+      "published_at": "2026-12-14",
+      "relevance_score": 0.4433,
+      "source": "hackernews",
+      "summary": "Show HN: DevBeacon \u2013 See which AI coding agents need you, from the Mac notch",
+      "title": "Show HN: DevBeacon \u2013 See which AI coding agents need you, from the Mac notch",
+      "url": "https://www.mjanssen.nl/devbeacon/"
+    },
+    {
+      "candidate_id": "https://uikits.tech",
+      "cluster": 4,
+      "engagement": {
+        "comments": 3,
+        "points": 9
+      },
+      "published_at": "2026-12-05",
+      "relevance_score": 0.4337,
+      "source": "hackernews",
+      "summary": "Show HN: Uikits.tech \u2013 84 open-source UI Skill Packs for AI coding agents",
+      "title": "Show HN: Uikits.tech \u2013 84 open-source UI Skill Packs for AI coding agents",
+      "url": "https://uikits.tech"
+    },
+    {
+      "candidate_id": "https://ringleader.dev/blog/introducing-ringleader",
+      "cluster": 5,
+      "engagement": {
+        "comments": 0,
+        "points": 6
+      },
+      "published_at": "2026-12-08",
+      "relevance_score": 0.4289,
+      "source": "hackernews",
+      "summary": "Ringleader: Run, Track, and Share Your AI Coding Agents in One App",
+      "title": "Ringleader: Run, Track, and Share Your AI Coding Agents in One App",
+      "url": "https://ringleader.dev/blog/introducing-ringleader/"
+    },
+    {
+      "candidate_id": "https://github.com/Nom-nom-hub/agent-instincts",
+      "cluster": 6,
+      "engagement": {
+        "comments": 0,
+        "points": 3
+      },
+      "published_at": "2026-12-12",
+      "relevance_score": 0.4287,
+      "source": "hackernews",
+      "summary": "Show HN: Agent Instincts \u2013 judgment reflexes for AI coding agents",
+      "title": "Show HN: Agent Instincts \u2013 judgment reflexes for AI coding agents",
+      "url": "https://github.com/Nom-nom-hub/agent-instincts"
+    },
+    {
+      "candidate_id": "https://github.com/erkamyaman/rust-anything",
+      "cluster": 7,
+      "engagement": {
+        "comments": 2,
+        "points": 13
+      },
+      "published_at": "2026-12-04",
+      "relevance_score": 0.4275,
+      "source": "hackernews",
+      "summary": "The creator here! ask me anything This looks amazing, I'll give it a try!",
+      "title": "Port your codebase to Rust with AI coding agents",
+      "url": "https://github.com/erkamyaman/rust-anything"
+    },
+    {
+      "candidate_id": "https://jurajb.dev/coding-agents-mostly-waiting",
+      "cluster": 8,
+      "engagement": {
+        "comments": 0,
+        "points": 4
+      },
+      "published_at": "2026-11-23",
+      "relevance_score": 0.4275,
+      "source": "hackernews",
+      "summary": "My AI coding agents spend most of their time waiting",
+      "title": "My AI coding agents spend most of their time waiting",
+      "url": "https://jurajb.dev/coding-agents-mostly-waiting/"
+    },
+    {
+      "candidate_id": "https://github.com/Dicklesworthstone/pi_agent_rust",
+      "cluster": 9,
+      "engagement": {
+        "comments": 13,
+        "points": 8
+      },
+      "published_at": "2026-12-11",
+      "relevance_score": 0.4201,
+      "source": "hackernews",
+      "summary": "pi_agent_rust \u2013 Native AI coding agent CLI written in Rust",
+      "title": "pi_agent_rust \u2013 Native AI coding agent CLI written in Rust",
+      "url": "https://github.com/Dicklesworthstone/pi_agent_rust"
+    },
+    {
+      "candidate_id": "https://macrumors.com/2026/12/02/filemaker-pro-ai-coding-agents",
+      "cluster": 10,
+      "engagement": {
+        "comments": 0,
+        "points": 3
+      },
+      "published_at": "2026-12-02",
+      "relevance_score": 0.4125,
+      "source": "hackernews",
+      "summary": "Apple's FileMaker Pro Gaining Support for AI Coding Agents",
+      "title": "Apple's FileMaker Pro Gaining Support for AI Coding Agents",
+      "url": "https://www.macrumors.com/2026/12/02/filemaker-pro-ai-coding-agents/"
+    },
+    {
+      "candidate_id": "https://randalolson.com/2026/12/12/superpowers-plugin-coding-agent",
+      "cluster": 11,
+      "engagement": {
+        "comments": 0,
+        "points": 5
+      },
+      "published_at": "2026-12-16",
+      "relevance_score": 0.3944,
+      "source": "hackernews",
+      "summary": "The Superpowers plugin is probably making your AI coding agent worse",
+      "title": "The Superpowers plugin is probably making your AI coding agent worse",
+      "url": "https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/"
+    }
+  ],
+  "schema_version": "1.4",
+  "source_status": {
+    "hackernews": "ok",
+    "v2ex": "unreachable"
+  },
+  "usage": null,
+  "window_days": 30
+}

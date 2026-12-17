@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-02",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "ai-tool-benefits-overestimated-by-demo-effect.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-12-02",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-12-02.json",
+    "sent": 6,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "接外包的工程师被要求装监控，为什么反而先撤不掉了",
+        "verdict": "title_found",
+        "gid": "1883469514681353"
+      },
+      {
+        "ok": true,
+        "title": "工程师装监控前先问日志归谁，为什么反而省了",
+        "verdict": "title_found",
+        "gid": "1883469599983690"
+      },
+      {
+        "ok": true,
+        "title": "工程师看到10万颗GPU被监控，为什么反而先算这一笔",
+        "verdict": "title_found",
+        "gid": "1883469692586571"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员回国参会被问，为什么反而被查行程",
+        "verdict": "title_found",
+        "gid": "1883469779254283"
+      },
+      {
+        "ok": true,
+        "title": "接外包的工程师装了监控，为什么反而先被问责",
+        "verdict": "title_found",
+        "gid": "1883469866853386"
+      },
+      {
+        "ok": true,
+        "title": "接外包的工程师信了那句自愿，为什么后来先被查",
+        "verdict": "title_found",
+        "gid": "1883469954591945"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-12-02T21:09:23.946240+08:00",
+    "slug": "2026-12-02-voluntary-turned-mandatory",
+    "title": "接外包的工程师装完AI监控，为什么反而先被问责",
+    "title_on_platform": "接外包的工程师装完AI监控，为什么反而先被问责",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"接外包的工程师装完AI监控，为什么反而先被问责\",\n  \"expected_title\": \"接外包的工程师装完AI监控，为什么反而先被问责\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/articles\"\n}\n",
+    "daily_override": null,
+    "card_file": "ai-tool-benefits-overestimated-by-demo-effect.md",
+    "snapshot": {
+      "content_sha256": "c578f153f213d5311056851022fda64505b390e7b2e7ac0fed5562862fae4c79",
+      "published_at": "2026-12-02T21:10:55.597352+08:00",
+      "git_blob": "553115aaeeb2d90631aa167cc13d0592ad8e4ab3"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "工程师",
+          "外包"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": false
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "变的会是明年那一秒：他签的时候，已经没人再问他愿不愿意。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 3,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 3
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": true,
+        "markers": [
+          "两个月前"
+        ]
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-12-02T21:09:23.946240+08:00|2026-12-02-voluntary-turned-mandatory|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7714693255598555686",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

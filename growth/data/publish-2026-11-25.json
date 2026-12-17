@@ -1,0 +1,146 @@
+{
+  "date": "2026-11-25",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "ai-coding-workflow-over-model-capability.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-11-25",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-11-25.json",
+    "sent": 5,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "英伟达一夜涨9520亿：你手里的票还能拿多久？",
+        "verdict": "title_found",
+        "gid": "1882835338157068"
+      },
+      {
+        "ok": true,
+        "title": "华为鸿蒙设备1天1元：谁在替你算这笔账？",
+        "verdict": "title_found",
+        "gid": "1882835415051264"
+      },
+      {
+        "ok": true,
+        "title": "程序员把12个接口交给Agent：省下两周，谁来验收？",
+        "verdict": "title_found",
+        "gid": "1882835500186636"
+      },
+      {
+        "ok": true,
+        "title": "程序员测了Agent的检索：24%准确率，多数是背的",
+        "verdict": "title_found",
+        "gid": "1882835576270988"
+      },
+      {
+        "ok": true,
+        "title": "AI写代码越快，程序员反而越累：省下的时间去了哪",
+        "verdict": "title_found",
+        "gid": "1882835650266188"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-11-25T21:07:23.453966+08:00",
+    "slug": "2026-11-25-agent-search-is-acting",
+    "title": "程序员把12个接口交给Agent：省下的两周，花在验收上",
+    "title_on_platform": "程序员把12个接口交给Agent：省下的两周，花在验收上",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"程序员把12个接口交给Agent：省下的两周，花在验收上\",\n  \"expected_title\": \"程序员把12个接口交给Agent：省下的两周，花在验收上\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/articles\"\n}\n",
+    "daily_override": null,
+    "card_file": "ai-coding-workflow-over-model-capability.md",
+    "snapshot": {
+      "content_sha256": "a469398ae697c932483440814f1c70e592b63a537e919eff1c39cad0a2c9f790",
+      "published_at": "2026-11-25T21:08:48.446510+08:00",
+      "git_blob": "f69fb7a3252acfdb1db056a7adb55fa0d5913793"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "程序员"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": true
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "他在下面写了一句：那两周，我花了一周半在这个「1」上。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 1,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 1
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-11-25T21:07:23.453966+08:00|2026-11-25-agent-search-is-acting|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7712095164486910479",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

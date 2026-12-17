@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-07",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "open-source-llm-bottleneck-is-ops-not-capability.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-12-07",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-12-07.json",
+    "sent": 6,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "外包程序员看马斯克求租现货，为什么反而先看通电即用",
+        "verdict": "title_found",
+        "gid": "1883922547530763"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员看租金跌10%，为什么反而先问是哪一档",
+        "verdict": "title_found",
+        "gid": "1883922643550217"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员想自建模型，为什么反而先算4.38个人",
+        "verdict": "title_found",
+        "gid": "1883922737006729"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员看到2万张要到2027交付，为什么反而先算空窗",
+        "verdict": "title_found",
+        "gid": "1883922824647691"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员省下API钱，为什么反而先被问到谁值夜班",
+        "verdict": "title_found",
+        "gid": "1883922911574025"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员写的插件，为什么反而先问会不会被下架",
+        "verdict": "title_found",
+        "gid": "1883923007083529"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-12-07T21:10:27.803550+08:00",
+    "slug": "2026-12-07-self-host-is-a-shift-schedule",
+    "title": "外包程序员自建开源模型，为什么反而先算几个人的班",
+    "title_on_platform": "外包程序员自建开源模型，为什么反而先算几个人的班",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"外包程序员自建开源模型，为什么反而先算几个人的班\",\n  \"expected_title\": \"外包程序员自建开源模型，为什么反而先算几个人的班\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/articles\"\n}\n",
+    "daily_override": null,
+    "card_file": "open-source-llm-bottleneck-is-ops-not-capability.md",
+    "snapshot": {
+      "content_sha256": "33ff3e85319eac748ca00b8e1615a6a16e015289f6a845bd41eb4f76cf977b9b",
+      "published_at": "2026-12-07T21:11:31.753389+08:00",
+      "git_blob": "8443f47c8237959fc2bae0cc27710c293faf334f"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "程序员",
+          "外包"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": false
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "如果哪天有公开统计，说小团队自建开源模型的全年总成本（含人力）低于同等量级的 API 账单，那“卡在生产运维而不是能力”这句就得收窄到只针对中大型负载。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 1,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 1
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-12-07T21:10:27.803550+08:00|2026-12-07-self-host-is-a-shift-schedule|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7716548917113995826",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

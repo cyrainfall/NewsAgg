@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-30",
+  "mode": "dry-run (11-30 09:32)",
+  "superseded_note": "本文件被 2026-12-02 的 dry-run 覆盖；11-30 真实的 09:32 dry-run 结果与被覆盖的原因见 growth/data/plan-2026-11-30.md 第 4d 节。",
+  "env": {
+    "dotenv_keys": 14,
+    "notes": [],
+    "cookie_finding": "NEWSAGG_COOKIE_FILE 原为相对路径 .newsagg/toutiao-cookies.json，探针子进程以 reference/toutiao-ops/cli 为 cwd，相对路径解析到那里 → 每条探针都报 ENOENT、等于无登录态发出；已于 11-30 改为绝对路径（用户授权），12-01/12-02 的发布不再出现该警告。"
+  },
+  "card": {
+    "file": "llm-price-war-signals-commoditization.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-11-30",
+    "mode": "dry-run",
+    "sent": 6,
+    "failed": 0,
+    "published": [
+      {
+        "index": 1,
+        "title": "打工人砍掉一半AI调用，为什么账单反而涨了",
+        "verdict": "draft_saved",
+        "error": "browser 注入 cookie 失败（ENOENT，相对路径；见 env.cookie_finding）"
+      },
+      {
+        "index": 2,
+        "title": "打工人把路由全设成最便宜，为什么反而省了钱？",
+        "verdict": "draft_saved",
+        "error": "browser 注入 cookie 失败（ENOENT，相对路径；见 env.cookie_finding）"
+      },
+      {
+        "index": 3,
+        "title": "工程师先花6美元编译提示词，为什么反而先省钱？",
+        "verdict": "draft_saved",
+        "error": "browser 注入 cookie 失败（ENOENT，相对路径；见 env.cookie_finding）"
+      },
+      {
+        "index": 4,
+        "title": "程序员盘点知乎15亿投向哪，为什么换了个位置",
+        "verdict": "draft_saved",
+        "error": "browser 注入 cookie 失败（ENOENT，相对路径；见 env.cookie_finding）"
+      },
+      {
+        "index": 5,
+        "title": "老板当年没做大模型，为什么反而先省了钱",
+        "verdict": "draft_saved",
+        "error": "browser 注入 cookie 失败（ENOENT，相对路径；见 env.cookie_finding）"
+      },
+      {
+        "index": 6,
+        "title": "程序员放弃追最强模型，为什么反而先省了钱",
+        "verdict": "draft_saved",
+        "error": "browser 注入 cookie 失败（ENOENT，相对路径；见 env.cookie_finding）"
+      }
+    ],
+    "post_hoc_note": "11-30 真实发布记录不在仓库内（见第 4d 节）；发布链路本身可用。",
+    "skipped": []
+  },
+  "article": {
+    "ok": true,
+    "verdict": "draft_saved",
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "rc": 0,
+    "superseded_note": "11-30 的真实发布记录不在仓库内：.newsagg/publish-ledger.jsonl 的 11-30 部分已被清空（现有 253 行最早一条是 2026-11-30T21:09），故本文件不能作为当晚是否发出的证据。"
+  },
+  "ok": true,
+  "report_restored_at": "2026-12-02"
+}

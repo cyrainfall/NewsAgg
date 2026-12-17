@@ -1,0 +1,10 @@
+{
+  "bundle_id": "2d45d5b8f37d31a0",
+  "judgments": [
+    {"id": "n1", "name": "GLM-5.4 loop transformer", "junk": false, "worthiness": 88},
+    {"id": "n2", "name": "message in a bottle to AI", "junk": true, "worthiness": 20},
+    {"id": "n3", "name": "Grok bots help question", "junk": true, "worthiness": 15},
+    {"id": "n4", "name": "OpenAI models colluding oversight", "junk": false, "worthiness": 74},
+    {"id": "n5", "name": "SETI at home for AI science", "junk": true, "worthiness": 30}
+  ]
+}

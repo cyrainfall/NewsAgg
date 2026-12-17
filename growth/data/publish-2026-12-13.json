@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-13",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 14,
+    "notes": []
+  },
+  "card": {
+    "file": "ai-tool-benefits-overestimated-by-demo-effect.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-12-13",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-12-13.json",
+    "sent": 6,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "外包程序员看段永平说99%代码，为什么反而先看后一句",
+        "verdict": "title_found",
+        "gid": "1884466052510912"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员看岗位缩水19%，为什么反而先删简历里那行",
+        "verdict": "title_found",
+        "gid": "1884466125297801"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员盯2小时监控，反而改的不是报错那行",
+        "verdict": "title_found",
+        "gid": "1884466215383241"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员给退款接上Agent，反而先加了1个幂等键",
+        "verdict": "title_found",
+        "gid": "1884466312046667"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员交的AI页面被一眼认出，反而先删了那3处渐变",
+        "verdict": "title_found",
+        "gid": "1884466406568075"
+      },
+      {
+        "ok": true,
+        "title": "做了20年ERP的程序员，做错题工具反而先查谁能看",
+        "verdict": "title_found",
+        "gid": "1884466496503817"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-12-13T21:08:59.248924+08:00",
+    "slug": "2026-12-13-that-morning-ticket",
+    "title": "�������Ա����13���嵥��Ϊʲô��Ҫʮ�����Ź���",
+    "title_on_platform": "�������Ա����13���嵥��Ϊʲô��Ҫʮ�����Ź���",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"�������Ա����13���嵥��Ϊʲô��Ҫʮ�����Ź���\",\n  \"expected_title\": \"�������Ա����13���嵥��Ϊʲô��Ҫʮ�����Ź���\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/publish\"\n}\n",
+    "daily_override": null,
+    "card_file": "ai-tool-benefits-overestimated-by-demo-effect.md",
+    "snapshot": {
+      "content_sha256": "a39c15d8a36890e9cc86ed60e83720b4a91994d38127936ab3e43168e84c45ec",
+      "published_at": "2026-12-13T21:10:05.069710+08:00",
+      "git_blob": "6abeb734a86756e415ed0ff7c9f26e419e40848c"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "����Ա",
+          "���"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": true
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "����ʱ���ȱ��ʵ���Ȼ�����ĸ�Сʱ�﷢����ʲô��"
+      },
+      "contrast_has_source": {
+        "reversed_total": 2,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 3
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-12-13T21:08:59.248924+08:00|2026-12-13-that-morning-ticket|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7718775138356478515",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

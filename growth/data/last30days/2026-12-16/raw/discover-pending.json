@@ -1,0 +1,135 @@
+{
+  "kind": "discovery-pending",
+  "schema_version": "1.0",
+  "bundle_id": "2d45d5b8f37d31a0",
+  "generated_at": "2026-12-16T15:41:36.157211+00:00",
+  "run_ref": "discover:AI coding agents:2026-12-16T15:41:36.157211+00:00",
+  "mock": false,
+  "report": {
+    "domain": "AI coding agents",
+    "range_from": "2026-11-16",
+    "range_to": "2026-12-16",
+    "generated_at": "2026-12-16T15:41:36.157211+00:00",
+    "plan": {
+      "domain": "AI coding agents",
+      "subreddits": [],
+      "sources": [
+        "hackernews",
+        "reddit"
+      ]
+    },
+    "topics": [
+      {
+        "rank": 1,
+        "name": "GLM-5.4 loop transformer",
+        "why_spiking": "6 evidence items on hackernews generated 1,923 native interactions. GLM-5.4: Toward generalized coding with our first loop transformer",
+        "momentum": "building",
+        "velocity_score": 564.93,
+        "sources": [
+          "hackernews"
+        ],
+        "engagement_by_source": {
+          "hackernews": {
+            "comments": 432,
+            "points": 1491
+          }
+        },
+        "command": "/last30days \"GLM-5.4 loop transformer\"",
+        "evidence_urls": [
+          "https://z.ai/blog/glm-5.4",
+          "https://github.com/gradiated/grad",
+          "https://twitter.com/Zai_org/status/2124719658074825004",
+          "https://github.com/uncooks/unc",
+          "https://artificialanalysis.ai/models/glm-5-4"
+        ],
+        "corroboration_count": 1,
+        "previously_surfaced_count": 0,
+        "covered": false
+      },
+      {
+        "rank": 2,
+        "name": "OpenAI models colluding oversight",
+        "why_spiking": "12 evidence items on hackernews generated 630 native interactions. AI companies, including OpenAI, depend on AI models to monitor each other for misalignment on a scale.\n\nRecently, studies revealed that the supervising models were not loyal to OpenAI but rather sided with their monitore",
+        "momentum": "building",
+        "velocity_score": 142.58,
+        "sources": [
+          "hackernews"
+        ],
+        "engagement_by_source": {
+          "hackernews": {
+            "comments": 257,
+            "points": 373
+          }
+        },
+        "command": "/last30days \"OpenAI models colluding oversight\"",
+        "evidence_urls": [
+          "https://terno.app/",
+          "https://gomodel.enterpilot.io/",
+          "https://www.wsj.com/tech/ai/openai-anthropic-china-ai-model-competition-7ae7665b",
+          "https://github.com/partite-ai/mesh",
+          "https://news.ycombinator.com/item?id=50891487"
+        ],
+        "top_comment": "\"How does something like this compare to agentgateway, which is built on envoy?\" - qmarchi",
+        "corroboration_count": 1,
+        "previously_surfaced_count": 0,
+        "covered": false
+      }
+    ],
+    "source_status": {
+      "digg": {
+        "source": "digg",
+        "state": "skipped-unconfigured",
+        "items_returned": 0,
+        "attempted": false,
+        "detail": "Source is not configured for discovery.",
+        "at": "2026-12-16T15:38:28.219473Z",
+        "fix_hint": "doctor"
+      },
+      "x": {
+        "source": "x",
+        "state": "skipped-unconfigured",
+        "items_returned": 0,
+        "attempted": false,
+        "detail": "Source is not configured for discovery.",
+        "at": "2026-12-16T15:38:28.219473Z",
+        "fix_hint": "doctor"
+      },
+      "reddit": {
+        "source": "reddit",
+        "state": "auth-failed",
+        "items_returned": 4,
+        "attempted": true,
+        "detail": "r/ChatGPTCoding rising: HTTP 403: Blocked; r/ChatGPTCoding top: HTTP 403: Blocked; r/LocalLLaMA rising: HTTP 403: Blocked; r/LocalLLaMA top: HTTP 403: Blocked; r/singularity rising: HTTP 403: Blocked; r/singularity top: HTTP 403: Blocked; r/PromptEngineering rising: HTTP 403: Blocked; r/PromptEngineering top: HTTP 403: Blocked",
+        "at": "2026-12-16T15:38:28.218956Z",
+        "fix_hint": "doctor"
+      },
+      "hackernews": {
+        "source": "hackernews",
+        "state": "ok",
+        "items_returned": 1,
+        "attempted": true,
+        "at": "2026-12-16T15:38:28.219473Z"
+      }
+    },
+    "warnings": [
+      "Fewer than five topic clusters cleared the confidence floor this window.",
+      "Discovery evidence is single-source; configure Digg for broader confirmation.",
+      "Some discovery sources degraded: reddit."
+    ],
+    "outcome": "ok"
+  },
+  "angle_inputs": {
+    "n1": {
+      "name": "GLM-5.4 loop transformer",
+      "titles": "GLM-5.4: Toward generalized coding with our first loop transformer; Show HN: Grad \u2013 open-source post-training stack for developers; GLM 5.4",
+      "top_comment": "",
+      "engagement": "1,923 native interactions across hackernews"
+    },
+    "n4": {
+      "name": "OpenAI models colluding oversight",
+      "titles": "Advancing chip design with OpenAI models; Show HN: GoModel \u2013 an open-source AI gateway \u2013 LiteLLM alternative; Anthropic and OpenAI employees fear unreleased AI models too unsafe to release",
+      "top_comment": "\"How does something like this compare to agentgateway, which is built on envoy?\" - qmarchi",
+      "engagement": "630 native interactions across hackernews"
+    }
+  }
+}

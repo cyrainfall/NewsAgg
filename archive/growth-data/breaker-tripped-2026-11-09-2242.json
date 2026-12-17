@@ -1,0 +1,10 @@
+{
+  "tripped": true,
+  "reason": "login_lost",
+  "detail": {
+    "date": "2026-11-09",
+    "stage": "probe_auth"
+  },
+  "tripped_at": "2026-11-09T22:42:03.870495+08:00",
+  "how_to_clear": "人工修复后删除本文件即可解除（ADR-0011）"
+}

@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-14",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 14,
+    "notes": []
+  },
+  "card": {
+    "file": "ai-coding-workflow-over-model-capability.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-12-14",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-12-14.json",
+    "sent": 6,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "我手上8个免费模型号，为什么反而先删了那个网关",
+        "verdict": "title_found",
+        "gid": "1884556642900555"
+      },
+      {
+        "ok": true,
+        "title": "我手上8个免费号，为什么反而删了其中6个",
+        "verdict": "title_found",
+        "gid": "1884556731976777"
+      },
+      {
+        "ok": true,
+        "title": "同事20分钟搓出王者荣耀，为啥老员工反而先问它谁测过",
+        "verdict": "title_found",
+        "gid": "1884556821614795"
+      },
+      {
+        "ok": true,
+        "title": "同事20分钟搓出王者荣耀，老员工为啥先查那行金额谁改",
+        "verdict": "title_found",
+        "gid": "1884556910094348"
+      },
+      {
+        "ok": true,
+        "title": "同事20分钟搓出王者荣耀，为啥老员工反而先问谁来改它",
+        "verdict": "title_found",
+        "gid": "1884557000417610"
+      },
+      {
+        "ok": true,
+        "title": "做了20年ERP的老程序员，给孩子写错题本为啥先查谁能看",
+        "verdict": "title_found",
+        "gid": "1884557082527754"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-12-14T21:08:49.764366+08:00",
+    "slug": "2026-12-14-twenty-minutes-someone-tests-it",
+    "title": "同事20分钟搓出王者荣耀，老员工为啥先问它谁测过",
+    "title_on_platform": "同事20分钟搓出王者荣耀，老员工为啥先问它谁测过",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"同事20分钟搓出王者荣耀，老员工为啥先问它谁测过\",\n  \"expected_title\": \"同事20分钟搓出王者荣耀，老员工为啥先问它谁测过\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/publish\"\n}\n",
+    "daily_override": null,
+    "card_file": "ai-coding-workflow-over-model-capability.md",
+    "snapshot": {
+      "content_sha256": "43ec0e902c1e4428be03518fb2d2ae00d2bda728a023fedefd481836de115935",
+      "published_at": "2026-12-14T21:10:22.986726+08:00",
+      "git_blob": "4d7281edbb25d16315b8914b9b6b4b94fa66b26f"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [
+          "员工",
+          "同事"
+        ],
+        "role_markers": [],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": true
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "屏幕那边已经有人开始讨论下一个 20 分钟能搓出什么。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 1,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 1
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-12-14T21:08:49.764366+08:00|2026-12-14-twenty-minutes-someone-tests-it|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7719146224451912201",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

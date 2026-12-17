@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-11",
+  "mode": "dry-run",
+  "env": {
+    "dotenv_keys": 14,
+    "notes": []
+  },
+  "card": {
+    "file": "ai-tool-benefits-overestimated-by-demo-effect.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": false,
+    "stage": "input",
+    "date": "2026-12-11",
+    "message": "队列不存在：C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-12-11.json",
+    "how_to_fix": "09:00 的增长计划任务会在判断完成后写 growth/data/probes-<日期>.json",
+    "rc": 1,
+    "queue_exists": false,
+    "skipped": "队列不存在：C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-12-11.json"
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-12-11T21:14:08.113381+08:00",
+    "slug": "2026-12-11-day12-risk-report",
+    "title": "外包程序员上线第12天，为什么反而先等六家银行表态",
+    "title_on_platform": "外包程序员上线第12天，为什么反而先等六家银行表态",
+    "mode": "dry-run",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "draft",
+        "backend": "browser",
+        "mode": "dry-run",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"draft_saved\",\n  \"title\": \"外包程序员上线第12天，为什么反而先等六家银行表态\",\n  \"expected_title\": \"外包程序员上线第12天，为什么反而先等六家银行表态\",\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/publish\"\n}\n",
+    "daily_override": null,
+    "card_file": "ai-tool-benefits-overestimated-by-demo-effect.md",
+    "snapshot": {
+      "content_sha256": "35c3cc539775ee0fca6d698ac70cfd2ac99b3eef1846f3f40082283741ae4c3f",
+      "published_at": "2026-12-11T21:15:07.038104+08:00",
+      "git_blob": "086405ab99eb3edd185ff1856e7cf0a9b3cae393"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "程序员",
+          "外包"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": true
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "明年那张表什么时候递过来，还没人通知他。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 0,
+        "with_source": 0,
+        "ratio": null,
+        "raw_matches": 0
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-12-11T21:14:08.113381+08:00|2026-12-11-day12-risk-report|dry-run",
+    "verdict": "draft_saved",
+    "rc": 0
+  },
+  "ok": true
+}

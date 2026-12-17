@@ -1,0 +1,142 @@
+{
+  "date": "2026-11-15",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "ai-tool-benefits-overestimated-by-demo-effect.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-11-15",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-11-15.json",
+    "sent": 4,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "5万人请愿让黄仁勋回去，你手里的英伟达显卡会便宜吗？",
+        "verdict": "title_found",
+        "gid": "1881929452307484"
+      },
+      {
+        "ok": true,
+        "title": "面试官问：AI能写80%代码了，公司为什么还要你？你怎么答",
+        "verdict": "title_found",
+        "gid": "1881929529410563"
+      },
+      {
+        "ok": true,
+        "title": "同事把出海视频月账单从86美元打到16：省下的钱去哪了",
+        "verdict": "title_found",
+        "gid": "1881929602506760"
+      },
+      {
+        "ok": true,
+        "title": "前端岗说没了，招聘里却写着「全干」：一个人顶三个用",
+        "verdict": "title_found",
+        "gid": "1881929670390784"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-11-15T21:07:05.431382+08:00",
+    "slug": "2026-11-15-demo-vs-acceptance",
+    "title": "程序员验收AI写的代码，比他自己动手写还慢：谁算过这笔账",
+    "title_on_platform": "程序员验收AI写的代码，比他自己动手写还慢：谁算过这笔账",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"程序员验收AI写的代码，比他自己动手写还慢：谁算过这笔账\",\n  \"expected_title\": \"程序员验收AI写的代码，比他自己动手写还慢：谁算过这笔账\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/publish\"\n}\n",
+    "daily_override": null,
+    "card_file": "ai-tool-benefits-overestimated-by-demo-effect.md",
+    "snapshot": {
+      "content_sha256": "a0e3d7722a7c89d6bfadc36d527991cd471af8af2a35d464ad9eea83c9d90117",
+      "published_at": "2026-11-15T21:08:35.280660+08:00",
+      "git_blob": "0e4b7c8fa6b514e5d610da2b629f00996d8a5273"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [
+          "自己"
+        ],
+        "role_markers": [
+          "程序员"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": false
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "验收那一步，通常是这样的——他翻到最后一页，手指停在屏幕上。那个被改掉的默认值，他看了很久。屏幕上光标在闪，旁边同事的座位已经空了。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 1,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 1
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-11-15T21:07:05.431382+08:00|2026-11-15-demo-vs-acceptance|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7708384352748487211",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

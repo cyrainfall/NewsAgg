@@ -1,0 +1,146 @@
+{
+  "date": "2026-11-28",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "open-source-llm-bottleneck-is-ops-not-capability.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-11-28",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-11-28.json",
+    "sent": 5,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "程序员写了12个Skill，三个月后8个吃空饷：谁该负责？",
+        "verdict": "title_found",
+        "gid": "1883107142980618"
+      },
+      {
+        "ok": true,
+        "title": "顶尖AI人才的顶薪到了2000万：你所在的岗在哪一档？",
+        "verdict": "title_found",
+        "gid": "1883107219459273"
+      },
+      {
+        "ok": true,
+        "title": "程序员看到DeepSeek显示消耗额度：一次对话值多少钱？",
+        "verdict": "title_found",
+        "gid": "1883107306674185"
+      },
+      {
+        "ok": true,
+        "title": "老板掏钱让员工用AI，最后开除了人：省的是谁的钱",
+        "verdict": "title_found",
+        "gid": "1883107394347020"
+      },
+      {
+        "ok": true,
+        "title": "打工人用AI办公没提效：省下的时间去哪了？",
+        "verdict": "title_found",
+        "gid": "1883107477503049"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-11-28T21:07:56.960976+08:00",
+    "slug": "2026-11-28-skill-rot",
+    "title": "程序员写了12个AI小工具：三个月后8个没人用",
+    "title_on_platform": "程序员写了12个AI小工具：三个月后8个没人用",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"程序员写了12个AI小工具：三个月后8个没人用\",\n  \"expected_title\": \"程序员写了12个AI小工具：三个月后8个没人用\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/publish\"\n}\n",
+    "daily_override": null,
+    "card_file": "open-source-llm-bottleneck-is-ops-not-capability.md",
+    "snapshot": {
+      "content_sha256": "a14018639073d4d4ffa72d569795be80dd24b41a81446d19f7c9fcbf83cb88bf",
+      "published_at": "2026-11-28T21:09:25.330479+08:00",
+      "git_blob": "8ebea69e09123ca16206245eef63ff47e6a7fc05"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "程序员"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": true
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "最后一行写的是：这 8 条里，有 6 条是我一个人写的，也是我一个人用的。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 2,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 2
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-11-28T21:07:56.960976+08:00|2026-11-28-skill-rot|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7713208674314945051",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

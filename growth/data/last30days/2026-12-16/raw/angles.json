@@ -1,0 +1,7 @@
+{
+  "bundle_id": "2d45d5b8f37d31a0",
+  "angles": [
+    {"id": "n1", "podcast": "GLM-5.4's loop transformer topped Hacker News with 1,191 points - does a new architecture change what a coding agent costs, or just the benchmark table?", "x_article": "GLM-5.4 shipped a loop transformer and HN gave it 1,191 points; the 387-comment thread is about whether that architecture changes the bill for coding agents."},
+    {"id": "n4", "podcast": "Anthropic and OpenAI employees fear unreleased models are too unsafe to ship - who signs off when the people who built it won't?", "x_article": "The same week OpenAI showed chip-design models, its own and Anthropic's staff said unreleased models are too unsafe to release; the approval line is now the story."}
+  ]
+}

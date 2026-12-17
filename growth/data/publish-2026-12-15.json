@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-15",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 14,
+    "notes": []
+  },
+  "card": {
+    "file": null,
+    "source": null,
+    "warnings": [
+      "card-<date>.txt 指向的卡不存在：knowledge/cards/﻿ai-replacing-developers-misreads-the-work.md"
+    ]
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-12-15",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-12-15.json",
+    "sent": 6,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "段永平说99%代码归AI，前端同事为啥先删简历？",
+        "verdict": "title_found",
+        "gid": "1884647233483915"
+      },
+      {
+        "ok": true,
+        "title": "实习生两天交完五天的活，带教的老员工为啥先记规则？",
+        "verdict": "title_found",
+        "gid": "1884647324383243"
+      },
+      {
+        "ok": true,
+        "title": "同事说新模型Astra能搓页面，前端为啥先问谁来签字？",
+        "verdict": "title_found",
+        "gid": "1884647420428442"
+      },
+      {
+        "ok": true,
+        "title": "黄仁勋年薪砍到1美元，程序员为啥先看那行奖金？",
+        "verdict": "title_found",
+        "gid": "1884647516454921"
+      },
+      {
+        "ok": true,
+        "title": "老程序员把13个AI客户端塞进9.9MB，为啥先问谁签字？",
+        "verdict": "title_found",
+        "gid": "1884647609339915"
+      },
+      {
+        "ok": true,
+        "title": "老板说20分钟搓出王者荣耀，老员工为啥先问谁来测？",
+        "verdict": "title_found",
+        "gid": "1884647698301195"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-12-15T21:09:08.529972+08:00",
+    "slug": "2026-12-15-intern-two-days-who-signs-the-acceptance",
+    "title": "ʵϰ�����콻��5��Ļ�ϰ�Ϊɶ��Ҫһ�����յ���",
+    "title_on_platform": "ʵϰ�����콻��5��Ļ�ϰ�Ϊɶ��Ҫһ�����յ���",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"ʵϰ�����콻��5��Ļ�ϰ�Ϊɶ��Ҫһ�����յ���\",\n  \"expected_title\": \"ʵϰ�����콻��5��Ļ�ϰ�Ϊɶ��Ҫһ�����յ���\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/articles\"\n}\n",
+    "daily_override": null,
+    "card_file": null,
+    "snapshot": {
+      "content_sha256": "404f66f0afc64f2dca942429be4d4104e00b53afe6d9f8debf56926b26656391",
+      "published_at": "2026-12-15T21:10:39.765446+08:00",
+      "git_blob": "8def6ece8669b8e06367424f2fbb94a1cae1fb79"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [
+          "�ϰ�"
+        ],
+        "role_markers": [],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": true
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "��һ���Ǹ��ֿ���ĵ����û��һҳд�ţ�����һ�η��У������ǡ�����"
+      },
+      "contrast_has_source": {
+        "reversed_total": 0,
+        "with_source": 0,
+        "ratio": null,
+        "raw_matches": 0
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-12-15T21:09:08.529972+08:00|2026-12-15-intern-two-days-who-signs-the-acceptance|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7719517278999429658",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

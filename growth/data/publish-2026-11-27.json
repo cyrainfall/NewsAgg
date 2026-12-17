@@ -1,0 +1,146 @@
+{
+  "date": "2026-11-27",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "ai-capital-pricing-shifts-to-unit-economics.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-11-27",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-11-27.json",
+    "sent": 5,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "英伟达一夜蒸发9800亿：你手里的票和卡哪个先跌？",
+        "verdict": "title_found",
+        "gid": "1883016579158028"
+      },
+      {
+        "ok": true,
+        "title": "程序员在转售市场淘B300：为什么二手价先跌？",
+        "verdict": "title_found",
+        "gid": "1883016651655360"
+      },
+      {
+        "ok": true,
+        "title": "程序员看财报：营收35亿、亏1.1亿，AI的账谁在扛",
+        "verdict": "title_found",
+        "gid": "1883016733284364"
+      },
+      {
+        "ok": true,
+        "title": "程序员听到「一年内全用AI重写」：先问是哪一年",
+        "verdict": "title_found",
+        "gid": "1883016821015628"
+      },
+      {
+        "ok": true,
+        "title": "程序员写年终总结：一边说AI好用，一边在投简历",
+        "verdict": "title_found",
+        "gid": "1883016903022592"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-11-27T21:08:20.140895+08:00",
+    "slug": "2026-11-27-secondhand-price-speaks-first",
+    "title": "程序员在转售市场捡B300：比股价更早说话的是二手价",
+    "title_on_platform": "程序员在转售市场捡B300：比股价更早说话的是二手价",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"程序员在转售市场捡B300：比股价更早说话的是二手价\",\n  \"expected_title\": \"程序员在转售市场捡B300：比股价更早说话的是二手价\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/articles\"\n}\n",
+    "daily_override": null,
+    "card_file": "ai-capital-pricing-shifts-to-unit-economics.md",
+    "snapshot": {
+      "content_sha256": "650eb182f667580e5eec9df82aff62c363f47611a623261e5a496a2ca8f58dbb",
+      "published_at": "2026-11-27T21:09:48.915823+08:00",
+      "git_blob": "82c7cd14069d0ea20b4fa1d8eece9985697d696a"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "程序员"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": true
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "下面第一条回复问的不是价格，是「为什么要出」。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 2,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 2
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-11-27T21:08:20.140895+08:00|2026-11-27-secondhand-price-speaks-first|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7712837515460116992",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

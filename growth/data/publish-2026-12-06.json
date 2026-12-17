@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-06",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "ai-capital-pricing-shifts-to-unit-economics.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-12-06",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-12-06.json",
+    "sent": 6,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "外包程序员让AI赶工，为什么反而先问几千条数据",
+        "verdict": "title_found",
+        "gid": "1883831904038985"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员接了AI写的计算，为什么反而先跑一遍万条",
+        "verdict": "title_found",
+        "gid": "1883831996897292"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员把卡顿从4500压到100，为什么反而先算这笔",
+        "verdict": "title_found",
+        "gid": "1883832083438667"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员看253页笔录，为什么反而先数那138次",
+        "verdict": "title_found",
+        "gid": "1883832177100041"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员用AI一秒交付，为什么反而先被退回重做",
+        "verdict": "title_found",
+        "gid": "1883832262396105"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员以为交付完了，为什么反而先听到用户骂",
+        "verdict": "title_found",
+        "gid": "1883832358515722"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-12-06T21:09:39.073476+08:00",
+    "slug": "2026-12-06-ai-cheap-to-write-dear-to-run",
+    "title": "外包程序员用AI做看板，为什么反而先看那5秒",
+    "title_on_platform": "外包程序员用AI做看板，为什么反而先看那5秒",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"外包程序员用AI做看板，为什么反而先看那5秒\",\n  \"expected_title\": \"外包程序员用AI做看板，为什么反而先看那5秒\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/articles\"\n}\n",
+    "daily_override": null,
+    "card_file": "ai-capital-pricing-shifts-to-unit-economics.md",
+    "snapshot": {
+      "content_sha256": "a41d69831d3f122dd36c4b415f6275df24ec01230729518d329f22c7e294dbd1",
+      "published_at": "2026-12-06T21:11:08.697123+08:00",
+      "git_blob": "d2f3328f514558c55f76bde32ec24ee3c9fafadb"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "程序员",
+          "外包"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": true
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "他把录制回放拖到最左边，看那条黄色区块从哪里开始。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 2,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 2
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-12-06T21:09:39.073476+08:00|2026-12-06-ai-cheap-to-write-dear-to-run|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7716177725064512010",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

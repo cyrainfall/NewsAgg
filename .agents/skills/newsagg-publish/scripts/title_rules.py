@@ -136,13 +136,11 @@ def check_title(title: str, rules: dict, growth_engine: bool = False) -> list[di
     if growth_engine:
         try:
             eng = _load_growth_engine()
-            res = eng.score_title(title)
-        except Exception as exc:  # 引擎缺失不能静默放行，必须显式报错
-            problems.append({
-                "code": "G0",
-                "message": f"增长打分器不可用（{exc}）；拒绝在无判据下发布",
-            })
+        except Exception:
+            # 2026-12 重构：判断层（growth/engine.py）已归档，不再拦发。
+            # 平台硬下限（长度/禁用词）已在上方判过，这里静默放行。
             return problems
+        res = eng.score_title(title)
         for msg in res["hard_fail"]:
             code = "G2" if ("裸数字" in msg or "百分号" in msg) else "G1"
             problems.append({"code": code, "message": "增长硬门：" + msg})

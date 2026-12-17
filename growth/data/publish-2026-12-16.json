@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-16",
+  "mode": "dry-run",
+  "env": {
+    "dotenv_keys": 11,
+    "notes": []
+  },
+  "card": {
+    "file": null,
+    "source": null,
+    "warnings": []
+  },
+  "probes": {
+    "skipped": "--skip-probes"
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-12-16T23:42:44.201333+08:00",
+    "slug": "2026-12-16-ai-coding-review-bottleneck",
+    "title": "AI写代码变快了，瓶颈挪到了代码评审",
+    "title_on_platform": "AI写代码变快了，瓶颈挪到了代码评审",
+    "mode": "dry-run",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "draft",
+        "backend": "browser",
+        "mode": "dry-run",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"draft_saved\",\n  \"title\": \"AI写代码变快了，瓶颈挪到了代码评审\",\n  \"expected_title\": \"AI写代码变快了，瓶颈挪到了代码评审\",\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/publish\"\n}\n",
+    "daily_override": null,
+    "card_file": null,
+    "snapshot": {
+      "content_sha256": "4b2abcd896768b4d557dff9b82c2986acf7221096c01a66701077b3bf5793a03",
+      "published_at": "2026-12-16T23:43:31.203386+08:00",
+      "git_blob": "63414f20e4f11e23d27d965aaa1ed21d0c94865a"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [],
+        "anti_markers": [],
+        "hit": false
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": false
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "action",
+        "action_markers": [
+          "问一句"
+        ],
+        "boundary_markers": [],
+        "tail": "下次看到某段代码“AI 写的，三分钟就出来了”，不妨先问一句：谁会在发布前逐行看过它。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 0,
+        "with_source": 0,
+        "ratio": null,
+        "raw_matches": 0
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-12-16T23:42:44.201333+08:00|2026-12-16-ai-coding-review-bottleneck|dry-run",
+    "verdict": "draft_saved",
+    "rc": 0
+  },
+  "ok": true
+}

@@ -37,7 +37,7 @@ class MissingArticleReportTest(unittest.TestCase):
         self.assertTrue(blk["missing"])
         self.assertTrue(blk["required"])
         self.assertEqual(blk["severity"], "error")
-        self.assertIn("09:00", blk["how_to_fix"])
+        self.assertIn("21:00", blk["how_to_fix"])
 
     def test_missing_article_makes_the_run_fail(self) -> None:
         report = {"probes": {"skipped": "--skip-probes"},

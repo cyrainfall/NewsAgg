@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-12",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 5,
+    "notes": []
+  },
+  "card": {
+    "file": "personal-ai-monetization-is-paid-demand-not-technology.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": false,
+    "stage": "input",
+    "date": "2026-12-12",
+    "message": "队列不存在：C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-12-12.json",
+    "how_to_fix": "09:00 的增长计划任务会在判断完成后写 growth/data/probes-<日期>.json",
+    "rc": 1,
+    "queue_exists": false,
+    "skipped": "队列不存在：C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-12-12.json"
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-12-12T21:00:18.011933+08:00",
+    "slug": "2026-12-12-three-gates-not-one",
+    "title": "�������Ա�뿿AI���֣�Ϊʲô�������㸶����Ը����",
+    "title_on_platform": "�������Ա�뿿AI���֣�Ϊʲô�������㸶����Ը����",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"�������Ա�뿿AI���֣�Ϊʲô�������㸶����Ը����\",\n  \"expected_title\": \"�������Ա�뿿AI���֣�Ϊʲô�������㸶����Ը����\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/articles\"\n}\n",
+    "daily_override": null,
+    "card_file": "personal-ai-monetization-is-paid-demand-not-technology.md",
+    "snapshot": {
+      "content_sha256": "97b10ff70ffd24b8719939c23e38800d83e472138a427dd2301a1d8cd6c34e5f",
+      "published_at": "2026-12-12T21:01:44.650058+08:00",
+      "git_blob": "08ded878a0d16959d0a7f4ceebad3d29a4ed55e1"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "����Ա",
+          "���"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": false
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "�����Ĳ��ǳɱ������������¶Է�����ϳ����١�"
+      },
+      "contrast_has_source": {
+        "reversed_total": 1,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 1
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": true,
+        "markers": [
+          "���ſ�"
+        ]
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-12-12T21:00:18.011933+08:00|2026-12-12-three-gates-not-one|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7718401751816192563",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

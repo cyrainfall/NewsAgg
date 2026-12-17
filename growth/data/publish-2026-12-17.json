@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-17",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 5,
+    "notes": []
+  },
+  "card": {
+    "file": null,
+    "source": null,
+    "warnings": []
+  },
+  "probes": {
+    "skipped": "--skip-probes"
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-12-17T21:04:27.686256+08:00",
+    "slug": "2026-12-17-ai-agent-config-security-debt",
+    "title": "AI 代理的安全债，写在配置文件里",
+    "title_on_platform": "AI 代理的安全债，写在配置文件里",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"AI 代理的安全债，写在配置文件里\",\n  \"expected_title\": \"AI 代理的安全债，写在配置文件里\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/publish\"\n}\n",
+    "daily_override": null,
+    "card_file": null,
+    "snapshot": {
+      "content_sha256": "319cf01ffe5bb6cac2b8f5f99463bcc25b48629d0287b9d39779c3009c54b9c1",
+      "published_at": "2026-12-17T21:05:33.373900+08:00",
+      "git_blob": "2c86ef654bfd2374b6bb75e84080c31e519a0ea1"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [],
+        "anti_markers": [],
+        "hit": false
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": false
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "boundary",
+        "action_markers": [],
+        "boundary_markers": [
+          "边界"
+        ],
+        "tail": "所以我不担心代理写错一行代码，我担心它把权限边界一起写进了仓库，而这层边界从来不在代码评审的清单上。下次评审，请把 .claude/、.codex/、AGENT"
+      },
+      "contrast_has_source": {
+        "reversed_total": 0,
+        "with_source": 0,
+        "ratio": null,
+        "raw_matches": 0
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-12-17T21:04:27.686256+08:00|2026-12-17-ai-agent-config-security-debt|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7720258334120526362",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

@@ -1,0 +1,140 @@
+{
+  "date": "2026-11-23",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "ai-tool-benefits-overestimated-by-demo-effect.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-11-23",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-11-23.json",
+    "sent": 4,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "程序员用AI做小程序24天：最难那步是写代码吗？",
+        "verdict": "title_found",
+        "gid": "1882654155361280"
+      },
+      {
+        "ok": true,
+        "title": "程序员自研编码工具半年：10个「看着正常」的坑全在上线后",
+        "verdict": "title_found",
+        "gid": "1882654237865036"
+      },
+      {
+        "ok": true,
+        "title": "程序员三分钟写完代码，三天在验收：这笔时间谁在付",
+        "verdict": "title_found",
+        "gid": "1882654326553868"
+      },
+      {
+        "ok": true,
+        "title": "打工人问华为星芒凭什么卖5499：总经理说创新优先，你信吗",
+        "verdict": "title_found",
+        "gid": "1882654412536832"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-11-23T21:06:40.762500+08:00",
+    "slug": "2026-11-23-demo-to-launch-gap",
+    "title": "程序员用AI 24天做小程序：最难那段在能跑之后",
+    "title_on_platform": "程序员用AI 24天做小程序：最难那段在能跑之后",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"程序员用AI 24天做小程序：最难那段在能跑之后\",\n  \"expected_title\": \"程序员用AI 24天做小程序：最难那段在能跑之后\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/articles\"\n}\n",
+    "daily_override": null,
+    "card_file": "ai-tool-benefits-overestimated-by-demo-effect.md",
+    "snapshot": {
+      "content_sha256": "823c8aa0d2d3564b05df9c6ea1c88f1d75ff3445dce3277b8c3ac50b45bc1ff9",
+      "published_at": "2026-11-23T21:08:05.838657+08:00",
+      "git_blob": "3677782e03dd65a2002c9365dbbe41a481e2bbff"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "程序员"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": true
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "夜里看到那个 24 天项目的更新。他把那几行字段翻出来，盯着屏幕看了很久。作者贴了一张截图，是数据库里被删掉的那几个字段，旁边写了一句："
+      },
+      "contrast_has_source": {
+        "reversed_total": 1,
+        "with_source": 1,
+        "ratio": 1.0,
+        "raw_matches": 1
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-11-23T21:06:40.762500+08:00|2026-11-23-demo-to-launch-gap|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7711352758963601935",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

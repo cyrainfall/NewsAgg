@@ -1,0 +1,146 @@
+{
+  "date": "2026-11-16",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "personal-ai-monetization-is-paid-demand-not-technology.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-11-16",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-11-16.json",
+    "sent": 5,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "英伟达员工97%投票留他，他却在挑接班人：谁说了算？",
+        "verdict": "title_found",
+        "gid": "1882020050952259"
+      },
+      {
+        "ok": true,
+        "title": "老板喊了两年AI，突然踩刹车：先停的是项目还是人？",
+        "verdict": "title_found",
+        "gid": "1882020127365251"
+      },
+      {
+        "ok": true,
+        "title": "程序员用Claude破解跑步机：省下订阅费，赔上的是条款",
+        "verdict": "title_found",
+        "gid": "1882020211551363"
+      },
+      {
+        "ok": true,
+        "title": "打工人列了30种在家赚钱的方式：AI只排在第几条？",
+        "verdict": "title_found",
+        "gid": "1882020289491971"
+      },
+      {
+        "ok": true,
+        "title": "程序员把播放器换成仓颉：编译11分钟变21秒，磁盘省一半",
+        "verdict": "title_found",
+        "gid": "1882020376793092"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-11-16T21:08:58.478093+08:00",
+    "slug": "2026-11-16-ai-monetization-paid-demand",
+    "title": "小团队用AI做游戏卖钱：赚到的是玩法，AI只省了工期",
+    "title_on_platform": "小团队用AI做游戏卖钱：赚到的是玩法，AI只省了工期",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"小团队用AI做游戏卖钱：赚到的是玩法，AI只省了工期\",\n  \"expected_title\": \"小团队用AI做游戏卖钱：赚到的是玩法，AI只省了工期\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/publish\"\n}\n",
+    "daily_override": null,
+    "card_file": "personal-ai-monetization-is-paid-demand-not-technology.md",
+    "snapshot": {
+      "content_sha256": "34bae51f0e4e655099a1ea917e7cf545c3fde3d4b322bd6fbbbc33b362f6a466",
+      "published_at": "2026-11-16T21:10:30.377124+08:00",
+      "git_blob": "82968fd461f4d8c27668aae5442b37fb34ff7258"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [
+          "团队"
+        ],
+        "role_markers": [],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": false
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "他回了一句：模型随便，你先把游戏做出来。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 3,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 3
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-11-16T21:08:58.478093+08:00|2026-11-16-ai-monetization-paid-demand|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7708755921899356708",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

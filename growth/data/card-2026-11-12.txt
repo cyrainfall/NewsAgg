@@ -1,1 +1,0 @@
-open-source-llm-bottleneck-is-ops-not-capability.md

@@ -1,0 +1,140 @@
+{
+  "date": "2026-11-14",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "llm-price-war-signals-commoditization.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-11-14",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-11-14.json",
+    "sent": 4,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "英伟达连跌14%，你手里的显卡会降吗？先看谷歌发TPU",
+        "verdict": "title_found",
+        "gid": "1881838857671684"
+      },
+      {
+        "ok": true,
+        "title": "技术面试已死？程序员现在被问的不是算法，是你会不会审AI代码",
+        "verdict": "title_found",
+        "gid": "1881838932358148"
+      },
+      {
+        "ok": true,
+        "title": "97%员工投票想他留：换帅那天，股价先跌了14%才有人说话",
+        "verdict": "title_found",
+        "gid": "1881839022298120"
+      },
+      {
+        "ok": true,
+        "title": "老板还在夸AI提效，程序员在给同一段代码改第三遍",
+        "verdict": "title_found",
+        "gid": "1881839108656135"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-11-14T21:07:47.086845+08:00",
+    "slug": "2026-11-14-nvidia-generic-premium",
+    "title": "英伟达员工97%投票留他：可市场砍的是「通用」两个字的溢价",
+    "title_on_platform": "英伟达员工97%投票留他：可市场砍的是「通用」两个字的溢价",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"英伟达员工97%投票留他：可市场砍的是「通用」两个字的溢价\",\n  \"expected_title\": \"英伟达员工97%投票留他：可市场砍的是「通用」两个字的溢价\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/publish\"\n}\n",
+    "daily_override": null,
+    "card_file": "llm-price-war-signals-commoditization.md",
+    "snapshot": {
+      "content_sha256": "cc9c31a79076cd8322f8220d6a868f08dbbdf67dd4aa6a39c3b831dccc0e75f5",
+      "published_at": "2026-11-14T21:09:20.651884+08:00",
+      "git_blob": "f9372936ffdf268640542fd918c3b8e33dd992fc"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [
+          "员工"
+        ],
+        "role_markers": [],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": true
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "那个页面在几天后就会关掉。它记录的不是一次投票，是一家公司最后一次能用便宜的方式回答「我们靠什么贵」这个问题。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 2,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 2
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-11-14T21:07:47.086845+08:00|2026-11-14-nvidia-generic-premium|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7708013432187945513",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

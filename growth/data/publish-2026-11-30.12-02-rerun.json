@@ -1,0 +1,159 @@
+{
+  "date": "2026-11-30",
+  "mode": "dry-run",
+  "env": {
+    "dotenv_keys": 14,
+    "notes": []
+  },
+  "card": {
+    "file": "llm-price-war-signals-commoditization.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-11-30",
+    "mode": "dry-run",
+    "published": [],
+    "skipped": [
+      {
+        "index": 1,
+        "title": "打工人砍掉一半AI调用，为什么账单反而涨了",
+        "reason": "去重",
+        "problems": [
+          "同标题今天/历史上已发过"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "打工人把路由全设成最便宜，为什么反而省了钱？",
+        "reason": "去重",
+        "problems": [
+          "同标题今天/历史上已发过"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "工程师先花6美元编译提示词，为什么反而先省钱？",
+        "reason": "去重",
+        "problems": [
+          "同标题今天/历史上已发过"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "程序员盘点知乎15亿投向哪，为什么换了个位置",
+        "reason": "去重",
+        "problems": [
+          "同标题今天/历史上已发过"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "老板当年没做大模型，为什么反而先省了钱",
+        "reason": "去重",
+        "problems": [
+          "同标题今天/历史上已发过"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "程序员放弃追最强模型，为什么反而先省了钱",
+        "reason": "去重",
+        "problems": [
+          "同标题今天/历史上已发过"
+        ]
+      }
+    ],
+    "message": "没有可发的探针（全部被门或去重拦下）",
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-12-02T01:10:50.314080+08:00",
+    "slug": "2026-11-30-cheaper-model-bigger-bill",
+    "title": "程序员把模型换成最便宜的那档，为什么账单反而涨了",
+    "title_on_platform": "程序员把模型换成最便宜的那档，为什么账单反而涨了",
+    "mode": "dry-run",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "draft",
+        "backend": "browser",
+        "mode": "dry-run",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"draft_saved\",\n  \"title\": \"程序员把模型换成最便宜的那档，为什么账单反而涨了\",\n  \"expected_title\": \"程序员把模型换成最便宜的那档，为什么账单反而涨了\",\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/publish\"\n}\n",
+    "daily_override": null,
+    "card_file": "llm-price-war-signals-commoditization.md",
+    "snapshot": {
+      "content_sha256": "dbcabe3d273a4e4cb1182d5395a77b202e1468685dbb40711f7f9d1da891dbc9",
+      "published_at": "2026-12-02T01:11:43.642026+08:00",
+      "git_blob": "dc8b214d2f2ca299bdabfcf8b6d410fa2c1ef662"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "程序员"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [
+          "换"
+        ],
+        "hit": true
+      },
+      "concrete_number": {
+        "hit": false
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "明年的账单上，最贵的那一行还是那个乘号两头的数，它不在厂商的降价页上。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 0,
+        "with_source": 0,
+        "ratio": null,
+        "raw_matches": 0
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": true,
+        "markers": [
+          "这张卡"
+        ]
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-12-02T01:10:50.314080+08:00|2026-11-30-cheaper-model-bigger-bill|dry-run",
+    "verdict": "draft_saved",
+    "rc": 0
+  },
+  "ok": true
+}

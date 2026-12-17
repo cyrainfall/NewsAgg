@@ -1,0 +1,146 @@
+{
+  "date": "2026-11-18",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "ai-replacing-developers-misreads-the-work.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-11-18",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-11-18.json",
+    "sent": 5,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "英伟达财报超预期，空头40天赚240亿：你的票在替谁买单？",
+        "verdict": "title_found",
+        "gid": "1882201164436487"
+      },
+      {
+        "ok": true,
+        "title": "面试官说AI能写代码了，可招进来的程序员整天在开会：为什么？",
+        "verdict": "title_found",
+        "gid": "1882201252165639"
+      },
+      {
+        "ok": true,
+        "title": "DeepSeek卖全家桶，程序员更离不开工具：省下的钱去哪了",
+        "verdict": "title_found",
+        "gid": "1882201331951624"
+      },
+      {
+        "ok": true,
+        "title": "客户端开发者选原生还是借力AI：先算的是哪笔账？",
+        "verdict": "title_found",
+        "gid": "1882201417540803"
+      },
+      {
+        "ok": true,
+        "title": "前Anthropic员工拿80亿押注RSI：程序员还稳吗？",
+        "verdict": "title_found",
+        "gid": "1882201500801175"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-11-18T21:07:53.602781+08:00",
+    "slug": "2026-11-18-dev-work-is-not-typing",
+    "title": "AI把写代码包了，程序员的时间全花在说清楚要写什么",
+    "title_on_platform": "AI把写代码包了，程序员的时间全花在说清楚要写什么",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"AI把写代码包了，程序员的时间全花在说清楚要写什么\",\n  \"expected_title\": \"AI把写代码包了，程序员的时间全花在说清楚要写什么\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/publish\"\n}\n",
+    "daily_override": null,
+    "card_file": "ai-replacing-developers-misreads-the-work.md",
+    "snapshot": {
+      "content_sha256": "d9a8e955182390aa3fb9aa1ea80aafda9d9ad8ca1a976b71db83dd24c8e6f840",
+      "published_at": "2026-11-18T21:09:24.912254+08:00",
+      "git_blob": "4b2174187e3668cea0f27e2058b04346144c25fd"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "程序员"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": false
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "夜里看到一条招聘帖，要求里写着「能独立把需求翻译成方案」。这句话以前是加分项，现在是第一行。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 1,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 1
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-11-18T21:07:53.602781+08:00|2026-11-18-dev-work-is-not-typing|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7709497801490629174",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

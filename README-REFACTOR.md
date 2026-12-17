@@ -1,0 +1,24 @@
+# NewsAgg（2026-12 重构）
+
+运行骨架只有一条定时任务（21:00）：**研究 → 写作 → 发布 → 读回表现 → 简报**。
+
+- 研究：vendored 的 `.agents/skills/last30days/`（v4.10.0，commit 736e2ea，不改上游）
+- 桥接：`growth/adapter.py`（last30days raw JSON → `.newsagg/candidates/<date>.json`，形状沿用旧 candidates）
+- 事件簇：`growth/hot.py`（聚类，只数跨源 ≥2 源的簇）
+- 写作规范：`growth/WRITING.md`（判断卡必填 + 正文写法 + 检查清单，依据 `.scratch/writing-quality/research.md`）
+- 简报：`.agents/skills/newsagg-brief/scripts/brief.py`（新五段：今日信号/本篇/发布结果/表现读回/需你介入）
+- 发布与表现读回：`newsagg-publish` / `newsagg-performance` 原样保留
+
+## 已归档（archive/，只读，不参与运行）
+
+观点卡（`archive/knowledge/cards`）、旧 `growth/` 判断层（engine / claim / craft / cooldown / hot_probe / from_candidates）、
+旧计划与队列（`archive/growth-data`）、旧候选（`archive/candidates`）、旧成稿（`archive/outputs`）、
+`GROWTH.md` / `CRAFT.md`（`archive/docs`）、采集/分拣技能（`archive/skills/newsagg-collect`、`newsagg-triage`）。
+
+## 验收（6abc，两周后）
+
+1. 每日跨源事件（≥2 源）中位数 ≥ 3
+2. 模板标题（`为什么反而` / `外包程序员` 等）占比 ≤ 20%
+3. 回路可用性：24h 内能读回当日每篇的展现/阅读并写进简报
+
+命令：`python -m growth verify --days 14`

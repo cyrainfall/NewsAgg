@@ -1,0 +1,148 @@
+{
+  "date": "2026-11-21",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "ai-productivity-claims-lack-reproducible-benchmarks.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-11-21",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-11-21.json",
+    "sent": 5,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "纳指跌5%、英伟达跌14%：你手里的票还能拿几天？",
+        "verdict": "title_found",
+        "gid": "1882472943652864"
+      },
+      {
+        "ok": true,
+        "title": "优秀员工为什么在偷偷绕过AI？他们算的是哪笔账",
+        "verdict": "title_found",
+        "gid": "1882473018387456"
+      },
+      {
+        "ok": true,
+        "title": "OpenAI员工用Agent花的是研究员两倍薪酬：谁买单？",
+        "verdict": "title_found",
+        "gid": "1882473111757824"
+      },
+      {
+        "ok": true,
+        "title": "团队为快30倍换成Rust，结果差点天天加班：谁算错了？",
+        "verdict": "title_found",
+        "gid": "1882473201572940"
+      },
+      {
+        "ok": true,
+        "title": "一笔8.40元的订单入账14.80：程序员在替谁补差价？",
+        "verdict": "title_found",
+        "gid": "1882473287041036"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-11-21T21:07:47.460397+08:00",
+    "slug": "2026-11-21-good-employees-bypass-ai",
+    "title": "公司说AI提效，优秀员工却绕开它：省下的时间谁拿走了",
+    "title_on_platform": "公司说AI提效，优秀员工却绕开它：省下的时间谁拿走了",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"公司说AI提效，优秀员工却绕开它：省下的时间谁拿走了\",\n  \"expected_title\": \"公司说AI提效，优秀员工却绕开它：省下的时间谁拿走了\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/publish\"\n}\n",
+    "daily_override": null,
+    "card_file": "ai-productivity-claims-lack-reproducible-benchmarks.md",
+    "snapshot": {
+      "content_sha256": "48ce03c24e201e3cd57c1e02a4ebc1e2a1b3d7f1a3677c218331bbd88cebc74a",
+      "published_at": "2026-11-21T21:09:23.078327+08:00",
+      "git_blob": "3332fbe7aa876b1f6262ff84ac6ba2f422461546"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [
+          "员工"
+        ],
+        "role_markers": [],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": false
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "傍晚刷到那个帖子的更新。有人说自己已经三个月没在关键路径上用 AI，理由是「我改它比写它还累」。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 3,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 3
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": true,
+        "markers": [
+          "上一篇"
+        ]
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-11-21T21:07:47.460397+08:00|2026-11-21-good-employees-bypass-ai|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7710611046204965411",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

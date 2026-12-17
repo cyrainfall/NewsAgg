@@ -1,0 +1,148 @@
+{
+  "date": "2026-11-17",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "ai-coding-workflow-over-model-capability.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-11-17",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-11-17.json",
+    "sent": 5,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "英伟达换帅第二天，日本RTX50降价：你等的那张卡会跟吗？",
+        "verdict": "title_found",
+        "gid": "1882110641384451"
+      },
+      {
+        "ok": true,
+        "title": "程序员重构四版：Agent翻车的6种死法，没一条怪模型",
+        "verdict": "title_found",
+        "gid": "1882110719858695"
+      },
+      {
+        "ok": true,
+        "title": "程序员打了个招呼，账单多出5671个Token：钱花在哪",
+        "verdict": "title_found",
+        "gid": "1882110804838403"
+      },
+      {
+        "ok": true,
+        "title": "创业者把AI产品做慢：快的那批反而先下线了",
+        "verdict": "title_found",
+        "gid": "1882110892962947"
+      },
+      {
+        "ok": true,
+        "title": "面试官让AI给你打分：它先过三道闸，防的是哪种错？",
+        "verdict": "title_found",
+        "gid": "1882110976563203"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-11-17T21:09:00.663999+08:00",
+    "slug": "2026-11-17-agent-workflow-not-model",
+    "title": "程序员给Agent装了道闸门：翻车的6次里，没一次是模型笨",
+    "title_on_platform": "程序员给Agent装了道闸门：翻车的6次里，没一次是模型笨",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"程序员给Agent装了道闸门：翻车的6次里，没一次是模型笨\",\n  \"expected_title\": \"程序员给Agent装了道闸门：翻车的6次里，没一次是模型笨\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/articles\"\n}\n",
+    "daily_override": null,
+    "card_file": "ai-coding-workflow-over-model-capability.md",
+    "snapshot": {
+      "content_sha256": "e9363983c84d08efa1ab3163a21401d14792d964e3a046515f56276e4a261db4",
+      "published_at": "2026-11-17T21:10:30.418482+08:00",
+      "git_blob": "c02cc2bc6e5c3a4bb0b87f86f8ee73f77ad87679"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "程序员"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": true
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "action",
+        "action_markers": [
+          "把这"
+        ],
+        "boundary_markers": [],
+        "tail": "他写的是：先把这两条流程补完，再谈升级。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 2,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 2
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-11-17T21:09:00.663999+08:00|2026-11-17-agent-workflow-not-model|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7709126846595678739",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

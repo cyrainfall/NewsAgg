@@ -58,3 +58,8 @@ growth/data/.publish-log-*.txt
 
 # 本地临时目录（TEMP 归一化产物）
 buildtmp/
+
+# 2026-12 重构新增的运行产物（每次研究都会变，不入库）
+growth/data/last30days/**/*.db
+.scratch/writing-quality/*.pdf
+.scratch/writing-quality/*.txt

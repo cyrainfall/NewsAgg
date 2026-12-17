@@ -1,28 +1,7 @@
-"""NewsAgg 增长回路（2026-11-06 重构）。
+# -*- coding: utf-8 -*-
+"""NewsAgg（2026-12 重构版）。
 
-唯一 KPI：CTR。唯一消费者：unittest（`tests/test_growth.py`）。
-规则人类可读版见 `growth/RULES.md`，机读阈值见 `engine.CONFIG`。
+运行骨架：last30days 研究 → 写作 → 发布 → 读回表现 → 简报。
+判断层（观点卡 / 内涵门 / CRAFT / 探针 / 冷却 / 打分器）已整体归档到 archive/。
 """
-from .engine import (
-    CONFIG,
-    diagnose,
-    score_title,
-    score_topic,
-    build_plan,
-    review,
-    load_performance,
-    latest_per_article,
-)
-from . import craft  # 叙事观测镜（CRAFT.md）：只观察，不判定
-
-__all__ = [
-    "CONFIG",
-    "diagnose",
-    "score_title",
-    "score_topic",
-    "build_plan",
-    "review",
-    "load_performance",
-    "latest_per_article",
-    "craft",
-]
+__all__ = ["hot", "adapter", "brief"]

@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-03",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "personal-ai-monetization-is-paid-demand-not-technology.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-12-03",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-12-03.json",
+    "sent": 6,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "接外包的程序员看七万人涨薪，为什么反而先问待遇差在哪",
+        "verdict": "title_found",
+        "gid": "1883560115529865"
+      },
+      {
+        "ok": true,
+        "title": "打工人看听证会开12小时，为什么反而先问谁还记得",
+        "verdict": "title_found",
+        "gid": "1883560205297675"
+      },
+      {
+        "ok": true,
+        "title": "开发者看到1.03亿台设备，为什么反而先算开发者够不够",
+        "verdict": "title_found",
+        "gid": "1883560300093450"
+      },
+      {
+        "ok": true,
+        "title": "接外包的工程师做AI产品，为什么反而先看2.4%这个数",
+        "verdict": "title_found",
+        "gid": "1883560397784128"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员在表彰名单里，为什么反而先被单独点名",
+        "verdict": "title_found",
+        "gid": "1883560485226505"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员把AI用得越熟，为什么反而先问谁在付钱",
+        "verdict": "title_found",
+        "gid": "1883560585375881"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-12-03T21:09:54.662218+08:00",
+    "slug": "2026-12-03-paid-demand-before-technology",
+    "title": "外包程序员做完AI产品，为什么反而先问谁付钱",
+    "title_on_platform": "外包程序员做完AI产品，为什么反而先问谁付钱",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"外包程序员做完AI产品，为什么反而先问谁付钱\",\n  \"expected_title\": \"外包程序员做完AI产品，为什么反而先问谁付钱\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/publish\"\n}\n",
+    "daily_override": null,
+    "card_file": "personal-ai-monetization-is-paid-demand-not-technology.md",
+    "snapshot": {
+      "content_sha256": "f1d7bb611034e0523dc5aaf1625ec0e6b921652a47bd10f1e291f3a6ddb2d094",
+      "published_at": "2026-12-03T21:11:27.252513+08:00",
+      "git_blob": "973567269307354af0c078f81cb63df013ab7972"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "程序员",
+          "外包"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": false
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "这两个数我都还没有。我确定的只有一件：一万台设备被人用起来，才有人开始算奖金。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 1,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 1
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-12-03T21:09:54.662218+08:00|2026-12-03-paid-demand-before-technology|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7715064608586842650",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

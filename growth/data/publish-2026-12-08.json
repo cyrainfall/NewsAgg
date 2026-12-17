@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-08",
+  "mode": "publish",
+  "env": {
+    "dotenv_keys": 0,
+    "notes": []
+  },
+  "card": {
+    "file": "ai-productivity-claims-lack-reproducible-benchmarks.md",
+    "source": "card-<date>.txt",
+    "warnings": []
+  },
+  "probes": {
+    "ok": true,
+    "date": "2026-12-08",
+    "mode": "publish",
+    "queue": "C:\\Users\\cyx\\Documents\\repository_git\\NewsAgg\\growth\\data\\probes-2026-12-08.json",
+    "sent": 6,
+    "failed": 0,
+    "published": [
+      {
+        "ok": true,
+        "title": "外包程序员两天交完页面，为什么反而先花一小时逐行看",
+        "verdict": "title_found",
+        "gid": "1884013071887371"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员本地跑得很顺，为什么反而先问线上慢多少",
+        "verdict": "title_found",
+        "gid": "1884013165929472"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员看到5天变2天，为什么反而先算那一小时",
+        "verdict": "title_found",
+        "gid": "1884013255146506"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员看经验溢价少一半，为什么反而先看哪一半",
+        "verdict": "title_found",
+        "gid": "1884013349744649"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员踩过的坑，为什么反而先写成机器规则",
+        "verdict": "title_found",
+        "gid": "1884013435648217"
+      },
+      {
+        "ok": true,
+        "title": "外包程序员看苹果押注AI，为什么反而先问旧接口还能活多久",
+        "verdict": "title_found",
+        "gid": "1884013530926089"
+      }
+    ],
+    "skipped": [],
+    "rc": 0,
+    "queue_exists": true
+  },
+  "article": {
+    "ok": true,
+    "at": "2026-12-08T21:09:15.689259+08:00",
+    "slug": "2026-12-08-two-days-but-who-reviews",
+    "title": "外包程序员看实习生两天交活，为什么反而先算那一小时",
+    "title_on_platform": "外包程序员看实习生两天交活，为什么反而先算那一小时",
+    "mode": "publish",
+    "steps": [
+      {
+        "step": "auth_check",
+        "backend": "browser",
+        "attempt": 1,
+        "ok": true
+      },
+      {
+        "step": "publish",
+        "backend": "browser",
+        "mode": "publish",
+        "code": 0,
+        "kind": "unknown"
+      }
+    ],
+    "stdout_tail": "{\n  \"success\": true,\n  \"action\": \"published\",\n  \"title\": \"外包程序员看实习生两天交活，为什么反而先算那一小时\",\n  \"expected_title\": \"外包程序员看实习生两天交活，为什么反而先算那一小时\",\n  \"title_truncated_by_platform\": false,\n  \"url\": \"https://mp.toutiao.com/profile_v4/graphic/articles\"\n}\n",
+    "daily_override": null,
+    "card_file": "ai-productivity-claims-lack-reproducible-benchmarks.md",
+    "snapshot": {
+      "content_sha256": "7142e000090cbbef40cdf70470604e2178df7822de07137e7d946b2ec5a01081",
+      "published_at": "2026-12-08T21:10:21.447394+08:00",
+      "git_blob": "92d7de1aba000ccbdc44704f6f783d73e76ba4c1"
+    },
+    "title_tags": {
+      "reader_side_landing": {
+        "reader_markers": [],
+        "role_markers": [
+          "程序员",
+          "外包"
+        ],
+        "anti_markers": [],
+        "hit": true
+      },
+      "ends_on_abstract_metric": {
+        "markers": [],
+        "hit": false
+      },
+      "contrast_shape": {
+        "markers": [],
+        "hit": false
+      },
+      "concrete_number": {
+        "hit": false
+      },
+      "no_bare_percentage_ending": {
+        "hit": false
+      }
+    },
+    "body_tags": {
+      "ending_mode": {
+        "mode": "none",
+        "action_markers": [],
+        "boundary_markers": [],
+        "tail": "那本被坑过的记录，明年会换一个人接着记。"
+      },
+      "contrast_has_source": {
+        "reversed_total": 2,
+        "with_source": 0,
+        "ratio": 0.0,
+        "raw_matches": 2
+      },
+      "has_precedent": {
+        "hit": false,
+        "markers": []
+      },
+      "quotes_own_prior": {
+        "hit": false,
+        "markers": []
+      }
+    },
+    "write_backend": "browser",
+    "verify_backend": "browser",
+    "record_id": "2026-12-08T21:09:15.689259+08:00|2026-12-08-two-days-but-who-reviews|publish",
+    "verify_code": 0,
+    "verify_kinds": {
+      "article": 1,
+      "weitoutiao": 0
+    },
+    "gid": "7716919713594376730",
+    "verify_result": "title_found",
+    "verdict": "title_found",
+    "rc": 0
+  },
+  "ok": true
+}

@@ -3,8 +3,8 @@
 运行骨架只有一条定时任务（21:00）：**研究 → 写作 → 发布 → 读回表现 → 简报**。
 
 - 研究：vendored 的 `.agents/skills/last30days/`（v4.10.0，commit 736e2ea，不改上游）
-- 桥接：`growth/adapter.py`（last30days raw JSON → `.newsagg/candidates/<date>.json`，形状沿用旧 candidates）
-- 事件簇：`growth/hot.py`（聚类，只数跨源 ≥2 源的簇）
+- 选题信号池：`growth/pool.py`（`.newsagg/candidates/<date>.json` 的唯一所有者；`growth/adapter.py` 把两种 raw 方言纯转换成规范记录，真实来源集合在 `sources`；状态合并/去重/重跑后缀纳入都在 pool）
+- 事件簇：`growth/hot.py`（纯聚类；按记录的真实 `sources` 集合计数，只输出跨源 ≥2 源的簇）
 - 写作规范：`growth/WRITING.md`（判断卡必填 + 正文写法 + 检查清单，依据 `.scratch/writing-quality/research.md`）
 - 简报：`.agents/skills/newsagg-brief/scripts/brief.py`（新五段：今日信号/本篇/发布结果/表现读回/需你介入）
 - 发布：`.agents/skills/newsagg-publish/scripts/publish_daily.py`（发布日模块，只发当天长文；探针/观点卡已归档；dry-run 另写 `publish-<date>-dry-run.json`）

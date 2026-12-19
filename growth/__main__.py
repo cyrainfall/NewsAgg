@@ -45,14 +45,17 @@ def template_stats(outputs_dir: Path, days: int = 14) -> dict:
 
 def cross_source_stats(days: int = 14, end: datetime | None = None) -> dict:
     """6a 验收：每日跨源簇（≥2 源）数量的中位数。"""
-    from . import hot as h
+    from . import hot, pool
     end = end or datetime.now(CST)
     vals = []
     for i in range(days):
         d = (end - timedelta(days=i)).strftime("%Y-%m-%d")
-        rep = h.report(d)
-        if rep.get("ok"):
-            vals.append(rep.get("n_cross_source", 0))
+        payload = pool.load(d)
+        if payload is None:
+            continue
+        rep = hot.report(payload.get("items") or [], date=d,
+                         pool_summary=pool.summary(d))
+        vals.append(rep.get("n_cross_source", 0))
     vals.sort()
     med = vals[len(vals) // 2] if vals else None
     return {"days_with_pool": len(vals), "counts": vals,
@@ -88,11 +91,27 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
 
     if a.cmd == "adapter":
-        from . import adapter
-        return adapter.main([*a.raw, "--date", a.date] if a.date else a.raw)
+        from . import pool
+        payload = pool.build_candidates([Path(x) for x in a.raw], a.date)
+        _print({
+            "ok": True,
+            "date": payload["date"],
+            "items": len(payload["items"]),
+            "queries": payload["queries"],
+            "source_status": payload["source_status"],
+            "path": str(pool.candidates_path(payload["date"])),
+        })
+        return 0
     if a.cmd == "hot":
-        from . import hot
-        rep = hot.report(a.date, limit=a.limit)
+        from . import hot, pool
+        d = a.date or pool.today()
+        payload = pool.load(d)
+        if payload is None:
+            rep = {"ok": False, "date": d,
+                   "reason": pool.summary(d).get("reason")}
+        else:
+            rep = hot.report(payload.get("items") or [], date=d,
+                             limit=a.limit, pool_summary=pool.summary(d))
         print(hot.render(rep) if a.text else json.dumps(rep, ensure_ascii=False, indent=2))
         return 0
     if a.cmd == "verify":

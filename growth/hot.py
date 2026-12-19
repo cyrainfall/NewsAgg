@@ -1,23 +1,23 @@
 # -*- coding: utf-8 -*-
-"""事件簇（2026-12 重构版）：把 last30days 候选聚成「跨源同题」。
+"""事件簇：把规范选题信号聚成「跨源同题」（只做纯聚类）。
+
+- 输入是 `growth.pool` 归一化后的记录（或兼容旧记录的 `sources`/`source`）；
+- 一个簇「跨源」= distinct 真实 sources ≥ 2；
+- 不做文件 IO、不读研究笔记、不写文章/状态。
 
 旧版按中文标题做 2~4 字滑窗；新输入是中英混排的社区标题，所以：
-- 归一化保留英文单词边界（`AI coding agents` → `ai`、`coding`、`agents`）
-- 中文取 2~4 字滑窗，拉丁取整词（≥3 字母）
-- 判定一个簇「跨源」= distinct sources ≥ 2
-
-只做确定性计数，不做判断、不写文章。
+- 拉丁取整词（≥3 字母）
+- 中文取 2~4 字滑窗
 """
 from __future__ import annotations
 
-import json
 import re
 from collections import Counter
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
+
+from .pool import item_sources
 
 CST = timezone(timedelta(hours=8))
-REPO = Path(__file__).resolve().parents[1]
 
 DEFAULTS = {
     "min_titles": 2,        # 至少 2 条不同标题才成簇
@@ -77,7 +77,7 @@ def cluster(items: list, config: dict | None = None) -> list[dict]:
     for r in rows:
         by_title.setdefault(_norm(r["title"]), []).append(r)
     toks = {t: _tokens(t) for t in by_title}
-    # 按 distinct 标题计 df（而非条目）：「同标题同源」的两条不算跨标题频次
+    # 按 distinct 标题计 df：「同标题同源」的两条不算跨标题频次
     df = Counter()
     for t, ts in toks.items():
         df.update(ts)
@@ -92,9 +92,9 @@ def cluster(items: list, config: dict | None = None) -> list[dict]:
         if len(members_title) < cfg["min_titles"]:
             continue
         members = [r for t in members_title for r in by_title[t]]
-        sources = sorted({r.get("source") for r in members if r.get("source")})
+        sources = sorted({s for r in members for s in item_sources(r)})
         if len(sources) < cfg["min_sources"]:
-            # 同源重复不是「跨源同题」：让更具体的词继续尝试，簇大小不够不认领
+            # 同源重复不是「跨源同题」：让更具体的词继续尝试
             continue
         assigned.update(members_title)
         out.append({
@@ -113,40 +113,24 @@ def cluster(items: list, config: dict | None = None) -> list[dict]:
     return out
 
 
-def _plan_text(date: str | None) -> str:
+def report(items: list, *, date: str | None = None, limit: int = 12,
+           config: dict | None = None, pool_summary: dict | None = None) -> dict:
+    """对给定规范记录聚类；调用方从 pool 读记录/摘要，本函数不碰文件。"""
     d = date or datetime.now(CST).strftime("%Y-%m-%d")
-    p = REPO / "growth" / "data" / f"research-{d}.md"
-    try:
-        return p.read_text(encoding="utf-8")
-    except OSError:
-        return ""
-
-
-def report(date: str | None = None, limit: int = 12, config: dict | None = None) -> dict:
-    cfg = {**DEFAULTS, **(config or {})}
-    d = date or datetime.now(CST).strftime("%Y-%m-%d")
-    path = REPO / ".newsagg" / "candidates" / f"{d}.json"
-    if not path.exists():
-        return {"ok": False, "date": d, "reason": f"候选池不存在：{path}"}
-    raw = json.loads(path.read_text(encoding="utf-8"))
-    items = raw.get("items") or []
-    clusters = cluster(items, cfg)
-    plan_text = _plan_text(d)
-    rows = []
-    for c in clusters:
-        in_plan = bool(plan_text) and any(s in plan_text for s in c["samples"])
-        rows.append({**c, "in_plan": in_plan,
-                     "must_cover": c["n_sources"] >= cfg["min_sources"]})
+    items = items or []
+    clusters = cluster(items, config)
+    if pool_summary is None:
+        pool_summary = {
+            "items": len(items),
+            "sources": sorted({s for item in items for s in item_sources(item)}),
+            "source_status": {},
+        }
     return {
         "ok": True,
         "date": d,
-        "pool": {
-            "items": len(items),
-            "sources": sorted({i.get("source") for i in items if i.get("source")}),
-            "source_status": raw.get("source_status") or {},
-        },
-        "clusters": rows[:limit],
-        "n_cross_source": sum(1 for c in rows if c["must_cover"]),
+        "pool": pool_summary,
+        "clusters": clusters[:limit],
+        "n_cross_source": len(clusters),
     }
 
 
@@ -156,16 +140,6 @@ def render(rep: dict) -> str:
     lines = [f"[hot] {rep['date']} 池 {rep['pool']['items']} 条 / "
              f"{rep['n_cross_source']} 个跨源簇（≥2 源）"]
     for c in rep["clusters"]:
-        flag = "●" if c["must_cover"] else "○"
-        lines.append(f"  {flag} {c['label']}：{c['n_titles']} 条 / {c['n_sources']} 源 "
+        lines.append(f"  ● {c['label']}：{c['n_titles']} 条 / {c['n_sources']} 源 "
                      f"{'、'.join(c['sources'])} / 互动 {c['engagement']}")
     return "\n".join(lines)
-
-
-def summary(date: str | None = None) -> dict:
-    rep = report(date)
-    if not rep.get("ok"):
-        return rep
-    cross = [c for c in rep["clusters"] if c["must_cover"]]
-    return {"ok": True, "date": rep["date"], "n_cross_source": len(cross),
-            "cluster_median_sources": None}

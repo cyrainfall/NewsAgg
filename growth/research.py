@@ -8,7 +8,7 @@
     腿2  python last30days.py --discover --judgments <file> --save-dir <dir>
     腿3  python last30days.py --discover --finalize --angles <file> --save-dir <dir>
 
-    然后把腿2/腿3 的 raw JSON 喂 `python -m growth adapter` 落候选池，
+    然后由 `growth.pool` 枚举 raw、去重并落候选池（`python -m growth.research --leg build`），
     再打印 `python -m growth hot --date <date> --text` 给 agent 看。
 
 agent 只需要做两件事：写 judgments.json（判 junk/worthiness）和 angles.json。
@@ -44,7 +44,8 @@ def python_bin() -> str:
 
 
 def save_dir(date: str) -> Path:
-    return REPO / "growth" / "data" / "last30days" / date / "raw"
+    from . import pool
+    return pool.raw_dir(date)
 
 
 def run_engine(args: list[str], timeout: int = 900) -> tuple[int, str, str]:
@@ -84,17 +85,16 @@ def leg_finalize(date: str, angles: str) -> dict:
 
 
 def build_candidates(date: str) -> dict:
-    sd = save_dir(date)
-    raws = sorted(sd.glob("*-raw.json")) + sorted(sd.glob("discover-pending.json"))
+    from . import hot, pool
+    sd = pool.raw_dir(date)
+    raws = pool.raw_files(date)
     if not raws:
         return {"ok": False, "error": f"没有 raw JSON：{sd}"}
-    from . import adapter
-    payload = adapter.build_candidates(raws, date)
-    from . import hot
-    rep = hot.report(date)
+    payload = pool.build_candidates(raws, date)
+    rep = hot.report(payload["items"], date=date, pool_summary=pool.summary(date))
     return {"ok": True, "date": date, "items": len(payload["items"]),
             "sources": payload["source_status"],
-            "path": str(adapter.candidates_path(date)),
+            "path": str(pool.candidates_path(date)),
             "hot": hot.render(rep)}
 
 

@@ -37,14 +37,14 @@ def read_json(path: Path):
         return None
 
 
-def _load_hot(root: Path):
+def _load_growth(root: Path):
     if str(root) not in sys.path:
         sys.path.insert(0, str(root))
     try:
-        from growth import hot
-        return hot
+        from growth import hot, pool
+        return hot, pool
     except Exception:
-        return None
+        return None, None
 
 
 def _load_observations(root: Path):
@@ -68,14 +68,19 @@ def _read_perf(root: Path, date: str) -> dict:
 
 def section_signal(root: Path, date: str) -> list[str]:
     out = ["## ① 今日信号", ""]
-    hot = _load_hot(root)
-    rep = hot.report(date) if hot else {"ok": False, "reason": "growth.hot 不可用"}
-    if not rep.get("ok"):
-        out += [f"候选池不可用：{rep.get('reason')}", ""]
+    hot, pool = _load_growth(root)
+    if hot is None or pool is None:
+        out += ["候选池不可用：growth.pool / growth.hot 不可用", ""]
         return out
-    pool = rep.get("pool") or {}
-    cross = [c for c in rep.get("clusters") or [] if c.get("must_cover")]
-    out += [f"池 {pool.get('items', 0)} 条 / {rep.get('n_cross_source', 0)} 个跨源簇（≥2 源）"]
+    payload = pool.load(date, root=root)
+    if payload is None:
+        summary = pool.summary(date, root=root)
+        out += [f"候选池不可用：{summary.get('reason')}", ""]
+        return out
+    summary = pool.summary(date, root=root)
+    rep = hot.report(payload.get("items") or [], date=date, pool_summary=summary)
+    cross = rep.get("clusters") or []
+    out += [f"池 {summary.get('items', 0)} 条 / {rep.get('n_cross_source', 0)} 个跨源簇（≥2 源）"]
     if cross:
         for c in cross[:8]:
             out += [f"- **{c['label']}**（{c['n_titles']} 条 / {c['n_sources']} 源 "
@@ -171,19 +176,18 @@ def section_actions(root: Path, date: str) -> list[str]:
         art = rep.get("article") or {}
         if art.get("missing") or art.get("severity") == "error":
             items.append("长文缺稿（当天无成稿+封面）——写稿任务断了。")
-    cp = root / ".newsagg" / "candidates" / f"{date}.json"
-    if not cp.exists():
-        items.append(f"候选池不存在：`.newsagg/candidates/{date}.json`——研究任务未产出。")
+    _, pool = _load_growth(root)
+    if pool is None:
+        items.append("候选池不可用：growth.pool 不可用。")
     else:
-        try:
-            raw = json.loads(cp.read_text(encoding="utf-8"))
-            ss = raw.get("source_status") or {}
-            bad = {k: v for k, v in ss.items() if v not in ("ok", "no-results")}
+        summary = pool.summary(date, root=root)
+        if not summary.get("ok"):
+            items.append(f"候选池不存在：`.newsagg/candidates/{date}.json`——研究任务未产出。")
+        else:
+            bad = summary.get("source_problems") or {}
             if bad:
                 items.append("源降级：" + "、".join(f"{k}={v}" for k, v in bad.items())
                              + "（免费源/未配置，不做修复动作，只报告）")
-        except (OSError, ValueError):
-            pass
     st = read_json(root / ".newsagg" / "performance-status.json") or {}
     if st and not st.get("ok"):
         items.append("表现读回失败（performance-status.ok=false）：沿用旧快照，不熔断。")

@@ -7,6 +7,8 @@
   在下半幅排文字，文字层永远不由扩散模型画
 - ADR-0023：纯 PIL 绘制，不启动浏览器，内存开销极小
 - ADR-0044：封面不复述标题，改为承载一个视觉论据（数字 / 对比 / 断言）
+- `.scratch/reading-rate/title-cover.md`（2026-12-19）：图上文字 ≤20 字、数字带单位/口径、
+  主元素在 156px 信息流卡片下可读；不复述标题
 
 本脚本只做确定性绘制：不判断标题好坏（那是分拣与写作的事）。
 
@@ -218,6 +220,11 @@ MIN_MUTED = max(MIN_READABLE, 42)
 # kicker 是**标签**不是句子。超过这个长度它就只能被缩到下限再截断，
 # 而在缩略图下那是一串读不出的字。与其让它缩到不可辨，不如先截短。
 KICKER_MAX = 16
+# 封面上实际印出的文字上限（不含默认不印的脚注）。信息流里标题就在旁边，
+# 封面只需要一个能被记住的论据；字越多，字号在安全区里越小。
+# 来源：2026-12-19 标题/封面调研（`.scratch/reading-rate/title-cover.md`）。
+# 这是**建议**不是平台规则，超了只警告不阻断。
+COVER_TEXT_MAX = 20
 
 # ── 照片层（ADR-0048）────────────────────────────────────────────
 #
@@ -1182,6 +1189,60 @@ def make_cover(
             f"造不出论据。要在写作阶段写 .newsagg/covers/<日期>.json 给出 --spec（ADR-0044）"
         )
 
+    # ── 自检：图上文字总量（建议 ≤20 字）────────────────────────────
+    #
+    # 2026-12-19 标题/封面调研：信息流里标题就在封面旁边，图上文字越少，
+    # 字号越大。20 字是合成建议（非平台规则），超了只警告、不阻断发布。
+    # 去掉空白与折行连接符 `/`（`fit_block` 用 " / ".join 记录折行）——它们
+    # 不是印在图上的字，不该把「20 字」预算撑爆。
+    text_chars = sum(len(re.sub(r"[\s/／]+", "", str(e.get("text") or ""))) for e in drawn)
+    if text_chars > COVER_TEXT_MAX:
+        warnings.append(
+            f"封面图上文字 {text_chars} 字 > 建议上限 {COVER_TEXT_MAX} 字："
+            f"信息流里标题就在旁边，字越多字号越小；优先删 kicker 或缩短主句"
+        )
+
+    # ── 自检：主数字必须带单位 ──────────────────────────────────────
+    #
+    # 裸百分比/裸数字读者不知道是什么。`hero_unit` 是单位字段；口径（谁的、
+    # 什么指标）写进 kicker/payoff/line1，这里只能机械检查单位缺失。
+    if (
+        lay == "number"
+        and hero
+        and not hero_unit
+        and not re.search(r"[^\d\s.,%+\-×xX/$￥¥]", hero)
+    ):
+        warnings.append(
+            f"主数字 {hero!r} 没有单位（hero_unit 为空）：数字必须带单位/口径，"
+            f"否则读者不知道它是什么"
+        )
+
+    # ── 自检：对比两行都是裸数字 ─────────────────────────────────────
+    #
+    # 2026-12-18 的封面就是「65.5% / 54.8%」并排，没有写「解题率」——读者
+    # 不知道这两个数是什么。`hero_unit` 只管单位；口径只能靠人写进图上文字。
+    def _is_bare_number(s: str) -> bool:
+        return bool(s) and not re.search(r"[^\d\s.,%+\-×xX/$￥¥]", s)
+
+    line_texts = {e["element"]: str(e.get("text") or "") for e in drawn}
+    if (
+        lay == "contrast"
+        and _is_bare_number(line_texts.get("line1", ""))
+        and _is_bare_number(line_texts.get("line2", ""))
+    ):
+        warnings.append(
+            f"对比两行都是裸数字（{line_texts.get('line1','')} / {line_texts.get('line2','')}）："
+            f"读者不知道它们是什么指标；把口径（如「解题率」）写进其中一行或 kicker"
+        )
+
+    # ── 自检：文字被截断（fit_block/clip 用 … 兜底）──────────────────
+    for e in drawn:
+        if str(e.get("text") or "").endswith("…"):
+            warnings.append(
+                f"{e['element']} 过长，已被截断为 {e['text'][:24]!r}："
+                f"封面文字应在写作阶段改短（建议全图 ≤{COVER_TEXT_MAX} 字）"
+            )
+
     # 主元素占画布高度比：低于 1/4 说明视觉重心不够，缩略图里认不出来。
     # ⚠️ 分母是**文字区**高度而不是整图高度：有照片时文字区更矮，
     # 若按整图算，同一个字号会被判成「更小」，判断基准就随照片有无而漂移。
@@ -1207,6 +1268,8 @@ def make_cover(
                    "px_at_card": round(e["size"] * card_scale, 1)} for e in drawn],
         "hero_ratio": round(hero_ratio, 3),
         "restates_title": restates,
+        "text_chars": text_chars,
+        "text_chars_max": COVER_TEXT_MAX,
         "safe_inset": SAFE_INSET,
         "text_width": round(text_max_w, 1),
         "photo": photo_note if photo_band is not None else "",

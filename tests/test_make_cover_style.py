@@ -258,5 +258,87 @@ class PayoffOrphanLineTest(unittest.TestCase):
                          msg=f"短 payoff 不应告警：{rep['warnings']}")
 
 
+class CoverEvidenceRulesTest(unittest.TestCase):
+    """2026-12-19 标题/封面调研的落地约束（`.scratch/reading-rate/title-cover.md`）。
+
+    这些都是**警告不是错误**（20 字是合成建议，不是平台规则；单位缺失
+    也可能由 hero 字符串自带单位而合法）：只让无人值守的简报能看见，
+    不因此把当天封面挡在发布之外。
+    """
+
+    TITLE = "Sol 裸跑 vs 加流程：解题率从 65.5% 跌到 54.8%"
+
+    def setUp(self):
+        if not _PIL_OK:
+            self.skipTest("无 Pillow（系统 python3）；用 wewrite 的 python 跑")
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+
+    def _render(self, **kwargs):
+        return mc.make_cover(self.TITLE, Path(self._tmp.name) / "c.png",
+                             style="ink", **kwargs)
+
+    def test_over_20_chars_warns(self):
+        rep = self._render(
+            layout="contrast",
+            kicker="2 万个高星仓库扫描",
+            line1="写代码交给 AI",
+            line2="权限也一起交了",
+        )
+        self.assertGreater(rep["text_chars"], mc.COVER_TEXT_MAX)
+        self.assertTrue(
+            any("封面图上文字" in w for w in rep["warnings"]),
+            msg=f"超过 20 字没有告警：{rep['warnings']}",
+        )
+
+    def test_within_20_chars_does_not_warn(self):
+        rep = self._render(
+            layout="contrast",
+            kicker="验收单上那一格",
+            line1="写完只要两天",
+            line2="审查要一小时",
+        )
+        self.assertLessEqual(rep["text_chars"], mc.COVER_TEXT_MAX)
+        self.assertFalse(
+            any("封面图上文字" in w for w in rep["warnings"]),
+            msg=f"20 字以内不应告警：{rep['warnings']}",
+        )
+        self.assertFalse(
+            any("裸数字" in w for w in rep["warnings"]),
+            msg=f"有口径文字的对比不应被告警：{rep['warnings']}",
+        )
+
+    def test_two_bare_numbers_warn(self):
+        """2026-12-18 的真实缺陷：65.5% / 54.8% 并排，没写「解题率」。"""
+        rep = self._render(
+            layout="contrast",
+            kicker="Sol 裸跑 vs 加流程",
+            line1="65.5%",
+            line2="54.8%",
+        )
+        self.assertTrue(
+            any("裸数字" in w for w in rep["warnings"]),
+            msg=f"两行裸数字没有告警：{rep['warnings']}",
+        )
+
+    def test_bare_number_without_unit_warns(self):
+        rep = self._render(
+            layout="number", hero="8160", hero_unit="", payoff="权重免费",
+        )
+        self.assertTrue(
+            any("没有单位" in w for w in rep["warnings"]),
+            msg=f"主数字缺单位没有告警：{rep['warnings']}",
+        )
+
+    def test_number_with_unit_does_not_warn(self):
+        rep = self._render(
+            layout="number", hero="8160", hero_unit="亿参数", payoff="权重免费",
+        )
+        self.assertFalse(
+            any("没有单位" in w for w in rep["warnings"]),
+            msg=f"带单位的数字不应告警：{rep['warnings']}",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

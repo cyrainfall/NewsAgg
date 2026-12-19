@@ -10,35 +10,23 @@
 """
 from __future__ import annotations
 
-import json
 import math
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".agents" / "skills" / "newsagg-publish" / "scripts"))
+sys.path.insert(0, str(ROOT / ".agents" / "lib"))
 import title_rules  # noqa: E402
+import performance_observations  # noqa: E402
 
 MIN_SHOW = 100
 
 
 def load_articles() -> list[dict]:
-    """每篇取最后一次观测；丢掉小样本。"""
-    path = ROOT / "reports" / "performance.jsonl"
-    recs = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()
-            if line.strip()]
-    latest: dict[str, dict] = {}
-    for r in recs:
-        key = str(r.get("gid") or r.get("slug") or "")
-        if not key:
-            continue
-        cur = (str(r.get("date") or ""), str(r.get("collected_at") or ""))
-        old = latest.get(key)
-        if old is None or cur > (str(old.get("date") or ""), str(old.get("collected_at") or "")):
-            latest[key] = r
-
+    """每篇文章取最后一次观测（只算我们的文章）；丢掉小样本。"""
     out = []
-    for r in latest.values():
+    for r in performance_observations.latest_articles(ROOT):
         m = r.get("metrics") or {}
         show, read = m.get("showCount") or 0, m.get("readCount") or 0
         if show < MIN_SHOW:

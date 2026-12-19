@@ -403,8 +403,13 @@ class TestMinShowForRate(unittest.TestCase):
         src = inspect.getsource(perf)
         self.assertEqual(src.count("read_rate_of(metrics)"), 2,
                          "两条写路径应各调用一次 read_rate_of；多/少都说明口径分家了")
-        self.assertEqual(src.count("read / show"), 1,
-                         "阅读率的除法只该出现在 read_rate_of 里（出现两次 = 有人又抄了一份）")
+        obs = _load(
+            "performance_observations_under_test",
+            ROOT / ".agents" / "lib" / "performance_observations.py",
+        )
+        obs_src = inspect.getsource(obs)
+        self.assertEqual(obs_src.count("read / show"), 1,
+                         "阅读率的除法只该出现在观察模块的 read_rate_of 里（出现两次 = 有人又抄了一份）")
 
 
 class TestKindClassification(unittest.TestCase):

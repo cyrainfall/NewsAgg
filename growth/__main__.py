@@ -60,26 +60,13 @@ def cross_source_stats(days: int = 14, end: datetime | None = None) -> dict:
 
 
 def readback_coverage(date: str | None = None) -> dict:
-    """6c 验收：当日成稿是否在 24h 内读回表现。"""
+    """6c 验收：当日成稿是否都能在观察存储里找到（按成稿 slug 对齐）。"""
     d = date or datetime.now(CST).strftime("%Y-%m-%d")
-    perf = REPO / "reports" / "performance.jsonl"
-    if not perf.exists():
-        return {"date": d, "ok": False, "reason": "performance.jsonl 不存在"}
-    found = 0
-    need = 0
-    for line in perf.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if not line:
-            continue
-        try:
-            r = json.loads(line)
-        except ValueError:
-            continue
-        if r.get("date") == d and r.get("ours") and r.get("kind") == "article":
-            need += 1
-    outs = list((REPO / "outputs").glob(f"{d}-*.md"))
-    return {"date": d, "articles_today": len(outs), "performance_rows": need,
-            "covered": need >= len(outs) and len(outs) > 0}
+    lib = REPO / ".agents" / "lib"
+    if str(lib) not in sys.path:
+        sys.path.insert(0, str(lib))
+    import performance_observations
+    return performance_observations.coverage(REPO, d)
 
 
 def main(argv=None) -> int:

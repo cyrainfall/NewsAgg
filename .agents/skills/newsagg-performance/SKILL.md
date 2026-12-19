@@ -71,6 +71,8 @@ api 后端失败会**自动回落浏览器后端**并记 `fallback: "browser"`�
 
 ⚠️ 纯 HTTP 列表**含草稿**（实测 16 条里 5 条），而浏览器那条不含——api 后端显式过滤草稿并在 `meta.drafts_skipped` 里记数，否则两条路的样本集不同、**基准不可比**。
 
+`reports/performance.jsonl` 的行语义、去重、覆盖查询统一在 `.agents/lib/performance_observations.py`：`date` 是观察日，`published_at` 是发布日，每篇文章取最新一次观测。`performance.py` 写，`brief` / `growth verify` / `scripts/title-regression.py` 只通过该模块读，不再各自选行。
+
 
 ## 指标与判据
 
@@ -115,5 +117,5 @@ api 后端失败会**自动回落浏览器后端**并记 `fallback: "browser"`�
 ## 与其他阶段的接口
 
 - **上游**：发布（`newsagg-publish`）——共用浏览器会话与锁；账本提供标题关联。
-- **下游**：分拣（`newsagg-triage` 的 `performance_reference` 排序参考）、简报（`newsagg-brief` 的 ③/⑤ 段）、编排（`run_all.sh` 的跳过日门）。
+- **下游**：简报（`newsagg-brief` 的 ④/⑤ 段）、验收（`growth verify` 的 `readback_today`）、标题回归（`scripts/title-regression.py`）。
 - **缺口**：ADR-0013 要求「每次发布后读回信用分」，但 vendored 的 toutiao-ops **没有任何信用分命令**（已核实 `src/` 与 `index.js` 里 `credit|信用|score` 为空）。该项未实现，记在残余风险中。

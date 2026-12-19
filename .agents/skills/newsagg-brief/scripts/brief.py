@@ -47,24 +47,23 @@ def _load_hot(root: Path):
         return None
 
 
+def _load_observations(root: Path):
+    lib = root / ".agents" / "lib"
+    if str(lib) not in sys.path:
+        sys.path.insert(0, str(lib))
+    try:
+        import performance_observations
+        return performance_observations
+    except Exception:
+        return None
+
+
 def _read_perf(root: Path, date: str) -> dict:
-    """读 performance-status.json 与 performance.jsonl 中今天发布内容的行。"""
-    out = {"status": read_json(root / ".newsagg" / "performance-status.json"),
-           "rows": []}
-    perf = root / "reports" / "performance.jsonl"
-    if perf.exists():
-        for line in perf.read_text(encoding="utf-8").splitlines():
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                r = json.loads(line)
-            except ValueError:
-                continue
-            pub = str(r.get("pub_date") or r.get("published_at") or "")[:10]
-            if pub == date:
-                out["rows"].append(r)
-    return out
+    """读 performance-status.json 与当天发布文章的最新观测行。"""
+    obs = _load_observations(root)
+    if obs is None:
+        return {"status": None, "rows": [], "unmatched": [], "cookie_expiry": {}}
+    return obs.readback_summary(root, date)
 
 
 def section_signal(root: Path, date: str) -> list[str]:
@@ -153,6 +152,9 @@ def section_perf(root: Path, date: str) -> list[str]:
         m = r.get("metrics") or {}
         out += [f"  - {title}：展现 {m.get('showCount')} / 阅读 {m.get('readCount')} "
                 f"({r.get('slug')})"]
+    unmatched = info.get("unmatched") or []
+    if unmatched:
+        out += [f"- 平台未匹配本地的作品：{len(unmatched)} 条"]
     out += [""]
     return out
 
@@ -185,6 +187,10 @@ def section_actions(root: Path, date: str) -> list[str]:
     st = read_json(root / ".newsagg" / "performance-status.json") or {}
     if st and not st.get("ok"):
         items.append("表现读回失败（performance-status.ok=false）：沿用旧快照，不熔断。")
+    info = _read_perf(root, date)
+    ce = info.get("cookie_expiry") or {}
+    if ce.get("level") in ("expiring", "expired"):
+        items.append(ce.get("message") or f"注入的 cookie 状态：{ce.get('level')}")
     if not items:
         items.append("无。")
     out += [f"- {i}" for i in items]

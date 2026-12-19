@@ -1,26 +1,30 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""每日自动发布：一条命令跑完「探针 + 长文」。
+"""发布日模块：把「今天这篇长文发出去了吗」收成一个接口。
 
-21:00 定时任务只调这一个入口，理由是无人值守下命令越多、越容易漏一步
-（ADR-0038 的同一教训：编排器必须只有一个入口）。
+21:00 定时任务只调这一个入口（探针/微头条与观点卡已随 2026-12 重构归档）：
 
-顺序：
+    python .agents/skills/newsagg-publish/scripts/publish_daily.py --mode publish --date <今天>
+    python .agents/skills/newsagg-publish/scripts/publish_daily.py --check-blocked
 
-  1. **探针**（`publish_probe.py`）：队列存在就发；不存在就跳过并说明
-     ——「今天没有探针计划」是合法结果，不是失败。
-  2. **长文**（`publish.py`）：只有当天存在成稿 **且** 封面存在 **且** 今天
-     还没发过长文时才发。没有成稿就跳过——本脚本**不写稿**，写稿是模型的事。
+接口：
 
-退出码：0 = 全部按预期完成（含"本来就没什么可发"）；1 = 有真失败。
+    run(date, mode="publish", *, root=None, publish_fn=None, environ=None) -> report
+    check_blocked(*, root=None) -> {"blocked": bool, "reason": ..., "tripped_at": ...}
+
+报告写到 `growth/data/publish-<date>.json`（publish）或
+`publish-<date>-dry-run.json`（dry-run）；dry-run 不再覆盖当日真实发布报告。
+
+红灯语义（用户 2026-12-19 确认）：publish 模式下只有「今天这篇已发布并反查成功」
+与「今天已经发过长文（合法跳过、不重发）」算 ok=true；缺稿、缺封面、缺一级标题、
+标题门拒绝、熔断、发布/反查失败、异常一律 ok=false。dry-run 的 ok 只表示草稿是否
+保存成功。
 """
 from __future__ import annotations
 
 import argparse
 import json
 import os
-import re
-import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -42,95 +46,50 @@ for _stream in (sys.stdout, sys.stderr):
 CST = pub.CST
 
 
-def _run(cmd: list[str], timeout: int = 900) -> tuple[int, str, str]:
-    proc = subprocess.run(cmd, capture_output=True, text=True,
-                          encoding="utf-8", errors="replace", timeout=timeout)
-    return proc.returncode, proc.stdout, proc.stderr
+def repo_root() -> Path:
+    return pub.repo_root()
 
 
-def _parse(stdout: str) -> dict:
-    """子脚本都打印 JSON；解析失败就把原文带回去，不假装成功。"""
-    if "{" not in stdout:
-        return {}
-    try:
-        return json.loads(stdout[stdout.find("{"):])
-    except (json.JSONDecodeError, ValueError):
-        return {}
+def report_path(root: Path, date: str, mode: str) -> Path:
+    """publish 与 dry-run 各写各的报告文件，演练不覆盖生产报告。"""
+    name = (f"publish-{date}.json" if mode == "publish"
+            else f"publish-{date}-dry-run.json")
+    return root / "growth" / "data" / name
 
 
-def find_article(root: Path, date: str) -> tuple[str, Path] | None:
-    """当天成稿 + 封面。返回 (slug, cover) 或 None。
+def find_article(root: Path, date: str) -> tuple[dict | None, str | None]:
+    """当天成稿 + 封面。返回 ({"slug", "cover"}, None) 或 (None, 原因)。
 
     只认 `<date>-*.md`：跨日补发是显式动作（`--date`），不该被自动流程吞掉
     ——否则「今天没写稿」会被昨天的稿悄悄填上，账本与简报都会失真。
     """
-    for md in sorted((root / "outputs").glob(f"{date}-*.md")):
+    mds = sorted((root / "outputs").glob(f"{date}-*.md"))
+    if not mds:
+        return None, "no_article"
+    for md in mds:
         cover = root / "outputs" / "covers" / f"{md.stem}.png"
         if cover.exists():
-            return md.stem, cover
-    return None
+            return {"slug": md.stem, "cover": cover}, None
+    return None, "no_cover"
 
 
-_CARD_RE = re.compile(r"^\s*(?:card_file|card)\s*[:：]\s*([^\s]+\.md)\s*$", re.M)
-
-
-def resolve_card(root: Path, date: str) -> dict:
-    """找出今天这篇长文承接的是哪张观点卡（ADR-0037）。
-
-    ## 为什么要在自动入口里解一次
-
-    2026-11-10 实测：`publish_daily.py` 调 `publish.py` 时**从来没传过 `--card-file`**，
-    于是账本里每一篇长文的 `card_file` 都是 null。后果有三层：
-
-    1. 循环 C 无法把表现数据归因回卡（ADR-0037 的目的直接没了）；
-    2. 同结构冷却失去依据——11-09 那篇「刚用过」在确定性判据里完全不可见；
-    3. 谁在复用同一张卡，只能靠人回忆。
-
-    判据顺序：先看 09:00 写的 `growth/data/card-<日期>.txt`（一行一个卡文件名），
-    再退回 `plan-<日期>.md` 里 `card: xxx.md` 那一行。都找不到**不拦发布**——
-    缺卡是记录问题，不是内容问题；但会把 `card_missing` 写进报告，
-    未挂卡的文章另有冷却桶兜着（growth/engine.py 的 structure_cooldown）。
-    """
-    cards_dir = root / "knowledge" / "cards"
-    if not cards_dir.exists():
-        # 2026-12 重构：观点卡层已归档（archive/knowledge/cards），不挂卡也不告警。
-        return {"file": None, "source": None, "warnings": []}
-    candidates: list[tuple[str, str]] = []
-
-    sidecar = root / "growth" / "data" / f"card-{date}.txt"
-    if sidecar.exists():
-        try:
-            # utf-8-sig：09:00 侧写这份 sidecar 时可能带 BOM（2026-12-15 实测）。
-            # 纯 utf-8 读进来会让文件名以 \ufeff 开头，`knowledge/cards/<name>`
-            # 于是不存在，长文被记成 card_file=null —— 卡明明在，归因却断了。
-            text = sidecar.read_text(encoding="utf-8-sig", errors="replace").strip()
-        except OSError:
-            text = ""
-        for line in text.splitlines():
-            name = line.strip().lstrip("-*").strip().lstrip("\ufeff").strip()
-            if name.endswith(".md"):
-                candidates.append((name, "card-<date>.txt"))
-                break
-
-    plan = root / "growth" / "data" / f"plan-{date}.md"
-    if not candidates and plan.exists():
-        try:
-            text = plan.read_text(encoding="utf-8", errors="replace")
-        except OSError:
-            text = ""
-        m = _CARD_RE.search(text)
-        if m:
-            candidates.append((m.group(1), f"plan-{date}.md"))
-
-    warnings: list = []
-    for name, source in candidates:
-        path = cards_dir / name
-        if path.exists():
-            return {"file": name, "source": source, "warnings": warnings}
-        warnings.append(f"{source} 指向的卡不存在：knowledge/cards/{name}")
-
-
-    return {"file": None, "source": None, "warnings": warnings}
+def _missing_article(date: str, reason: str) -> dict:
+    messages = {
+        "no_article": f"当天无成稿：outputs/{date}-*.md",
+        "no_cover": f"当天成稿缺封面：outputs/{date}-*.md 的 cover 不存在",
+    }
+    message = messages.get(reason, f"当天没有可发布的长文（{reason}）")
+    return {
+        "ok": False,
+        "missing": True,
+        "required": True,
+        "severity": "error",
+        "stage": "input",
+        "reason": reason,
+        "message": message,
+        "skipped": message,
+        "how_to_fix": "21:00 任务需先产出 outputs/<日期>-*.md + outputs/covers/<slug>.png；缺稿即红灯",
+    }
 
 
 def bootstrap_env(root: Path, environ: dict | None = None) -> dict:
@@ -200,130 +159,112 @@ def bootstrap_env(root: Path, environ: dict | None = None) -> dict:
             "tmp": env.get("TMP"), "notes": notes}
 
 
-def missing_article_report(date: str) -> dict:
-    """当天没有成稿时的报告块：这是一种**失败**，不是一个合法的跳过。
-
-    GROWTH.md 第 2 节（2026-11-12 用户指令）：长文必须每天一篇。09:00 必须产出
-    `outputs/<日期>-*.md` + `outputs/covers/<slug>.png` + `growth/data/card-<日期>.txt`。
-    21:00 只负责发「当天已存在」的稿，绝不在发布现场写稿——但「没有稿」必须报红，
-    因为它的真实原因在上游（09:00 没跑/没写），不在这里。
-    """
+def check_blocked(*, root: Path | None = None) -> dict:
+    """熔断是否阻断今天的发布；只读 `breaker.json`，不写报告、不清熔断。"""
+    root = Path(root) if root is not None else repo_root()
+    st = pub.Breaker(root / ".newsagg" / "breaker.json").state()
+    blocked = bool(st.get("tripped"))
     return {
-        "skipped": f"当天无成稿+封面（outputs/{date}-*.md + cover）",
-        "missing": True,
-        "required": True,
-        "severity": "error",
-        "how_to_fix": "21:00 任务需先产出 outputs/<日期>-*.md + cover；缺稿即红灯",
+        "blocked": blocked,
+        "reason": st.get("reason") if blocked else None,
+        "tripped_at": st.get("tripped_at") if blocked else None,
     }
 
 
-def overall_ok(report: dict) -> bool:
-    """整轮是否成功。
+def run(
+    date: str,
+    mode: str = "publish",
+    *,
+    root: Path | None = None,
+    publish_fn=None,
+    environ: dict | None = None,
+) -> dict:
+    """发布日期 D 的长文，返回并落盘发布报告。
 
-    三种「不是失败」的情形必须先被排除，否则闸门会天天误报：
-    - 探针队列不存在（09:00 判定今天不做探针计划）；
-    - 显式 --skip-probes / --skip-article；
-    - 今天已发过长文（ADR-0014 每日 1 篇，这是成功）。
-    而「长文缺稿」（`missing: True`）必须判失败——见 missing_article_report()。
+    顺序是契约的一部分：publish 模式下先查账本（今天已发过长文 → 合法跳过），
+    再找成稿+封面，最后调用发布内核。这样「已发过」不会因为当天成稿/封面文件
+    已不在而被误报成缺稿。
     """
-    ok = True
-    for key in ("probes", "article"):
-        part = report.get(key) or {}
-        if part.get("missing"):
-            ok = False
-            continue
-        if part.get("skipped"):
-            continue
-        if part.get("stage") == "input" and not part.get("queue_exists"):
-            part["skipped"] = part.get("message") or "没有探针队列"
-            continue
-        if part.get("ok") is False:
-            ok = False
-    return ok
+    if mode not in ("publish", "dry-run"):
+        raise ValueError(f"未知 mode：{mode!r}（只接受 publish / dry-run）")
+    root = Path(root) if root is not None else repo_root()
+    publish_fn = publish_fn or pub.publish_article
 
+    boot = bootstrap_env(root, environ)
+    report: dict = {
+        "date": date,
+        "mode": mode,
+        "env": {"dotenv_keys": boot["dotenv_keys"], "notes": boot["notes"]},
+        "article": None,
+        "ok": False,
+    }
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description="每日自动发布：探针 + 长文")
-    ap.add_argument("--date", default=None, help="内容日（默认今天 Asia/Shanghai）")
-    ap.add_argument("--mode", choices=["dry-run", "publish"], default="publish",
-                    help="默认 publish（这是自动发布入口）；dry-run 只存草稿")
-    ap.add_argument("--max-probes", type=int, default=6)
-    ap.add_argument("--skip-probes", action="store_true")
-    ap.add_argument("--skip-article", action="store_true")
-    ap.add_argument("--allow-daily-override", action="store_true")
-    ap.add_argument("--daily-override-reason", default="")
-    args = ap.parse_args()
+    def _finish() -> dict:
+        out = report_path(root, date, mode)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        return report
 
-    root = pub.repo_root()
-    boot = bootstrap_env(root)
-    date = args.date or datetime.now(CST).strftime("%Y-%m-%d")
-    card = resolve_card(root, date)
-    report: dict = {"date": date, "mode": args.mode,
-                    "env": {"dotenv_keys": boot["dotenv_keys"], "notes": boot["notes"]},
-                    "card": card, "probes": None, "article": None}
+    # 1) 今天已发过长文：合法跳过，不重发（也不要求成稿/封面此刻仍在）
+    if mode == "publish":
+        done = pub.count_published_today(root / ".newsagg" / "publish-ledger.jsonl", date)
+        if done:
+            report["article"] = {
+                "skipped": "今天已发过长文（ADR-0014 每日 1 篇）",
+                "slug": done[0].get("slug"),
+                "published_today": [
+                    {"slug": r.get("slug"), "at": r.get("at"),
+                     "gid": r.get("gid"), "verdict": r.get("verdict")}
+                    for r in done
+                ],
+            }
+            report["ok"] = True
+            return _finish()
 
-    # ── 1) 探针 ──
-    if args.skip_probes:
-        report["probes"] = {"skipped": "--skip-probes"}
-    else:
-        queue = root / "growth" / "data" / f"probes-{date}.json"
-        cmd = [sys.executable, str(_SCRIPT_DIR / "publish_probe.py"),
-               "--date", date, "--mode", args.mode,
-               "--max-per-day", str(args.max_probes)]
-        rc, out, err = _run(cmd)
-        parsed = _parse(out)
-        report["probes"] = parsed or {"ok": False, "rc": rc, "stdout_tail": out[-800:],
-                                      "stderr_tail": err[-400:]}
-        report["probes"]["rc"] = rc
-        report["probes"]["queue_exists"] = queue.exists()
+    # 2) 找当天的成稿 + 封面
+    found, reason = find_article(root, date)
+    if not found:
+        report["article"] = _missing_article(date, reason or "no_article")
+        report["ok"] = False
+        return _finish()
 
-    # ── 2) 长文 ──
-    if args.skip_article:
-        report["article"] = {"skipped": "--skip-article"}
-    else:
-        found = find_article(root, date)
-        if found is None:
-            # 2026-11-12 用户指令：长文每天必须一篇。缺稿不再是「合法跳过」，
-            # 而是**失败**——21:00 不写稿（写稿是 09:00 的事），但必须让这一天变红，
-            # 否则空窗会连续发生而没人发现（11-10、11-11 就是这么连着的）。
-            report["article"] = missing_article_report(date)
-        elif args.mode == "publish" and not args.allow_daily_override \
-                and pub.count_published_today(root / ".newsagg" / "publish-ledger.jsonl", date):
-            report["article"] = {"skipped": "今天已发过长文（ADR-0014 每日 1 篇）"}
-        else:
-            slug, cover = found
-            cmd = [sys.executable, str(_SCRIPT_DIR / "publish.py"),
-                   "--slug", slug, "--cover", str(cover), "--mode", args.mode]
-            # ADR-0037：把卡带下去，账本才有归因键（缺卡不拦发，只记 warning）。
-            if card.get("file"):
-                cmd += ["--card-file", str(card["file"])]
-            if args.allow_daily_override:
-                cmd += ["--allow-daily-override",
-                        "--daily-override-reason", args.daily_override_reason or "（自动入口显式指定）"]
-            rc, out, err = _run(cmd, timeout=1200)
-            parsed = _parse(out)
-            report["article"] = parsed or {"ok": False, "rc": rc, "stdout_tail": out[-800:],
-                                           "stderr_tail": err[-400:]}
-            report["article"]["rc"] = rc
-            report["article"]["slug"] = slug
-
-    ok = overall_ok(report)
-    report["ok"] = ok
-    # 落一份可读的报告：22:00 的回流任务与简报据此回答「今晚到底发了什么」，
-    # 而不是靠会话记忆。`.newsagg/` 不入库，所以落 growth/data/（入仓可查）。
-    out_path = root / "growth" / "data" / f"publish-{date}.json"
+    # 3) 调用发布内核；异常也必须在发布报告里留下红灯，简报心跳不能丢
+    slug = found["slug"]
+    cover = found["cover"]
     try:
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    except OSError:
-        pass
-    report["report_path"] = str(out_path)
-    print(json.dumps(report, ensure_ascii=False, indent=2)[:6000])
-    return 0 if ok else 1
+        result = publish_fn(slug, cover, mode=mode, root=root)
+    except Exception as exc:  # noqa: BLE001
+        result = {"ok": False, "stage": "exception", "slug": slug,
+                  "message": f"{type(exc).__name__}: {exc}"}
+    if not isinstance(result, dict):
+        result = {"ok": False, "stage": "exception", "slug": slug,
+                  "message": f"发布内核返回了非 dict：{type(result).__name__}"}
+    else:
+        result = dict(result)
+        result.setdefault("slug", slug)
+    report["article"] = result
+    report["ok"] = bool(result.get("ok"))
+    return _finish()
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="NewsAgg 发布日：发布今天这篇长文")
+    ap.add_argument("--date", default=None, help="内容日（默认今天 Asia/Shanghai）")
+    ap.add_argument("--mode", choices=["publish", "dry-run"], default="publish",
+                    help="默认 publish；dry-run 只存草稿并写独立报告")
+    ap.add_argument("--check-blocked", action="store_true",
+                    help="只回答熔断是否阻断（退出 0，不写报告）")
+    a = ap.parse_args(argv)
+    date = a.date or datetime.now(CST).strftime("%Y-%m-%d")
+
+    if a.check_blocked:
+        print(json.dumps(check_blocked(), ensure_ascii=False, indent=2))
+        return 0
+
+    report = run(date, a.mode)
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0 if report.get("ok") else 1
 
 
 if __name__ == "__main__":
     sys.exit(main())
-
-
-

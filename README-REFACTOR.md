@@ -7,7 +7,8 @@
 - 事件簇：`growth/hot.py`（聚类，只数跨源 ≥2 源的簇）
 - 写作规范：`growth/WRITING.md`（判断卡必填 + 正文写法 + 检查清单，依据 `.scratch/writing-quality/research.md`）
 - 简报：`.agents/skills/newsagg-brief/scripts/brief.py`（新五段：今日信号/本篇/发布结果/表现读回/需你介入）
-- 发布与表现读回：`newsagg-publish` / `newsagg-performance` 原样保留
+- 发布：`.agents/skills/newsagg-publish/scripts/publish_daily.py`（发布日模块，只发当天长文；探针/观点卡已归档；dry-run 另写 `publish-<date>-dry-run.json`）
+- 表现读回：`.agents/skills/newsagg-performance/scripts/performance.py`（原样保留）
 
 ## 已归档（archive/，只读，不参与运行）
 

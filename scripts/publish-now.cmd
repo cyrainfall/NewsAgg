@@ -13,7 +13,7 @@ REM
 REM  What it does:
 REM    1. cd to the repo
 REM    2. back up .newsagg\breaker.json, then delete it (the ADR-0011 human step)
-REM    3. run publish_daily.py --mode publish (probes + long-form article)
+REM    3. run publish_daily.py --mode publish (long-form article only; probes retired)
 REM  It does NOT override any gate and never writes a draft at publish time.
 REM ---------------------------------------------------------------------------
 cd /d "C:\Users\cyx\Documents\repository_git\NewsAgg"

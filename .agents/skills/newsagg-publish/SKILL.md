@@ -1,4 +1,4 @@
-﻿---
+---
 name: newsagg-publish
 description: |
   NewsAgg 发布层：把成稿发到今日头条，含熔断、串行锁、反查验证与 dry-run。
@@ -18,19 +18,19 @@ description: |
 2. 标题长度 **2~30 字**（头条硬限制）
 3. 封面图存在（头条必填；文字层由 `make_cover.py` 排版，底图默认由本机生图模型生成，ADR-0095）
 
-## 三个入口（2026-12 重构后（每天只发 1 篇长文，探针已停用））
+## 两个入口（2026-12 重构后：每天只发 1 篇长文；探针/微头条已停用并归档）
 
 | 入口 | 发什么 | 闸门 |
 |---|---|---|
-| `publish.py` | 一篇长文（`outputs/<slug>.md`） | 熔断 → 每日 1 篇 → 标题/封面 → 内存 → 登录 → 反查 |
-| `publish_probe.py` | `growth/data/probes-<日期>.json` 里的微头条探针（逐条） | 熔断 → 每日 ≤6 条 → 标题硬门/正文长度 → 去重 → 内存 → 登录 → 反查 |
-| `publish_daily.py` | 上面两个按「探针 → 长文」顺序跑完，落 `growth/data/publish-<日期>.json` | 继承两者；21:00 定时任务只调它 |
+| `publish.py` | 一篇长文（人工单篇/调试；`outputs/<slug>.md`） | 熔断 → 每日 1 篇 → 标题/封面 → 内存 → 登录 → 反查 |
+| `publish_daily.py` | 当天成稿+封面 → 发布内核；落 `growth/data/publish-<日期>.json`（dry-run 落 `publish-<日期>-dry-run.json`） | 熔断前置校验 → 今日已发跳过 → 找稿/封面 → 发布内核；21:00 定时任务只调它 |
 
-**探针与长文共用一把锁**（`.newsagg/browser.lock`）：整条账号的浏览器命令必须
-串行（ADR-0030），两条脚本同时跑会各开一个 Playwright，内存与登录态都会打架。
+**整条账号的浏览器命令共用一把锁**（`.newsagg/browser.lock`）：必须串行
+（ADR-0030），否则多个 Playwright 同时开，内存与登录态都会打架。
 
-**微头条没有标题字段**——标题是正文第一行。所以探针的标题硬门在**发送前**校验，
-过不了的那条**跳过**（账本记原因），不拖垮整批：一条坏标题不该毁掉当晚的 A/B 实验。
+`publish_daily.py` 的接口收成 `run(date, mode, root=..., publish_fn=...)`；不再有
+探针队列、`--skip-probes`、观点卡解析等参数。缺稿/缺封面/缺一级标题都是红灯
+（`ok=false`）；今天已发过长文是合法跳过（`ok=true`，不重发）。
 
 
 ## 封面：承载一个视觉论据，不复述标题（ADR-0044）
@@ -305,12 +305,6 @@ python3 .agents/skills/newsagg-publish/scripts/publish.py \
 | `--min-free-mb` | 发布前可用内存下限，默认 800（ADR-0023） |
 | `--lock-timeout` | 等待浏览器锁的秒数，默认 300 |
 | `--account` | 头条账号名，默认 `default` |
-| `--card-file` | 本篇承接的观点卡文件名（ADR-0037）。由 `run_all.sh` 从决策文件传入 |
-
-> **`--card-file` 为什么要记进账本**：循环 C 读回表现数据后要回答"**哪些卡**跑出了数据"，
-> 而账本是唯一的关联点。文章标题会被本人改、决策文件属运行时状态（`.newsagg/` 不入库，
-> ADR-0027 可能被清理或跨环境不同步），只有发布那一刻记下的 `card_file` 是可靠归因。
-> 归因读取顺序是**账本优先、决策文件兜底**。
 
 ## 两种后端（api / browser）
 
@@ -368,10 +362,8 @@ python3 .agents/skills/newsagg-publish/scripts/publish.py \
   实测**空 body** 请求返回的是业务层 `code 7050 保存失败`（不是 `2222 可信浏览器校验`），
   说明空请求穿过了签名闸 —— 但空请求能过不等于带真实内容能过（反爬常按内容分层）。
   这一步只能靠一次真实写入确认，而本次任务禁止真发，所以停在这里。
-- **`verify_kinds.weitoutiao` 在 api 后端恒为 0，且不可信。**
-  `/mp/agw/article/list` 只含图文（genre=Pgc），微头条不在这个数据源里。
-  账本会写 `verify_weitoutiao_blind` 说明这次没查微头条。
-  **ADR-0047 的泄漏检测必须用 `--backend browser`**（它拦 `/pgc/ma/content/...`，含微头条）。
+- `/mp/agw/article/list` 只含图文（genre=Pgc），微头条不在这个数据源里；
+  2026-12 重构后发布层只发长文，也不再记录微头条泄漏字段。
 
 ### api 后端可以放心用的命令
 
@@ -510,10 +502,10 @@ api 后端只是把列表数据翻译成 node 的形状（`toutiao_api.as_verify
 1b. **反查必须按「平台实际标题」，不是成稿标题**（ADR-0051）。`publish-article.js`
    用 `page.keyboard.type()` 逐字敲标题，平台输入框会**吞字**且不抛异常；
    2026-10-21 实测「中间层**岗**位」被收成「中间层位」，于是按成稿标题反查查不到、
-   一次真实发布被判成 `not_published_needs_review`，`verify_kinds` 也数成 0/0。
+   一次真实发布被判成 `not_published_needs_review`。
    现在 CLI 会读回输入框、不一致就重试、仍不一致回落 `fill`，并返回
    `title`（平台实际值）+ `expected_title`（原值）；`publish.py` 落库
-   `title_on_platform` 并用它反查与计数。**若两者不同，简报 ① 段会显式提醒
+   `title_on_platform` 并用它反查。**若两者不同，简报 ① 段会显式提醒
    ——到后台按实际标题查，不要按成稿标题搜。**
 
 2. **两类重试严格区分**（ADR-0011）：
@@ -550,19 +542,9 @@ api 后端只是把列表数据翻译成 node 的形状（`toutiao_api.as_verify
 点后再验一次）。**但这条规则仍然必须保留**：发布页是平台页面，
 它的默认值随时会变，而我们唯一可靠的姿态是「每次都显式要求不要」。
 
-反查会数同一标题下有几条文章、几条微头条，写进账本 `verify_kinds`；
-出现微头条时置 `weitoutiao_leak`，简报 ⑤ 段会列出来等你处置
+2026-12 重构后发布层只发长文，不再做 `verify_kinds` / `weitoutiao_leak` 计数
+（探针层已归档）。如果平台仍出现附带微头条，需要人工到后台核查处置
 （本 CLI **没有删除能力**，发出去就删不掉）。
-
-处置有两个出口，都在账本 `.newsagg/publish-ledger.jsonl` 的那条记录上写（ADR-0055）：
-
-- `"leak_resolved_at": "<日期>"` —— 你**删掉了**那条微头条
-- `"leak_accepted_at": "<日期>"` —— 你**决定保留**它（这是同样合法、且更常见的终态）
-
-**不要用 `leak_resolved_at` 去表达「决定保留」。** 两个字段都停提醒，但含义相反：
-账本是复盘时唯一的事实来源，把「保留」记成「已删除」会让半年后的回看无法分辨
-那两条微头条到底还在不在平台上。写了 `leak_accepted_at` 的只在做决定当天确认一次，
-之后不再出现——提醒的价值是「提醒你做决定」，不是「替你记住决定」。
 
 ## 作品声明：当前是「个人观点」，这是有意的偏离（ADR-0046）
 
@@ -588,12 +570,11 @@ api 后端只是把列表数据翻译成 node 的形状（`toutiao_api.as_verify
 ## 输出
 
 - `.newsagg/publish-ledger.jsonl`：每次发布的台账（追加，运行时状态，不入库）
-- `reports/publish-ledger.jsonl`：**入库的账本归档**（合并视图，ADR-0074）——由编排器在出简报之前自动同步；账本里的事实因此能跨环境（本地 ↔ 服务器）读到。归档入库前过凭证扫描，命中则跳过该条并计数。
+- `reports/publish-ledger.jsonl`：**入库的账本归档**（合并视图，ADR-0074）。归档入库前过凭证扫描，命中则跳过该条并计数；跨环境同步入口是 `publish_ledger.sync_archive()`（当前 2026-12 链路尚未自动调用）。
 - stdout：结构化结果（`verdict` 字段是判定结论）
 
 ## 与其他阶段的接口
 
 - **上游**：写作阶段产出的 `outputs/<slug>.md` + 封面图。
-- **下游**：成功发布后触发**认知写回**（向对应观点卡追加修订，带未复核标记，ADR-0026）与**教学副本**交接。
+- **下游**：表现读回（`performance.py`）用 `gid` / 标题关联回本地成稿；简报 ③ 段读当日发布报告。
 - 反查所需的 `content list` 输出形状见 ADR-0032：作品在 `items[*].data.msg_list[*]`。
-

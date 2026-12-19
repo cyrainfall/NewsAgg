@@ -112,8 +112,9 @@ def section_publish(root: Path, date: str) -> list[str]:
         out += ["publish-<今日>.json 未产出（21:00 发布任务未运行）。", ""]
         return out
     out += [f"- 整轮：ok={rep.get('ok')}（mode={rep.get('mode')}）"]
-    probes = rep.get("probes") or {}
-    if probes:
+    # 旧报告（2026-12 重构前）仍有 probes/card 段；新报告只有长文，不再打印它们。
+    if "probes" in rep:
+        probes = rep.get("probes") or {}
         if probes.get("skipped"):
             out += [f"- 探针：跳过（{probes.get('skipped')}）"]
         else:

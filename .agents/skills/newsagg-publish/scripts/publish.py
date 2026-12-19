@@ -24,6 +24,7 @@ import tempfile
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from types import SimpleNamespace
 
 # 同目录的姊妹模块（toutiao_api.py）要能被 import。用显式 sys.path 注入而不是
 # 依赖「当前工作目录」，因为这个脚本既可能被 run_all.sh 从仓根调用，也可能被
@@ -267,45 +268,6 @@ def memory_check(min_free_mb: int) -> tuple[bool, str]:
     if avail_mb < min_free_mb:
         return False, f"可用内存不足：{avail_mb:.0f}MB < {min_free_mb}MB"
     return True, f"可用内存 {avail_mb:.0f}MB ≥ {min_free_mb}MB"
-
-
-def count_title_kinds(payload: dict, title: str) -> dict:
-    """数一数这个标题下有几条文章、几条微头条（ADR-0047）。
-
-    反查原本只问「标题出现没有」，因此量不出「多发了一条微头条」——
-    10-14 与 10-18 各发生一次，两次都被判成 `title_found` 而无人知晓。
-    这里补上计数，让重复出现在账本里变成可查证的事实。
-
-    与 `performance.py:classify_kind` 同一套判据（gid 位数 / URL 形态 /
-    `content` 是否非空），因为它和循环 C 必须对「什么算一篇文章」有同一答案。
-    """
-    kinds = {"article": 0, "weitoutiao": 0}
-    items = payload.get("items") if isinstance(payload, dict) else None
-    if not isinstance(items, list):
-        return kinds
-    for wrapper in items:
-        data = wrapper.get("data") if isinstance(wrapper, dict) else None
-        if not isinstance(data, list):
-            continue
-        for cell in data:
-            base = ((cell.get("assembleCell") or {}).get("itemCell") or {}).get("articleBase") \
-                if isinstance(cell, dict) else None
-            if not isinstance(base, dict):
-                continue
-            if str(base.get("title") or "").strip() != title.strip():
-                continue
-            gid = str(base.get("gidStr") or "")
-            url = str(base.get("articleURL") or base.get("displayURL") or "")
-            content = str(base.get("content") or "").strip()
-            votes = 0
-            if gid and len(gid) <= 17:
-                votes += 1
-            if "/a" in url and "/item/" not in url:
-                votes += 1
-            if content:
-                votes += 1
-            kinds["weitoutiao" if votes >= 2 else "article"] += 1
-    return kinds
 
 
 def find_gid(payload: dict, title: str) -> str | None:
@@ -728,9 +690,7 @@ def _api_verify(account: str, limit: int) -> tuple[int, list[dict], str]:
     ## 失败不抛、返回 rc != 0
 
     与 `run_toutiao` 的契约一致：调用方已经写好 `rc != 0` 的处理
-    （`verify_result = title_not_found`）。但注意 api 后端下 `rc != 0` 时
-    `verify_kinds` 不会被写入 —— 账本会缺这个字段。这是有意的：宁可缺字段，
-    也不要写一个「0 条微头条」的假事实（api 数据源本来就看不清微头条）。
+    （`verify_result = title_not_found`）。
     """
     try:
         mod, client = _api_client(account)
@@ -743,73 +703,65 @@ def _api_verify(account: str, limit: int) -> tuple[int, list[dict], str]:
         return 1, [], f"{type(exc).__name__}: {exc}"
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description="NewsAgg 发布包装层")
-    ap.add_argument("--slug", required=True, help="成稿 slug（对应 outputs/<slug>.md）")
-    ap.add_argument("--cover", required=True, help="封面图路径（头条必填）")
-    ap.add_argument("--mode", choices=["dry-run", "publish"], default="dry-run",
-                    help="dry-run 只填表不发布（默认）；publish 真发")
-    # 作品声明（ADR-0013 / ADR-0046）。默认「个人观点，仅供参考」。
-    # ⚠️ 已知合规风险：正文由 AI 生成，而《人工智能生成合成内容标识办法》
-    # （2025-09-01 施行）第十条禁止"隐匿"标识，用户侧义务是发布时主动声明。
-    # 用户于 2026-10-18 明确选择不用「引用AI」，改标「个人观点」，并已知悉
-    # 该风险。见 docs/adr/0046-declaration-is-personal-opinion-not-ai.md。
-    ap.add_argument("--declaration", default="个人观点",
-                    help="作品声明（ADR-0013 / ADR-0046）：取材网络,引用站内,个人观点,引用AI,虚构演绎")
-    ap.add_argument("--min-free-mb", type=int, default=800, help="发布前可用内存下限（ADR-0023）")
-    ap.add_argument("--lock-timeout", type=float, default=300.0)
-    ap.add_argument("--account", default="default")
-    ap.add_argument("--card-file", default="",
-                    help="本篇承接的观点卡文件名（ADR-0037：循环 C 靠它把表现数据归因回卡）")
-    ap.add_argument("--allow-daily-override", action="store_true",
-                    help="越过「每日 1 篇」上限（ADR-0014）。仅用于人工补发/重发，"
-                         "调用方必须同时提供 --daily-override-reason 说明为什么")
-    ap.add_argument("--daily-override-reason", default="",
-                    help="越过每日上限的理由（会写进账本，便于事后回看为什么今天发了两篇）")
-    # ── 后端选择（2026-10-25 去浏览器化）──
-    # 默认 api：登录预检与反查都走纯 HTTP，不需要浏览器，反查快一个数量级
-    # （实测 node 25.8s → api 0.93s）。写路径（发布/存草稿）仍然默认 browser，
-    # 见 _api_write 的两道闸与 SKILL.md 的「api 后端尚未验证的部分」。
-    # 默认后端可用环境变量覆盖（2026-10-28，Windows 本机）：
-    # api 后端经 `Client.from_browser()` 读本机 Chrome 的 cookie，而本机 Chrome
-    # 被占用时读不到、且 Playwright 持久化 profile 在这台机器上不落盘，
-    # 于是登录预检必然 login_lost。browser 后端可以用 NEWSAGG_COOKIE_FILE
-    # 注入的那份 cookie（reference/toutiao-ops/cli/src/browser.js 的补丁）。
-    # 服务器不设这个变量，行为与原来一致。
-    ap.add_argument("--backend", choices=list(BACKENDS),
-                    default=os.environ.get("NEWSAGG_PUBLISH_BACKEND", "api"),
-                    help="api：登录预检+反查走纯 HTTP，写操作需 --allow-unverified-write；"
-                         "browser：全部走 vendored toutiao-ops（Playwright）。"
-                         "默认 api，可用 NEWSAGG_PUBLISH_BACKEND 覆盖")
-    ap.add_argument("--allow-unverified-write", action="store_true",
-                    help="允许 api 后端执行写操作（发布/存草稿/上传封面）。"
-                         "⚠ 写路径的字段名与平台签名闸都未对齐（ADR-0073），"
-                         "且发布不可逆——只在人工强确认时使用，"
-                         "不得进入无人值守链路")
-    # 反查后端单独可切，是为了不把 ADR-0047 的微头条泄漏检测弄丢：
-    # api 的数据源只含图文，看不到微头条。默认 auto 跟随写入后端 ——
-    # 写入走 browser（默认情况）时反查也走 browser，安全判据一点不减；
-    # 想享受 api 反查的 0.9s 就显式说 --verify-backend api，账本会记下
-    # verify_weitoutiao_blind 说明这次没查微头条。
-    ap.add_argument("--verify-backend", choices=list(VERIFY_BACKENDS), default="auto",
-                    help="反查用哪个后端。auto（默认）= 跟随实际写入后端")
-    args = ap.parse_args()
+def publish_article(
+    slug: str,
+    cover: str | Path,
+    *,
+    mode: str = "dry-run",
+    declaration: str = "个人观点",
+    min_free_mb: int = 800,
+    lock_timeout: float = 300.0,
+    account: str = "default",
+    allow_daily_override: bool = False,
+    daily_override_reason: str = "",
+    backend: str | None = None,
+    allow_unverified_write: bool = False,
+    verify_backend: str = "auto",
+    root: Path | None = None,
+) -> dict:
+    """发布一篇长文并返回结构化结果（不打印、不解析 argv）。
 
-    root = repo_root()
+    这是发布层的可调用内核：CLI（`main`）与发布日模块都调用它。
+    返回值就是调用方需要的全部事实，不再靠 stdout 传递；`warnings` 收拢
+    规则文件读不上这类「不拦发但要报告」的提示。
+    """
+    root = Path(root) if root is not None else repo_root()
+    if backend is None:
+        backend = os.environ.get("NEWSAGG_PUBLISH_BACKEND", "api")
+    cover = Path(cover)
+    params = SimpleNamespace(
+        slug=slug,
+        cover=cover,
+        mode=mode,
+        declaration=declaration,
+        min_free_mb=min_free_mb,
+        lock_timeout=lock_timeout,
+        account=account,
+        allow_daily_override=allow_daily_override,
+        daily_override_reason=daily_override_reason,
+        backend=backend,
+        allow_unverified_write=allow_unverified_write,
+        verify_backend=verify_backend,
+    )
     now = datetime.now(CST)
     breaker = Breaker(root / ".newsagg" / "breaker.json")
     ledger = root / ".newsagg" / "publish-ledger.jsonl"
     today = now.strftime("%Y-%m-%d")
+    warnings: list[dict] = []
+
+    def _as_result(payload: dict) -> dict:
+        if warnings:
+            payload.setdefault("warnings", list(warnings))
+        return payload
 
     # ── 门 0：熔断状态（ADR-0025：这是 guard 要同步读的部分）──
     st = breaker.state()
     if st.get("tripped"):
-        print(json.dumps({
+        return _as_result({
             "ok": False, "stage": "breaker",
             "message": "熔断中，拒绝发布。修复后删除 .newsagg/breaker.json 解除。",
             "reason": st.get("reason"), "tripped_at": st.get("tripped_at"),
-        }, ensure_ascii=False, indent=2))
-        return 1
+        })
 
     # ── 门 0.5：每日发布上限（ADR-0014：每日 1 篇）──
     # 只在真发模式下查。dry-run 不消耗额度（存草稿不算发布），否则一次
@@ -817,10 +769,10 @@ def main() -> int:
     # 覆盖参数存在，是因为「今天已经发过一篇」不等于「这一篇一定不该发」：
     # 上一篇可能是误发（ADR-0047 的微头条泄漏、ADR-0045 的截断误判），
     # 需要人工补发或重发。这时应当由人显式说一句，而不是让系统替人决定。
-    if args.mode == "publish" and not args.allow_daily_override:
+    if params.mode == "publish" and not params.allow_daily_override:
         done = count_published_today(ledger, today)
         if len(done) >= MAX_PUBLISH_PER_DAY:
-            print(json.dumps({
+            return _as_result({
                 "ok": False, "stage": "daily_limit",
                 "message": (f"今天（{today}）已发布 {len(done)} 篇，"
                             f"达到 ADR-0014 的每日上限 {MAX_PUBLISH_PER_DAY} 篇。"
@@ -828,21 +780,21 @@ def main() -> int:
                 "published_today": [{"slug": r.get("slug"), "at": r.get("at"),
                                      "gid": r.get("gid"), "verdict": r.get("verdict")}
                                     for r in done],
-            }, ensure_ascii=False, indent=2))
-            return 1
+            })
 
     # ── 成稿存在性 ──
-    snap = read_publish_snapshot(root / "outputs", args.slug)
+    snap = read_publish_snapshot(root / "outputs", params.slug)
     if snap is None:
-        print(json.dumps({"ok": False, "stage": "input",
-                          "message": f"找不到成稿：outputs/{args.slug}.md"},
-                         ensure_ascii=False, indent=2))
-        return 1
+        return _as_result({
+            "ok": False, "stage": "input",
+            "message": f"找不到成稿：outputs/{params.slug}.md",
+        })
     title, body = snap
     if not title:
-        print(json.dumps({"ok": False, "stage": "input",
-                          "message": "成稿缺少一级标题（# 标题）"}, ensure_ascii=False, indent=2))
-        return 1
+        return _as_result({
+            "ok": False, "stage": "input",
+            "message": "成稿缺少一级标题（# 标题）",
+        })
 
     # ── 标题硬下限（`platforms/title-rules.md`，规则唯一副本）──
     # 为什么在这里拦而不是让写作阶段自觉：头条的审核把「标题夸张」与敏感词同列为退回项，
@@ -853,21 +805,19 @@ def main() -> int:
     if not rules.get("loaded"):
         # 规则读不上 ≠ 可以随便发。但也不能因此让整轮停摆——
         # 记下来，让简报告诉人（ADR-0062 的判据：谁会读它，读不到会怎样）。
-        print(json.dumps({"ok": True, "stage": "title_rules", "warning": rules.get("error"),
-                          "message": "标题规则文件读不上，本次只按平台硬长度限制放行"},
-                         ensure_ascii=False, indent=2))
+        warnings.append({"stage": "title_rules", "warning": rules.get("error"),
+                         "message": "标题规则文件读不上，本次只按平台硬长度限制放行"})
     else:
         # 2026-11-06 重构：接入 growth 引擎的两条**实测硬门**（抽象收尾 /
         # 裸百分号收尾）。打分只用于 plan 阶段排序，不在这里拦发。
         problems = tr.check_title(title, rules, growth_engine=True)
         if problems:
-            print(json.dumps({
+            return _as_result({
                 "ok": False, "stage": "title_rules",
                 "message": "标题不满足硬下限（平台限制 + growth/RULES.md 实测硬门）",
                 "problems": problems,
                 "source": rules.get("source"),
-            }, ensure_ascii=False, indent=2))
-            return 1
+            })
 
     # ── 正文观察项（`platforms/prose-rules.md`，规则唯一副本）──
     # 与标题门相反：这里**不拦发**。正文没有「拒发」的正确阈值，
@@ -879,24 +829,21 @@ def main() -> int:
     if prose_rules_loaded.get("loaded"):
         prose_tags = pr.tag_body(body, prose_rules_loaded)
     else:
-        print(json.dumps({"ok": True, "stage": "prose_rules",
-                          "warning": prose_rules_loaded.get("error"),
-                          "message": "正文规则文件读不上，本篇不打正文标签（不影响发布）"},
-                         ensure_ascii=False, indent=2))
+        warnings.append({"stage": "prose_rules",
+                         "warning": prose_rules_loaded.get("error"),
+                         "message": "正文规则文件读不上，本篇不打正文标签（不影响发布）"})
 
-    if not Path(args.cover).exists():
-        print(json.dumps({"ok": False, "stage": "input",
-                          "message": f"封面不存在：{args.cover}（头条必填，ADR-0013）"},
-                         ensure_ascii=False, indent=2))
-        return 1
+    if not Path(params.cover).exists():
+        return _as_result({
+            "ok": False, "stage": "input",
+            "message": f"封面不存在：{params.cover}（头条必填，ADR-0013）",
+        })
 
     # ── 门 3：内存预检（ADR-0023）──
-    mem_ok, mem_msg = memory_check(args.min_free_mb)
+    mem_ok, mem_msg = memory_check(params.min_free_mb)
     if not mem_ok:
-        breaker.trip("memory_insufficient", {"detail": mem_msg, "slug": args.slug})
-        print(json.dumps({"ok": False, "stage": "memory", "message": mem_msg},
-                         ensure_ascii=False, indent=2))
-        return 1
+        breaker.trip("memory_insufficient", {"detail": mem_msg, "slug": params.slug})
+        return _as_result({"ok": False, "stage": "memory", "message": mem_msg})
 
     # ── 环境：ADR-0028 的 HOME 重定向（状态与浏览器缓存一起）──
     ws_home = root / ".home"
@@ -917,41 +864,40 @@ def main() -> int:
 
     steps: list[dict] = []
 
-    with FileLock(root / ".newsagg" / "browser.lock", timeout=args.lock_timeout):
+    with FileLock(root / ".newsagg" / "browser.lock", timeout=params.lock_timeout):
         # ── 门 2：登录预检（只读，可重试；ADR-0011 + ADR-0030）──
         # api 后端下这一步是 `GET /mp/agw/media/user_login_status_api`：
         # 实测 0.69s，且**浏览器关着也能跑**（不需要 Playwright/Chromium）。
         login_ok = False
         for attempt in range(1, 4):
-            ok, kind, code = _login_probe(args.backend, args.account, env)
+            ok, kind, code = _login_probe(params.backend, params.account, env)
             if ok:
                 login_ok = True
-                steps.append({"step": "auth_check", "backend": args.backend,
+                steps.append({"step": "auth_check", "backend": params.backend,
                               "attempt": attempt, "ok": True})
                 break
-            steps.append({"step": "auth_check", "backend": args.backend,
+            steps.append({"step": "auth_check", "backend": params.backend,
                           "attempt": attempt, "ok": False, "kind": kind, "code": code})
             if kind == "login_lost":
                 break
             time.sleep(5)
         if not login_ok:
-            breaker.trip("login_lost", {"slug": args.slug, "steps": steps})
-            print(json.dumps({
+            breaker.trip("login_lost", {"slug": params.slug, "steps": steps})
+            return _as_result({
                 "ok": False, "stage": "auth", "message": "登录预检失败，已熔断",
                 "steps": steps,
                 "how_to_fix": ("在浏览器里登录 mp.toutiao.com 后重试（api 后端读浏览器 cookie）；"
                                "或用 --backend browser 走 node index.js auth login 扫码"
                                "（HOME=<repo>/.home）"),
-            }, ensure_ascii=False, indent=2))
-            return 1
+            })
 
         # ── 发布或 dry-run ──
         out = ""
         err = ""
         api_info: dict = {}
-        write_backend = args.backend
+        write_backend = params.backend
         write_fallback = None
-        if args.backend == "api" and not args.allow_unverified_write:
+        if params.backend == "api" and not params.allow_unverified_write:
             # api 写路径未验证 → 自动回落 browser。
             #
             # 为什么是「回落」而不是「报错」：`--backend api` 的默认值必须让
@@ -970,12 +916,12 @@ def main() -> int:
             # api 写路径。未给 --allow-unverified-write 时不会走到这里（上面已回落），
             # 给了之后仍由 _api_write 自己再挡一道 —— 两道闸是故意的。
             try:
-                _mod, client = _api_client(args.account)
+                _mod, client = _api_client(params.account)
                 code, api_info = _api_write(
-                    client=client, mode=args.mode, title=title, body=body,
-                    cover_path=Path(args.cover).resolve(),
-                    declaration=args.declaration,
-                    allow_unverified_write=args.allow_unverified_write,
+                    client=client, mode=params.mode, title=title, body=body,
+                    cover_path=Path(params.cover).resolve(),
+                    declaration=params.declaration,
+                    allow_unverified_write=params.allow_unverified_write,
                 )
                 kind = ""
                 out = json.dumps({"title": title, "expected_title": title,
@@ -995,23 +941,23 @@ def main() -> int:
                    # 交**去掉标题行**的正文：标题已经是独立字段，正文再带一次
                    # H1 就是平台上的重复标题（2026-10-30 实测）。同时让 api 与
                    # browser 两条写路径用同一份正文（prose_tags 一直是按它算的）。
-                   "--content-file", str(write_body_file(root, args.slug, body)),
-                   "--cover", str(Path(args.cover).resolve()),
+                   "--content-file", str(write_body_file(root, params.slug, body)),
+                   "--cover", str(Path(params.cover).resolve()),
                    "--cover-mode", "single",
-                   "--declaration", args.declaration,
-                   "--account", args.account,
+                   "--declaration", params.declaration,
+                   "--account", params.account,
                    # ADR-0034：头条发布页默认勾选「同时发布微头条」，必须显式取消。
                    # 本项目一次运行只产出一篇文章；同发微头条会造成内容重复
                    # （平台禁止批量重复内容），且无法被每日上限与冷却期约束。
                    "--no-weitoutiao"]
-            if args.mode == "dry-run":
+            if params.mode == "dry-run":
                 cmd.append("--draft")   # 存草稿而非发布（最接近"停在发布前"）
 
             code, out, err = run_toutiao(cmd, env, timeout=420)
             kind = classify_failure(out + err)
-        steps.append({"step": "publish" if args.mode == "publish" else "draft",
+        steps.append({"step": "publish" if params.mode == "publish" else "draft",
                       "backend": write_backend,
-                      "mode": args.mode, "code": code, "kind": kind})
+                      "mode": params.mode, "code": code, "kind": kind})
 
         # ADR-0051：平台实际收到的标题可能被吞字。toutiao-ops 现在会读回输入框
         # 并把真实值放在 `title` 字段、把我们的原值放在 `expected_title`。
@@ -1027,29 +973,24 @@ def main() -> int:
         except (json.JSONDecodeError, ValueError):
             pass
 
-        # 反查后端：auto 跟随实际写入后端（不是 args.backend —— 回落之后
-        # args.backend 已经不能代表真实执行路径了）。
-        verify_backend = args.verify_backend
+        # 反查后端：auto 跟随实际写入后端（不是 params.backend —— 回落之后
+        # params.backend 已经不能代表真实执行路径了）。
+        verify_backend = params.verify_backend
         if verify_backend == "auto":
             verify_backend = write_backend
 
         record = {
-            "at": now.isoformat(), "slug": args.slug, "title": title,
+            "at": now.isoformat(), "slug": params.slug, "title": title,
             "title_on_platform": title_on_platform,
-            "mode": args.mode, "steps": steps, "stdout_tail": out[-800:],
+            "mode": params.mode, "steps": steps, "stdout_tail": out[-800:],
             # ADR-0014：如果这一篇是越过「每日 1 篇」上限发的，把理由记进账本。
             # 事后回看时，「今天为什么有两篇」不该靠回忆来回答。
             "daily_override": (
-                {"reason": args.daily_override_reason or "（未说明理由）"}
-                if args.allow_daily_override else None
+                {"reason": params.daily_override_reason or "（未说明理由）"}
+                if params.allow_daily_override else None
             ),
-            # ADR-0037：把「这篇属于哪张卡」记下来。没有它，循环 C 读回来的
-            # 表现数据只能停在文章粒度，无法回答"哪些卡跑出了数据"——
-            # 而那正是 ADR-0010 要的排序参考。空值写 null 而不是省略：
-            # 省略与"决策未给卡"在消费端不可区分。
-            "card_file": args.card_file or None,
             # ADR-0036：发布快照指纹，供风格回路做 diff 基线
-            "snapshot": snapshot_fingerprint(root / "outputs" / f"{args.slug}.md"),
+            "snapshot": snapshot_fingerprint(root / "outputs" / f"{params.slug}.md"),
             # ADR-0069：把标题的观察项标签记进账本。
             # 观察项**不拦发**（n=10，展现量与账号权重共线，样本不支持升为硬规则），
             # 但每次发布都留一份标签，样本攒够了才能判断哪一条值得升为硬下限。
@@ -1081,21 +1022,19 @@ def main() -> int:
             record["api_write"] = api_info
 
         # ── 门 5：反查验证（ADR-0024，仅真发时）──
-        if args.mode == "publish":
+        if params.mode == "publish":
             if code != 0:
                 if kind == "concurrency":
                     # 并发冲突是瞬时竞态，但发布是写操作 → 不自动重试（ADR-0011）
                     record["verdict"] = "unknown_needs_review"
                     record["note"] = "发布遇并发冲突，结果未知；按 ADR-0011 不重发，需回后台核实"
                 elif kind == "login_lost":
-                    breaker.trip("login_lost", {"slug": args.slug})
+                    breaker.trip("login_lost", {"slug": params.slug})
                     record["verdict"] = "login_lost"
                 else:
                     record["verdict"] = "publish_failed"
                 append_ledger(ledger, record)
-                print(json.dumps({"ok": False, "stage": "publish", **record},
-                                 ensure_ascii=False, indent=2)[:4000])
-                return 1
+                return _as_result({"ok": False, "stage": "publish", **record})
 
             # 反查：按**平台实际标题**在作品列表中查找（ADR-0051）。
             # 用原标题查会在被吞字时找不到，把真实发布报成未发出。
@@ -1113,7 +1052,7 @@ def main() -> int:
             cerr = ""
             if verify_backend == "api":
                 # 实测 0.93s（node 同一动作 25.81s）
-                rc, api_articles, verr = _api_verify(args.account, 20)
+                rc, api_articles, verr = _api_verify(params.account, 20)
                 if rc == 0:
                     payload = _load_api_module().as_verify_payload(api_articles)
                 else:
@@ -1121,7 +1060,7 @@ def main() -> int:
                     record["verify_error"] = verr
             else:
                 rc, cout, cerr = run_toutiao(["content", "list", "--limit", "20",
-                                              "--account", args.account], env, timeout=240)
+                                              "--account", params.account], env, timeout=240)
             record["verify_code"] = rc
             if rc == 0:
                 try:
@@ -1134,13 +1073,6 @@ def main() -> int:
                             suff = _load_api_module().status_suffix(hit)
                             if suff:
                                 found = f"title_found:{suff}"
-                        # ADR-0047 的微头条计数在 api 后端**看不见**：这个数据源只有
-                        # 图文（genre=Pgc）。所以 weitoutiao 恒 0 不代表没泄漏。
-                        record["verify_weitoutiao_blind"] = (
-                            "api 数据源 /mp/agw/article/list 不含微头条，"
-                            "verify_kinds.weitoutiao 不可作为 ADR-0047 泄漏判据；"
-                            "需要该判据时用 --backend browser"
-                        )
                     else:
                         # 解析放在 try 里：ADR-0045 的 stdout 截断会在这里炸，
                         # 必须走 JSONDecodeError → unknown_needs_review 那条路。
@@ -1153,22 +1085,11 @@ def main() -> int:
                                 if status in blob:
                                     found = f"title_found:{status}"
                                     break
-                    # ADR-0047：数一数这个标题下有几条**文章**、几条微头条。
-                    # 一次发布动作本该只产出一篇文章；若同时出现微头条，
-                    # 那是 --no-weitoutiao 没生效——这在 10-14 和 10-18 各发生过一次，
-                    # 而反查只查标题、量不出「多了一条」，所以两次都没被发现。
-                    kinds = count_title_kinds(payload, title_on_platform)
-                    record["verify_kinds"] = kinds
                     # ADR-0053：把 gid 记进账本。循环 C 用它关联平台作品与本地 slug，
                     # 比标题可靠——标题会被输入框吞字（ADR-0051）。
                     gid = find_gid(payload, title_on_platform)
                     if gid:
                         record["gid"] = gid
-                    if kinds.get("weitoutiao", 0) > 0:
-                        record["weitoutiao_leak"] = (
-                            f"同一标题下发现 {kinds['weitoutiao']} 条微头条："
-                            "`--no-weitoutiao` 未生效（ADR-0047）"
-                        )
                 except json.JSONDecodeError as exc:
                     # SKILL.md：解析失败**不可判为"未找到"**——两者会导向完全不同的
                     # 人工动作（前者去后台核实，后者可能诱使重发）。
@@ -1184,30 +1105,82 @@ def main() -> int:
                 # 结果未知 → 不重发、不判成功、不熔断，交人工核实（ADR-0011）
                 record["verdict"] = "unknown_needs_review"
                 append_ledger(ledger, record)
-                print(json.dumps({"ok": False, "stage": "verify", **record},
-                                 ensure_ascii=False, indent=2)[:4000])
-                return 1
+                return _as_result({"ok": False, "stage": "verify", **record})
             if found is None:
                 # 查不到 → 视为未发出，但不重发（ADR-0011）
                 record["verdict"] = "not_published_needs_review"
                 append_ledger(ledger, record)
-                print(json.dumps({"ok": False, "stage": "verify", **record},
-                                 ensure_ascii=False, indent=2)[:4000])
-                return 1
+                return _as_result({"ok": False, "stage": "verify", **record})
             if found.endswith(":rejected"):
-                breaker.trip("content_rejected", {"slug": args.slug, "title": title})
+                breaker.trip("content_rejected", {"slug": params.slug, "title": title})
                 record["verdict"] = "rejected"
                 append_ledger(ledger, record)
-                print(json.dumps({"ok": False, "stage": "verify", **record},
-                                 ensure_ascii=False, indent=2)[:4000])
-                return 1
+                return _as_result({"ok": False, "stage": "verify", **record})
             record["verdict"] = found  # title_found / title_found:reviewing / :published
         else:
             record["verdict"] = "draft_saved" if code == 0 else "draft_failed"
 
         append_ledger(ledger, record)
-        print(json.dumps({"ok": code == 0, **record}, ensure_ascii=False, indent=2)[:4000])
-        return 0 if code == 0 else 1
+        return _as_result({"ok": code == 0, **record})
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="NewsAgg 发布包装层")
+    ap.add_argument("--slug", required=True, help="成稿 slug（对应 outputs/<slug>.md）")
+    ap.add_argument("--cover", required=True, help="封面图路径（头条必填）")
+    ap.add_argument("--mode", choices=["dry-run", "publish"], default="dry-run",
+                    help="dry-run 只填表不发布（默认）；publish 真发")
+    # 作品声明（ADR-0013 / ADR-0046）。默认「个人观点，仅供参考」。
+    # ⚠️ 已知合规风险：正文由 AI 生成，而《人工智能生成合成内容标识办法》
+    # （2025-09-01 施行）第十条禁止"隐匿"标识，用户侧义务是发布时主动声明。
+    # 用户于 2026-10-18 明确选择不用「引用AI」，改标「个人观点」，并已知悉
+    # 该风险。见 docs/adr/0046-declaration-is-personal-opinion-not-ai.md。
+    ap.add_argument("--declaration", default="个人观点",
+                    help="作品声明（ADR-0013 / ADR-0046）：取材网络,引用站内,个人观点,引用AI,虚构演绎")
+    ap.add_argument("--min-free-mb", type=int, default=800, help="发布前可用内存下限（ADR-0023）")
+    ap.add_argument("--lock-timeout", type=float, default=300.0)
+    ap.add_argument("--account", default="default")
+    ap.add_argument("--allow-daily-override", action="store_true",
+                    help="越过「每日 1 篇」上限（ADR-0014）。仅用于人工补发/重发，"
+                         "调用方必须同时提供 --daily-override-reason 说明为什么")
+    ap.add_argument("--daily-override-reason", default="",
+                    help="越过每日上限的理由（会写进账本，便于事后回看为什么今天发了两篇）")
+    # ── 后端选择（2026-10-25 去浏览器化）──
+    # 默认 None → publish_article 按 NEWSAGG_PUBLISH_BACKEND 解析，仍回落到 api。
+    # 2026-10-28，Windows 本机：api 后端经 `Client.from_browser()` 读本机 Chrome
+    # 的 cookie，而 Chrome 被占用时读不到、且 Playwright 持久化 profile 在这台
+    # 机器上不落盘，于是登录预检必然 login_lost。browser 后端可以用
+    # NEWSAGG_COOKIE_FILE 注入的那份 cookie（browser.js 的补丁）。
+    ap.add_argument("--backend", choices=list(BACKENDS),
+                    default=None,
+                    help="api：登录预检+反查走纯 HTTP，写操作需 --allow-unverified-write；"
+                         "browser：全部走 vendored toutiao-ops（Playwright）。"
+                         "默认 api（可用 NEWSAGG_PUBLISH_BACKEND 覆盖）")
+    ap.add_argument("--allow-unverified-write", action="store_true",
+                    help="允许 api 后端执行写操作（发布/存草稿/上传封面）。"
+                         "⚠ 写路径的字段名与平台签名闸都未对齐（ADR-0073），"
+                         "且发布不可逆——只在人工强确认时使用，"
+                         "不得进入无人值守链路")
+    ap.add_argument("--verify-backend", choices=list(VERIFY_BACKENDS), default="auto",
+                    help="反查用哪个后端。auto（默认）= 跟随实际写入后端")
+    a = ap.parse_args(argv)
+
+    result = publish_article(
+        a.slug,
+        a.cover,
+        mode=a.mode,
+        declaration=a.declaration,
+        min_free_mb=a.min_free_mb,
+        lock_timeout=a.lock_timeout,
+        account=a.account,
+        allow_daily_override=a.allow_daily_override,
+        daily_override_reason=a.daily_override_reason,
+        backend=a.backend,
+        allow_unverified_write=a.allow_unverified_write,
+        verify_backend=a.verify_backend,
+    )
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0 if result.get("ok") else 1
 
 
 if __name__ == "__main__":

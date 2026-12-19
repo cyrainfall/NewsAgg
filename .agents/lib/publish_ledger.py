@@ -73,6 +73,10 @@ from typing import Any
 RUNTIME_REL = Path(".newsagg") / "publish-ledger.jsonl"
 ARCHIVE_REL = Path("reports") / "publish-ledger.jsonl"
 
+# 算作「真发出去」的 verdict。draft_saved 是 dry-run 的草稿——它没发出去，
+# 不该消耗当天的额度（否则一次 dry-run 验证就会把当天堵死）。
+PUBLISHED_VERDICTS = ("title_found", "title_found:reviewing", "title_found:published")
+
 # 键名层：命中即跳过整条记录。
 _CREDENTIAL_KEYS = (
     "sessionid",
@@ -256,6 +260,105 @@ def sync_archive(root: Path) -> dict:
     }
 
 
+def record_publish(root: Path, record: dict) -> dict:
+    """记录一次发布结果：追加运行时账本，并自动把合并视图写回归档。
+
+    运行时账本是当前环境的第一手事实；归档是入库的跨环境视图。运行时写入失败
+    向上抛（记录必须落地）；归档同步失败时运行时记录保留，并返回
+    `archive_ok=false` / `archive_error`，不把已经完成的发布变成失败。
+    """
+    root = Path(root)
+    make_record_id(record)
+    runtime = runtime_path(root)
+    runtime.parent.mkdir(parents=True, exist_ok=True)
+    with runtime.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+    out: dict = {"archive_ok": True, "archive_error": None}
+    try:
+        stats = sync_archive(root)
+        out.update(stats)
+    except Exception as exc:  # noqa: BLE001
+        out["archive_ok"] = False
+        out["archive_error"] = f"{type(exc).__name__}: {exc}"
+    return out
+
+
+def published_articles(root: Path, date: str) -> list[dict]:
+    """日期 date 真发出去的长文记录（每日 1 篇闸门的事实依据）。
+
+    排除 accidental（误发不占额度）、探针/微头条（它们有自己的额度）、
+    dry-run 草稿（没有真发出去）。
+    """
+    root = Path(root)
+    out: list[dict] = []
+    for rec in read_merged(root):
+        if not str(rec.get("at", "")).startswith(date):
+            continue
+        if rec.get("accidental"):
+            continue
+        if (str(rec.get("kind") or "") == "weitoutiao"
+                or str(rec.get("slug") or "").startswith("probe-")):
+            continue
+        if str(rec.get("verdict") or "") in PUBLISHED_VERDICTS:
+            out.append(rec)
+    return out
+
+
+def local_index(root: Path) -> dict:
+    """平台作品 → slug 的索引（gid 优先、标题其次；账本优先于成稿）。"""
+    root = Path(root)
+    from_ledger: dict[str, str] = {}
+    from_outputs: dict[str, str] = {}
+    by_gid: dict[str, str] = {}
+
+    for rec in read_merged(root):
+        slug = rec.get("slug")
+        if not slug:
+            continue
+        gid = str(rec.get("gid") or "").strip()
+        if gid:
+            by_gid.setdefault(gid, str(slug))
+        # 成稿标题与平台实际标题都收：吞字时只有后者能匹配上（ADR-0051）
+        for key in ("title", "title_on_platform"):
+            t = rec.get(key)
+            if t:
+                from_ledger.setdefault(str(t).strip(), str(slug))
+
+    for md in sorted((root / "outputs").glob("*.md")):
+        try:
+            text = md.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        m = re.match(r"^#\s+(.+)$", text, re.M)
+        if m:
+            from_outputs.setdefault(m.group(1).strip(), md.stem)
+
+    title_index = dict(from_outputs)
+    title_index.update(from_ledger)  # 账本覆盖成稿
+    return {
+        "title": title_index,
+        "gid": by_gid,
+        "meta": {"from_ledger": len(from_ledger),
+                 "from_outputs": len(from_outputs),
+                 "by_gid": len(by_gid)},
+    }
+
+
+def resolve_slug(index: dict, *, gid: str | None = None,
+                 title: str | None = None) -> str | None:
+    """用平台作品字段查本地 slug；gid 优先，标题其次。"""
+    gid_key = str(gid or "").strip()
+    if gid_key:
+        hit = (index.get("gid") or {}).get(gid_key)
+        if hit:
+            return hit
+    title_key = str(title or "").strip()
+    if title_key:
+        return (index.get("title") or {}).get(title_key)
+    return None
+
+
 def make_record_id(rec: dict) -> str:
     """给一条记录补上稳定的 `record_id`（就地修改并返回）。
 
@@ -270,15 +373,20 @@ def make_record_id(rec: dict) -> str:
 
 __all__ = [
     "ARCHIVE_REL",
+    "PUBLISHED_VERDICTS",
     "RUNTIME_REL",
     "archive_path",
+    "local_index",
     "has_credentials",
     "make_record_id",
     "merge",
+    "published_articles",
     "read_merged",
     "read_records",
+    "record_publish",
     "record_id",
     "repo_root",
+    "resolve_slug",
     "runtime_path",
     "sync_archive",
 ]

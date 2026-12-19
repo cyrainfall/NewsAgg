@@ -411,104 +411,10 @@ def snapshot_fingerprint(md_path: Path) -> dict:
     return fp
 
 
-def append_ledger(path: Path, record: dict) -> None:
-    """追加一条发布记录到运行时账本。
-
-    ADR-0074：账本分两份——运行时（`.newsagg/`，不入库，当前环境的第一手
-    事实）与归档（`reports/`，入库，跨环境的合并视图）。这里只写运行时；
-    归档由 `sync_archive` 合并写入。
-
-    每条记录都带 `record_id`，跨环境合并靠它去重。
-    """
-    ledger_mod.make_record_id(record)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(record, ensure_ascii=False) + "\n")
-
-
-def read_ledger(path: Path) -> list[dict]:
-    """读全部发布账本记录（容忍坏行）。"""
-    return ledger_mod.read_records(path)
-
-
-def repo_root_of(ledger_path: Path) -> Path:
-    """从账本路径反推仓库根。
-
-    账本路径固定是 `<root>/.newsagg/publish-ledger.jsonl`，所以上溯两级就是根
-    （`publish-ledger.jsonl` → `.newsagg` → `<root>`）。
-
-    ⚠️ 2026-10-28 修：这里原本写的是 `parent.parent.parent`——**上溯了三级**，
-    于是它返回仓库的**父目录**，`read_merged()` 去找
-    `<仓库父目录>/.newsagg/publish-ledger.jsonl` 与 `<仓库父目录>/reports/publish-ledger.jsonl`，
-    两个都不存在 → 合并账本恒为空 → `count_published_today()` **永远返回 []**
-    → 「每日 1 篇」这道闸**从 ADR-0074 落地起就一直在空转**。
-
-    它与本函数的文档字符串直接矛盾（文档写「上溯两级」），而
-    `count_published_today` 当时没有任何测试覆盖，所以一直没人发现。
-    判据一直摆在那里（ADR-0014 定参数、ADR-0059 加闸门），缺的是
-    「有东西在跑它」——ADR-0057 的同一条判据。
-    """
-    return Path(ledger_path).resolve().parent.parent
-
-
 # ADR-0014 锁定的运行参数：每日发布上限 1 篇。
 MAX_PUBLISH_PER_DAY = 1
 
-# 算作「已发布」的 verdict。draft_saved 是 dry-run 的草稿——它没发出去，
-# 不该消耗当天的额度（否则一次 dry-run 验证就会把当天堵死）。
-PUBLISHED_VERDICTS = ("title_found", "title_found:reviewing", "title_found:published")
-
-
-def count_published_today(ledger: Path, date: str) -> list[dict]:
-    """今天已经真发出去几篇（ADR-0014：每日发布上限 1 篇）。
-
-    ## 为什么这道闸必须在脚本层
-
-    「每日 1 篇」此前只存在于两处：分拣输入包的 `limits.max_articles_per_day`
-    和 `newsagg-triage/SKILL.md` 的纪律条文。两者都是**约定**，不是**闸门**：
-    约定只在有人（或模型）遵守时有效，而发布是这条流水线上唯一不可撤销的
-    写操作——重复发文是平台明令禁止的（ADR-0047 记录过两次因此被删不掉的
-    微头条）。
-
-    实测：`grep "max_articles_per_day" run_all.sh` 零命中。脚本层根本没有这个
-    概念，全靠上游自觉。无人值守运行时，唯一的执行者是 agent——而 agent
-    可能因为续跑、补写、或者流程被中断后重跑而调用发布两次。
-
-    ## 判据：账本里今天的真发布记录数
-
-    用账本而不是「今天有没有成稿」——成稿可以写好几篇，发布才是消耗额度的事。
-    用 `verdict` 而不是「命令有没有返回 0」——dry-run 存草稿也算返回 0，但它没发。
-
-    ## 误发不占额度
-
-    标了 `accidental: true` 的记录**不计入**额度：那是操作失误或测试跑漏，不是
-    当天的正常产出。若计入，一次误发就会把当天剩下的正常发文也堵死——用一个
-    已经发生的错误去惩罚正确的那一次，没有道理。
-
-    但误发仍然**必须**留在账本里：删掉它会让「今天到底发了几篇」与平台实际状态
-    不符，而账本的意义正是成为唯一可信的本地记录。
-
-    ## 微头条不占长文额度
-
-    探针（`kind: weitoutiao` / `slug: probe-*`）有自己的每日额度
-    （`count_probes_today`，≤6 条），与长文的「每日 1 篇」（ADR-0014）是两本账。
-    2026-11-09 实测：不排除它们时，21:00「探针→长文」的顺序会让先发出去的探针
-    立刻把长文挡成「今天已发过长文」——探针发得越多，长文越发不出去。
-    """
-    today = []
-    for rec in ledger_mod.read_merged(repo_root_of(ledger)):
-        if not str(rec.get("at", "")).startswith(date):
-            continue
-        if rec.get("accidental"):
-            continue
-        # 微头条（探针）不吃长文的额度，见上面「微头条不占长文额度」。
-        if (str(rec.get("kind") or "") == "weitoutiao"
-                or str(rec.get("slug") or "").startswith("probe-")):
-            continue
-        verdict = str(rec.get("verdict") or "")
-        if verdict in PUBLISHED_VERDICTS:
-            today.append(rec)
-    return today
+# 账本写入、日期判定与平台作品解析都在 `.agents/lib/publish_ledger.py`。
 
 
 # ── 后端适配 ────────────────────────────────────────────────────────────
@@ -745,7 +651,6 @@ def publish_article(
     )
     now = datetime.now(CST)
     breaker = Breaker(root / ".newsagg" / "breaker.json")
-    ledger = root / ".newsagg" / "publish-ledger.jsonl"
     today = now.strftime("%Y-%m-%d")
     warnings: list[dict] = []
 
@@ -753,6 +658,15 @@ def publish_article(
         if warnings:
             payload.setdefault("warnings", list(warnings))
         return payload
+
+    def _record_result(record: dict, *, ok: bool, stage: str | None = None) -> dict:
+        sync = ledger_mod.record_publish(root, record)
+        payload = {"ok": ok, **record} if stage is None else {"ok": ok, "stage": stage, **record}
+        payload["ledger_sync"] = {
+            "archive_ok": sync.get("archive_ok"),
+            "archive_error": sync.get("archive_error"),
+        }
+        return _as_result(payload)
 
     # ── 门 0：熔断状态（ADR-0025：这是 guard 要同步读的部分）──
     st = breaker.state()
@@ -770,7 +684,7 @@ def publish_article(
     # 上一篇可能是误发（ADR-0047 的微头条泄漏、ADR-0045 的截断误判），
     # 需要人工补发或重发。这时应当由人显式说一句，而不是让系统替人决定。
     if params.mode == "publish" and not params.allow_daily_override:
-        done = count_published_today(ledger, today)
+        done = ledger_mod.published_articles(root, today)
         if len(done) >= MAX_PUBLISH_PER_DAY:
             return _as_result({
                 "ok": False, "stage": "daily_limit",
@@ -1012,10 +926,6 @@ def publish_article(
             # 只记 stdout_tail 的话，线上只剩一个空的 tail + "unknown"，
             # 2026-11-09 的长文失败就是这样查不下去的。
             record["stderr_tail"] = (err or "")[-1200:]
-        # ADR-0074：给记录一个稳定的唯一键，跨环境合并时靠它去重。
-        # 没有它时合并靠 `at|slug|mode` 派生——那在两台机器上一样，但
-        # 同一篇被误发补录过就会是两条不同的记录。
-        ledger_mod.make_record_id(record)
         if write_fallback:
             record["write_fallback_reason"] = write_fallback
         if api_info:
@@ -1033,8 +943,7 @@ def publish_article(
                     record["verdict"] = "login_lost"
                 else:
                     record["verdict"] = "publish_failed"
-                append_ledger(ledger, record)
-                return _as_result({"ok": False, "stage": "publish", **record})
+                return _record_result(record, ok=False, stage="publish")
 
             # 反查：按**平台实际标题**在作品列表中查找（ADR-0051）。
             # 用原标题查会在被吞字时找不到，把真实发布报成未发出。
@@ -1104,24 +1013,20 @@ def publish_article(
             if parse_failed:
                 # 结果未知 → 不重发、不判成功、不熔断，交人工核实（ADR-0011）
                 record["verdict"] = "unknown_needs_review"
-                append_ledger(ledger, record)
-                return _as_result({"ok": False, "stage": "verify", **record})
+                return _record_result(record, ok=False, stage="verify")
             if found is None:
                 # 查不到 → 视为未发出，但不重发（ADR-0011）
                 record["verdict"] = "not_published_needs_review"
-                append_ledger(ledger, record)
-                return _as_result({"ok": False, "stage": "verify", **record})
+                return _record_result(record, ok=False, stage="verify")
             if found.endswith(":rejected"):
                 breaker.trip("content_rejected", {"slug": params.slug, "title": title})
                 record["verdict"] = "rejected"
-                append_ledger(ledger, record)
-                return _as_result({"ok": False, "stage": "verify", **record})
+                return _record_result(record, ok=False, stage="verify")
             record["verdict"] = found  # title_found / title_found:reviewing / :published
         else:
             record["verdict"] = "draft_saved" if code == 0 else "draft_failed"
 
-        append_ledger(ledger, record)
-        return _as_result({"ok": code == 0, **record})
+        return _record_result(record, ok=code == 0)
 
 
 def main(argv=None) -> int:

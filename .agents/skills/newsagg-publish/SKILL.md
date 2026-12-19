@@ -570,7 +570,7 @@ api 后端只是把列表数据翻译成 node 的形状（`toutiao_api.as_verify
 ## 输出
 
 - `.newsagg/publish-ledger.jsonl`：每次发布的台账（追加，运行时状态，不入库）
-- `reports/publish-ledger.jsonl`：**入库的账本归档**（合并视图，ADR-0074）。归档入库前过凭证扫描，命中则跳过该条并计数；跨环境同步入口是 `publish_ledger.sync_archive()`（当前 2026-12 链路尚未自动调用）。
+- `reports/publish-ledger.jsonl`：**入库的账本归档**（合并视图，ADR-0074）。每次发布由 `publish_ledger.record_publish()` 追加运行时并自动同步归档（合并运行时 + 归档，入库前过凭证扫描，命中则跳过该条并计数）。
 - stdout：结构化结果（`verdict` 字段是判定结论）
 
 ## 与其他阶段的接口

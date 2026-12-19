@@ -34,6 +34,7 @@ if str(_SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPT_DIR))
 
 import publish as pub  # noqa: E402
+import publish_ledger as ledger_mod  # noqa: E402
 
 # Windows 控制台默认 GBK：子进程输出里的替换字符会让 print 直接抛
 # UnicodeEncodeError，把一次「本来只是跳过」的运行变成崩溃。
@@ -207,7 +208,7 @@ def run(
 
     # 1) 今天已发过长文：合法跳过，不重发（也不要求成稿/封面此刻仍在）
     if mode == "publish":
-        done = pub.count_published_today(root / ".newsagg" / "publish-ledger.jsonl", date)
+        done = ledger_mod.published_articles(root, date)
         if done:
             report["article"] = {
                 "skipped": "今天已发过长文（ADR-0014 每日 1 篇）",
